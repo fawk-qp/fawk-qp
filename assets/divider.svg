@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 28" width="900" height="28" fill="none">
+  <defs>
+    <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0D0B1A" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#8B5CF6" stop-opacity="0.85"/>
+      <stop offset="42%" stop-color="#00F0FF" stop-opacity="1"/>
+      <stop offset="58%" stop-color="#FF2A85" stop-opacity="1"/>
+      <stop offset="82%" stop-color="#FF6B35" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0D0B1A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="pulseBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FF2A85" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .pulse { animation: sweep 3.6s ease-in-out infinite; }
+      .star { transform-origin: 450px 14px; animation: spinGlow 6s linear infinite; }
+      @keyframes sweep {
+        0% { transform: translateX(-320px); opacity: 0.2; }
+        50% { transform: translateX(0px); opacity: 1; }
+        100% { transform: translateX(320px); opacity: 0.2; }
+      }
+      @keyframes spinGlow {
+        0%, 100% { opacity: 0.85; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </defs>
+  <rect x="20" y="13" width="860" height="2" rx="1" fill="url(#divGrad)"/>
+  <rect class="pulse" x="330" y="12.5" width="240" height="3" rx="1.5" fill="url(#pulseBeam)"/>
+  <polygon points="418,14 424,10 430,14 424,18" fill="#00F0FF" opacity="0.8"/>
+  <polygon points="470,14 476,10 482,14 476,18" fill="#FF2A85" opacity="0.8"/>
+  <g class="star">
+    <path d="M450 2 L453 11 L462 14 L453 17 L450 26 L447 17 L438 14 L447 11 Z" fill="#FBBF24"/>
+    <circle cx="450" cy="14" r="2.2" fill="#FFFFFF"/>
+  </g>
+</svg>
