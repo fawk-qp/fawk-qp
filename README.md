@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./assets/banner.jpg" alt="fawk-qp banner" width="100%" />
+</p>
+
 # fawk-qp
 
 **Ivan** · AI Engineering · Backend Architecture · Systems Programming  
@@ -92,13 +96,13 @@ I dissect systems down to the OS and protocol layer, design clean architectures 
   <tr>
     <td width="50%" align="center">
       <a href="https://github.com/fawk-qp/batt-tray">
-        <img src="https://github-readme-stats.vercel.app/api/pin/?username=fawk-qp&repo=batt-tray&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=8b949e&text_color=c9d1d9" alt="batt-tray — Lightweight native wireless peripheral battery monitor for Windows & Linux" width="100%" />
+        <img src="https://github-readme-stats.vercel.app/api/pin/?username=fawk-qp&repo=batt-tray&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=00e5ff&icon_color=ff4ecd&text_color=c9d1d9" alt="batt-tray — Lightweight native wireless peripheral battery monitor for Windows & Linux" width="100%" />
       </a><br/>
       <sub><a href="https://github.com/fawk-qp/batt-tray">fawk-qp/batt-tray</a></sub>
     </td>
     <td width="50%" align="center">
       <a href="https://github.com/fawk-qp/ChGhost">
-        <img src="https://github-readme-stats.vercel.app/api/pin/?username=fawk-qp&repo=ChGhost&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=8b949e&text_color=c9d1d9" alt="ChGhost — Windows x64 WPF chess overlay with ONNX recognition and Stockfish" width="100%" />
+        <img src="https://github-readme-stats.vercel.app/api/pin/?username=fawk-qp&repo=ChGhost&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=00e5ff&icon_color=ff4ecd&text_color=c9d1d9" alt="ChGhost — Windows x64 WPF chess overlay with ONNX recognition and Stockfish" width="100%" />
       </a><br/>
       <sub><a href="https://github.com/fawk-qp/ChGhost">fawk-qp/ChGhost</a></sub>
     </td>
@@ -106,13 +110,13 @@ I dissect systems down to the OS and protocol layer, design clean architectures 
   <tr>
     <td width="50%" align="center">
       <a href="https://github.com/fawk-qp/campusmind">
-        <img src="https://github-readme-stats.vercel.app/api/pin/?username=fawk-qp&repo=campusmind&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=8b949e&text_color=c9d1d9" alt="CampusMind — Full-stack AI knowledge platform with RAG and Telegram ingestion" width="100%" />
+        <img src="https://github-readme-stats.vercel.app/api/pin/?username=fawk-qp&repo=campusmind&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=00e5ff&icon_color=ff4ecd&text_color=c9d1d9" alt="CampusMind — Full-stack AI knowledge platform with RAG and Telegram ingestion" width="100%" />
       </a><br/>
       <sub><a href="https://github.com/fawk-qp/campusmind">fawk-qp/campusmind</a></sub>
     </td>
     <td width="50%" align="center">
       <a href="https://github.com/fawk-qp/Neuro_Project">
-        <img src="https://github-readme-stats.vercel.app/api/pin/?username=fawk-qp&repo=Neuro_Project&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff&icon_color=8b949e&text_color=c9d1d9" alt="Neuro_Project — EEG neural signal processing and mental state classification" width="100%" />
+        <img src="https://github-readme-stats.vercel.app/api/pin/?username=fawk-qp&repo=Neuro_Project&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=00e5ff&icon_color=ff4ecd&text_color=c9d1d9" alt="Neuro_Project — EEG neural signal processing and mental state classification" width="100%" />
       </a><br/>
       <sub><a href="https://github.com/fawk-qp/Neuro_Project">fawk-qp/Neuro_Project</a></sub>
     </td>
@@ -130,65 +134,65 @@ Also public: [**`financial_exchange`**](https://github.com/fawk-qp/financial_exc
     <tr>
       <td width="22%"><strong>Languages</strong></td>
       <td>
-        <img src="https://img.shields.io/badge/Python-161b22?style=flat-square&logo=python&logoColor=white" alt="Python" />
-        <img src="https://img.shields.io/badge/C%23-161b22?style=flat-square&logo=dotnet&logoColor=white" alt="C#" />
-        <img src="https://img.shields.io/badge/Rust-161b22?style=flat-square&logo=rust&logoColor=white" alt="Rust" />
-        <img src="https://img.shields.io/badge/C%2B%2B-161b22?style=flat-square&logo=cplusplus&logoColor=white" alt="C++" />
-        <img src="https://img.shields.io/badge/SQL-161b22?style=flat-square&logo=postgresql&logoColor=white" alt="SQL" />
+        <img src="https://img.shields.io/badge/Python-161b22?style=flat-square&logo=python&logoColor=00e5ff" alt="Python" />
+        <img src="https://img.shields.io/badge/C%23-161b22?style=flat-square&logo=dotnet&logoColor=ff4ecd" alt="C#" />
+        <img src="https://img.shields.io/badge/Rust-161b22?style=flat-square&logo=rust&logoColor=00e5ff" alt="Rust" />
+        <img src="https://img.shields.io/badge/C%2B%2B-161b22?style=flat-square&logo=cplusplus&logoColor=ff4ecd" alt="C++" />
+        <img src="https://img.shields.io/badge/SQL-161b22?style=flat-square&logo=postgresql&logoColor=00e5ff" alt="SQL" />
       </td>
     </tr>
     <tr>
       <td><strong>Backend &amp; Data</strong></td>
       <td>
-        <img src="https://img.shields.io/badge/FastAPI-161b22?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-        <img src="https://img.shields.io/badge/PostgreSQL-161b22?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-        <img src="https://img.shields.io/badge/SQLite-161b22?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" />
-        <img src="https://img.shields.io/badge/SQLAlchemy-161b22?style=flat-square&logo=sqlalchemy&logoColor=white" alt="SQLAlchemy" />
-        <img src="https://img.shields.io/badge/asyncpg-161b22?style=flat-square" alt="asyncpg" />
-        <img src="https://img.shields.io/badge/Alembic-161b22?style=flat-square" alt="Alembic" />
-        <img src="https://img.shields.io/badge/Telegram_Bot_API-161b22?style=flat-square&logo=telegram&logoColor=white" alt="Telegram Bot API" />
+        <img src="https://img.shields.io/badge/FastAPI-161b22?style=flat-square&logo=fastapi&logoColor=00e5ff" alt="FastAPI" />
+        <img src="https://img.shields.io/badge/PostgreSQL-161b22?style=flat-square&logo=postgresql&logoColor=00e5ff" alt="PostgreSQL" />
+        <img src="https://img.shields.io/badge/SQLite-161b22?style=flat-square&logo=sqlite&logoColor=00e5ff" alt="SQLite" />
+        <img src="https://img.shields.io/badge/SQLAlchemy-161b22?style=flat-square&logo=sqlalchemy&logoColor=ff4ecd" alt="SQLAlchemy" />
+        <img src="https://img.shields.io/badge/-asyncpg-161b22?style=flat-square&labelColor=00e5ff" alt="asyncpg" />
+        <img src="https://img.shields.io/badge/-Alembic-161b22?style=flat-square&labelColor=ff4ecd" alt="Alembic" />
+        <img src="https://img.shields.io/badge/Telegram_Bot_API-161b22?style=flat-square&logo=telegram&logoColor=00e5ff" alt="Telegram Bot API" />
       </td>
     </tr>
     <tr>
       <td><strong>AI / ML / Inference</strong></td>
       <td>
-        <img src="https://img.shields.io/badge/ONNX_Runtime-161b22?style=flat-square&logo=onnx&logoColor=white" alt="ONNX Runtime" />
-        <img src="https://img.shields.io/badge/PyTorch-161b22?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />
-        <img src="https://img.shields.io/badge/RAG_Architectures-161b22?style=flat-square" alt="RAG Architectures" />
-        <img src="https://img.shields.io/badge/Vector_Search-161b22?style=flat-square" alt="Vector Search" />
-        <img src="https://img.shields.io/badge/llama--server_%2F_LM_Studio-161b22?style=flat-square" alt="llama-server / LM Studio" />
-        <img src="https://img.shields.io/badge/Prompt_Engineering-161b22?style=flat-square" alt="Prompt Engineering" />
+        <img src="https://img.shields.io/badge/ONNX_Runtime-161b22?style=flat-square&logo=onnx&logoColor=00e5ff" alt="ONNX Runtime" />
+        <img src="https://img.shields.io/badge/PyTorch-161b22?style=flat-square&logo=pytorch&logoColor=ff4ecd" alt="PyTorch" />
+        <img src="https://img.shields.io/badge/-RAG_Architectures-161b22?style=flat-square&labelColor=00e5ff" alt="RAG Architectures" />
+        <img src="https://img.shields.io/badge/-Vector_Search-161b22?style=flat-square&labelColor=ff4ecd" alt="Vector Search" />
+        <img src="https://img.shields.io/badge/-llama--server_%2F_LM_Studio-161b22?style=flat-square&labelColor=00e5ff" alt="llama-server / LM Studio" />
+        <img src="https://img.shields.io/badge/-Prompt_Engineering-161b22?style=flat-square&labelColor=ff4ecd" alt="Prompt Engineering" />
       </td>
     </tr>
     <tr>
       <td><strong>Systems &amp; Desktop</strong></td>
       <td>
-        <img src="https://img.shields.io/badge/Win32_API-161b22?style=flat-square" alt="Win32 API" />
-        <img src="https://img.shields.io/badge/D--Bus_%2F_HID_%2F_BLE-161b22?style=flat-square&logo=bluetooth&logoColor=white" alt="D-Bus / HID / BLE" />
-        <img src="https://img.shields.io/badge/.NET_WPF-161b22?style=flat-square&logo=dotnet&logoColor=white" alt=".NET WPF" />
-        <img src="https://img.shields.io/badge/PyQt5-161b22?style=flat-square&logo=qt&logoColor=white" alt="PyQt5" />
+        <img src="https://img.shields.io/badge/-Win32_API-161b22?style=flat-square&labelColor=00e5ff" alt="Win32 API" />
+        <img src="https://img.shields.io/badge/D--Bus_%2F_HID_%2F_BLE-161b22?style=flat-square&logo=bluetooth&logoColor=00e5ff" alt="D-Bus / HID / BLE" />
+        <img src="https://img.shields.io/badge/.NET_WPF-161b22?style=flat-square&logo=dotnet&logoColor=ff4ecd" alt=".NET WPF" />
+        <img src="https://img.shields.io/badge/PyQt5-161b22?style=flat-square&logo=qt&logoColor=00e5ff" alt="PyQt5" />
       </td>
     </tr>
     <tr>
       <td><strong>Infra &amp; Tools</strong></td>
       <td>
-        <img src="https://img.shields.io/badge/Docker-161b22?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
-        <img src="https://img.shields.io/badge/Git-161b22?style=flat-square&logo=git&logoColor=white" alt="Git" />
-        <img src="https://img.shields.io/badge/GitHub_Actions-161b22?style=flat-square&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-        <img src="https://img.shields.io/badge/Linux-161b22?style=flat-square&logo=linux&logoColor=white" alt="Linux" />
-        <img src="https://img.shields.io/badge/VMware_Labs-161b22?style=flat-square&logo=vmware&logoColor=white" alt="VMware Labs" />
+        <img src="https://img.shields.io/badge/Docker-161b22?style=flat-square&logo=docker&logoColor=00e5ff" alt="Docker" />
+        <img src="https://img.shields.io/badge/Git-161b22?style=flat-square&logo=git&logoColor=ff4ecd" alt="Git" />
+        <img src="https://img.shields.io/badge/GitHub_Actions-161b22?style=flat-square&logo=githubactions&logoColor=00e5ff" alt="GitHub Actions" />
+        <img src="https://img.shields.io/badge/Linux-161b22?style=flat-square&logo=linux&logoColor=ff4ecd" alt="Linux" />
+        <img src="https://img.shields.io/badge/VMware_Labs-161b22?style=flat-square&logo=vmware&logoColor=00e5ff" alt="VMware Labs" />
       </td>
     </tr>
     <tr>
       <td><strong>Supporting</strong></td>
       <td>
-        <img src="https://img.shields.io/badge/React-161b22?style=flat-square&logo=react&logoColor=white" alt="React" />
-        <img src="https://img.shields.io/badge/Vite-161b22?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-        <img src="https://img.shields.io/badge/HTML%2FCSS-161b22?style=flat-square&logo=html5&logoColor=white" alt="HTML/CSS" />
-        <img src="https://img.shields.io/badge/Flask-161b22?style=flat-square&logo=flask&logoColor=white" alt="Flask" />
-        <img src="https://img.shields.io/badge/Streamlit-161b22?style=flat-square&logo=streamlit&logoColor=white" alt="Streamlit" />
-        <img src="https://img.shields.io/badge/Pillow-161b22?style=flat-square" alt="Pillow" />
-        <img src="https://img.shields.io/badge/Tinkoff_Invest_API-161b22?style=flat-square" alt="Tinkoff Invest API" />
+        <img src="https://img.shields.io/badge/React-161b22?style=flat-square&logo=react&logoColor=00e5ff" alt="React" />
+        <img src="https://img.shields.io/badge/Vite-161b22?style=flat-square&logo=vite&logoColor=ff4ecd" alt="Vite" />
+        <img src="https://img.shields.io/badge/HTML%2FCSS-161b22?style=flat-square&logo=html5&logoColor=00e5ff" alt="HTML/CSS" />
+        <img src="https://img.shields.io/badge/Flask-161b22?style=flat-square&logo=flask&logoColor=ff4ecd" alt="Flask" />
+        <img src="https://img.shields.io/badge/Streamlit-161b22?style=flat-square&logo=streamlit&logoColor=00e5ff" alt="Streamlit" />
+        <img src="https://img.shields.io/badge/-Pillow-161b22?style=flat-square&labelColor=ff4ecd" alt="Pillow" />
+        <img src="https://img.shields.io/badge/-Tinkoff_Invest_API-161b22?style=flat-square&labelColor=00e5ff" alt="Tinkoff Invest API" />
       </td>
     </tr>
   </tbody>
@@ -207,5 +211,4 @@ Also public: [**`financial_exchange`**](https://github.com/fawk-qp/financial_exc
 ### Links
 
 - **GitHub:** [github.com/fawk-qp](https://github.com/fawk-qp)
-- **Telegram:** `[add-telegram-link]`
-- **Email:** `[add-email-address]`
+- **Email:** [habirovrad@gmail.com](mailto:habirovrad@gmail.com)
