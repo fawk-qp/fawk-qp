@@ -68,7 +68,7 @@
 
 | Project | Stack | Focus & Architecture |
 | :--- | :--- | :--- |
-| [**batt-tray**](https://github.com/fawk-qp/batt-tray) `v1.4.0` | `Rust` · `C++17` · `Win32` · `Bluetooth` | Minimal native Windows tray utility reading peripheral HID/Bluetooth battery telemetry without background vendor suites. |
+| [**batt-tray**](https://github.com/fawk-qp/batt-tray) `v1.4.0` | `Rust` · `C++17` · `Win32` · `libdbus` · `HID / BLE` | Lightweight native Windows & Linux tray utility reading peripheral HID/Bluetooth battery telemetry (`~2–5 MB` RAM) with zero runtime dependencies. |
 | [**ChGhost**](https://github.com/fawk-qp/ChGhost) `v2.3.1` | `C#` · `.NET 10 WPF` · `ONNX Runtime` · `Stockfish UCI` | Desktop chess assistant with local `pieces_48x48_tiny.onnx` board inference, Win32 overlay/hotkey integration, Stockfish UCI communication, and 14 xUnit tests. |
 | [**campusmind**](https://github.com/fawk-qp/campusmind) | `FastAPI` · `PostgreSQL` · `SQLAlchemy` · `asyncpg` · `Alembic` · `Telethon` · `React / Vite` | Async study knowledge base uniting Telegram channel ingestion, schema-migrated Postgres storage, and RAG over local LLM endpoints. |
 | [**Neuro_Project**](https://github.com/fawk-qp/Neuro_Project) | `Python` · `PyTorch` · `MNE` · `SHAP` · `FastAPI` · `Streamlit` · `Docker Compose` | End-to-end EEG preprocessing and explainable ML classification pipeline with containerized API inference and interactive visual dashboards. |
