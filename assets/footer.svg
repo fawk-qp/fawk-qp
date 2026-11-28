@@ -32,15 +32,40 @@
   <rect x="1" y="1" width="898" height="114" rx="14" fill="url(#fBg)" stroke="#3B237A" stroke-width="1.4"/>
   <rect x="1" y="1" width="898" height="114" rx="14" fill="url(#halftone)"/>
 
-  <!-- Neon waves cleanly tucked below text -->
-  <path d="M 10 95 C 180 78, 320 108, 460 92 C 600 76, 730 104, 890 86" stroke="url(#wave1)" stroke-width="2.2"/>
-  <path d="M 10 101 C 210 110, 340 82, 500 98 C 660 112, 760 84, 890 96" stroke="url(#wave2)" stroke-width="1.6"/>
+  <!-- Animated SMIL neon waves tucked cleanly below text -->
+  <path d="M 10 95 C 180 79, 320 107, 460 92 C 600 77, 730 105, 890 87" stroke="url(#wave1)" stroke-width="2.2">
+    <animate attributeName="d"
+      dur="5s"
+      repeatCount="indefinite"
+      values="M 10 95 C 180 79, 320 107, 460 92 C 600 77, 730 105, 890 87;
+              M 10 88 C 180 106, 320 80, 460 95 C 600 106, 730 79, 890 96;
+              M 10 98 C 180 105, 320 79, 460 91 C 600 107, 730 81, 890 94;
+              M 10 89 C 180 80, 320 106, 460 94 C 600 80, 730 106, 890 88;
+              M 10 95 C 180 79, 320 107, 460 92 C 600 77, 730 105, 890 87" />
+  </path>
+  <path d="M 10 101 C 210 108, 340 82, 500 97 C 660 110, 760 84, 890 96" stroke="url(#wave2)" stroke-width="1.6">
+    <animate attributeName="d"
+      dur="7s"
+      repeatCount="indefinite"
+      values="M 10 101 C 210 108, 340 82, 500 97 C 660 110, 760 84, 890 96;
+              M 10 91 C 210 83, 340 108, 500 92 C 660 83, 760 109, 890 90;
+              M 10 99 C 210 85, 340 106, 500 99 C 660 85, 760 107, 890 102;
+              M 10 101 C 210 108, 340 82, 500 97 C 660 110, 760 84, 890 96" />
+  </path>
 
-  <!-- Twinkling 4-point anime stars -->
-  <path class="tw1" d="M72 22 L74.5 29 L81.5 31.5 L74.5 34 L72 41 L69.5 34 L62.5 31.5 L69.5 29 Z" fill="#00F0FF"/>
-  <path class="tw2" d="M828 22 L830.5 29 L837.5 31.5 L830.5 34 L828 41 L825.5 34 L818.5 31.5 L825.5 29 Z" fill="#FF2A85"/>
-  <circle class="tw2" cx="122" cy="70" r="2.2" fill="#FBBF24"/>
-  <circle class="tw1" cx="778" cy="68" r="2.2" fill="#FBBF24"/>
+  <!-- Twinkling 4-point anime stars (native SMIL opacity) -->
+  <path class="tw1" d="M72 22 L74.5 29 L81.5 31.5 L74.5 34 L72 41 L69.5 34 L62.5 31.5 L69.5 29 Z" fill="#00F0FF">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="3.1s" repeatCount="indefinite" />
+  </path>
+  <path class="tw2" d="M828 22 L830.5 29 L837.5 31.5 L830.5 34 L828 41 L825.5 34 L818.5 31.5 L825.5 29 Z" fill="#FF2A85">
+    <animate attributeName="opacity" values="1;0.35;1" dur="4.2s" repeatCount="indefinite" />
+  </path>
+  <circle class="tw2" cx="122" cy="70" r="2.2" fill="#FBBF24">
+    <animate attributeName="opacity" values="0.3;1;0.3" dur="3.7s" repeatCount="indefinite" />
+  </circle>
+  <circle class="tw1" cx="778" cy="68" r="2.2" fill="#FBBF24">
+    <animate attributeName="opacity" values="1;0.3;1" dur="2.9s" repeatCount="indefinite" />
+  </circle>
 
   <text x="450" y="42" text-anchor="middle" fill="#FFFFFF" font-size="14.5" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">
     Built cleanly in <tspan fill="#00F0FF">Python</tspan> · <tspan fill="#C4B5FD">C#</tspan> · <tspan fill="#FF2A85">Rust</tspan> · <tspan fill="#FBBF24">C++</tspan>

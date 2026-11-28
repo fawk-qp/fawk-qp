@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner.jpg" alt="fawk-qp neon banner" width="100%" />
+  <img src="./assets/banner-top.png" alt="fawk-qp top banner" width="100%" />
 </p>
 
 <p align="center">
@@ -136,4 +136,8 @@
 
 <p align="center">
   <img src="./assets/footer.svg" alt="fawk-qp footer" width="100%" />
+</p>
+
+<p align="center">
+  <img src="./assets/banner-bottom.png" alt="fawk-qp bottom banner" width="100%" />
 </p>
