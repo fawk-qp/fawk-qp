@@ -5,7 +5,7 @@
       <stop offset="18%" stop-color="#8B5CF6" stop-opacity="0.85"/>
       <stop offset="42%" stop-color="#00F0FF" stop-opacity="1"/>
       <stop offset="58%" stop-color="#FF2A85" stop-opacity="1"/>
-      <stop offset="82%" stop-color="#FF6B35" stop-opacity="0.85"/>
+      <stop offset="82%" stop-color="#8B5CF6" stop-opacity="0.85"/>
       <stop offset="100%" stop-color="#0D0B1A" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="pulseBeam" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -32,7 +32,7 @@
   <polygon points="418,14 424,10 430,14 424,18" fill="#00F0FF" opacity="0.8"/>
   <polygon points="470,14 476,10 482,14 476,18" fill="#FF2A85" opacity="0.8"/>
   <g class="star">
-    <path d="M450 2 L453 11 L462 14 L453 17 L450 26 L447 17 L438 14 L447 11 Z" fill="#FBBF24"/>
+    <path d="M450 2 L453 11 L462 14 L453 17 L450 26 L447 17 L438 14 L447 11 Z" fill="#8B5CF6"/>
     <circle cx="450" cy="14" r="2.2" fill="#FFFFFF"/>
   </g>
 </svg>
