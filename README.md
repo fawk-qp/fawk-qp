@@ -67,13 +67,19 @@
   </tr>
 </table>
 
-| Project | Stack | Focus & Architecture |
+<p align="center">
+  <a href="https://github.com/fawk-qp/financial_exchange">
+    <img src="./assets/project-benchmarks.svg" alt="financial_exchange and Verified Benchmarks" width="100%" />
+  </a>
+</p>
+
+| Project | Stack | Focus, Verification &amp; Architecture |
 | :--- | :--- | :--- |
-| [**batt-tray**](https://github.com/fawk-qp/batt-tray) `v1.4.0` | `Rust` · `C++17` · `Win32` · `libdbus` · `HID / BLE` | Lightweight native Windows & Linux tray utility reading peripheral HID/Bluetooth battery telemetry (`~2–5 MB` RAM) with zero runtime dependencies. |
-| [**ChGhost**](https://github.com/fawk-qp/ChGhost) `v2.3.1` | `C#` · `.NET 10 WPF` · `ONNX Runtime` · `Stockfish UCI` | Desktop chess assistant with local `pieces_48x48_tiny.onnx` board inference, Win32 overlay/hotkey integration, Stockfish UCI communication, and 14 xUnit tests. |
-| [**campusmind**](https://github.com/fawk-qp/campusmind) | `FastAPI` · `PostgreSQL` · `SQLAlchemy` · `asyncpg` · `Alembic` · `Telethon` · `React / Vite` | Async study knowledge base uniting Telegram channel ingestion, schema-migrated Postgres storage, and RAG over local LLM endpoints. |
-| [**Neuro_Project**](https://github.com/fawk-qp/Neuro_Project) | `Python` · `PyTorch` · `MNE` · `SHAP` · `FastAPI` · `Streamlit` · `Docker Compose` | End-to-end EEG preprocessing and explainable ML classification pipeline with containerized API inference and interactive visual dashboards. |
-| [**financial_exchange**](https://github.com/fawk-qp/financial_exchange) | `C++ (pybind11)` · `Python` · `Tinkoff Invest API` · `Telegram Bot` | Hybrid C++/Python brokerage integration bridging native compute bindings with Tinkoff Invest market APIs and bot notifications. |
+| [**batt-tray**](https://github.com/fawk-qp/batt-tray) `v1.4.0` | `Rust` · `C++17` · `Win32` · `libdbus` · `HID / BLE` | Native Windows &amp; Linux tray battery monitor (`4.23 MB` measured WS idle / `~6.1 MB` active, `280 KB` Rust binary, `SHA256SUMS` + attested builds, green Actions CI). |
+| [**ChGhost**](https://github.com/fawk-qp/ChGhost) `v2.4.2` | `C#` · `.NET 10 WPF` · `ONNX Runtime` · `Stockfish UCI` | Chess board overlay trainer with dual ONNX vision (`pieces_64x64_universal.onnx` + `48x48` fallback), `PerMonitorV2` click-through overlay, repetition-aware blitz anti-draw, and **377/377 xUnit tests** passing (`28` suites + `7` Python ML tests). |
+| [**campusmind**](https://github.com/fawk-qp/campusmind) `tg-study-rag` | `FastAPI` · `PostgreSQL` · `SQLAlchemy` · `asyncpg` · `Alembic` · `Telethon` · `React / Vite` | Async Telegram study-chat ingestion (`Telethon`), schema-migrated Postgres storage, and RAG search with modular LLM/embedding providers (**backend + frontend CI green**). |
+| [**Neuro_Project**](https://github.com/fawk-qp/Neuro_Project) | `Python` · `PyTorch` · `MNE` · `SHAP` · `FastAPI` · `Streamlit` · `Docker Compose` | EEG signal preprocessing (`EEG-2D-CNN` + XGBoost `98.06%` CV in `model_meta.json`), SHAP explainability, containerized FastAPI serving, and Streamlit dashboard (**CI green**). |
+| [**financial_exchange**](https://github.com/fawk-qp/financial_exchange) | `C++ (pybind11)` · `Python` · `Tinkoff Invest API` · `Telegram Bot` | Hybrid C++/Python Markowitz MPT &amp; Efficient Frontier engine (`cpp_core` + Python fallback) wired to Tinkoff Invest market APIs and Telegram bot (**CI green**). |
 
 <p align="center">
   <img src="./assets/divider.svg" alt="" width="100%" />
@@ -131,9 +137,9 @@
 
 ## Currently Exploring
 
-- **AI Red Teaming &amp; LLM Security:** adversarial testing and vulnerability scanning of local/API language models using `Garak` and `Promptfoo`.
-- **Offensive Security &amp; Isolated Network Labs:** adversary emulation, network/AD recon (`Nmap`, `BloodHound`, `NetExec`), and CTF challenges inside isolated `Parrot OS` + Linux `VMware` Host-Only labs.
-- **Low-level Systems &amp; Hardening:** zero-dependency `Rust` / `C++` utilities, Win32 process mitigation policies, and reproducible binary provenance.
+- **Local LLM Serving, RAG &amp; AI Red Teaming:** hybrid retrieval pipelines (`campusmind` / `tg-study-rag`) over local `llama-server` / LM Studio endpoints paired with adversarial evaluation (`Garak`, `Promptfoo`).
+- **Async Backends &amp; Isolated Security Labs:** high-throughput `FastAPI` + `PostgreSQL` / `asyncpg` services alongside network/AD recon (`Nmap`, `BloodHound`, `NetExec`) inside isolated `Parrot OS` + Linux `VMware` Host-Only labs.
+- **Native Systems &amp; Binary Hardening:** zero-dependency `Rust` / `C++` utilities (`batt-tray`), `.NET 10` ONNX desktop vision (`ChGhost`), Win32 process mitigation policies, and attested release provenance (`SHA256SUMS`).
 
 <p align="center">
   <img src="./assets/footer.svg" alt="fawk-qp footer" width="100%" />

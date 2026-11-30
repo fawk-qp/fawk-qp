@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 104" width="880" height="104" fill="none">
+  <rect x="1" y="2" width="430" height="100" rx="10" fill="#130F26" stroke="#3B237A" stroke-width="1.5"/>
+  <rect x="1" y="16" width="3.5" height="72" rx="1.75" fill="#C026D3"/>
+  <text x="18" y="27" fill="#00F0FF" font-size="13.5" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">financial_exchange</text>
+  <text x="415" y="27" text-anchor="end" fill="#22C55E" font-size="10" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">CI: PASSING</text>
+  <text x="18" y="48" fill="#E2D9F3" font-size="11.2" font-family="Segoe UI, system-ui, sans-serif">Hybrid C++ (pybind11) Markowitz MPT core + Tinkoff Invest API &amp; Telegram bot</text>
+  <text x="18" y="65" fill="#9D8EC7" font-size="10.2" font-family="JetBrains Mono, Consolas, monospace">Efficient Frontier · GIL-free native engine · Pure-Python graceful fallback</text>
+  <circle cx="23" cy="83" r="4" fill="#3572A5"/>
+  <text x="33" y="87" fill="#C4B5FD" font-size="10.5" font-family="Segoe UI, system-ui, sans-serif">Python / C++</text>
+  <text x="415" y="87" text-anchor="end" fill="#9D8EC7" font-size="10" font-family="JetBrains Mono, Consolas, monospace">6 commits · MIT</text>
+
+  <rect x="449" y="2" width="430" height="100" rx="10" fill="#130F26" stroke="#3B237A" stroke-width="1.5"/>
+  <rect x="449" y="16" width="3.5" height="72" rx="1.75" fill="#00F0FF"/>
+  <text x="466" y="27" fill="#FF2A85" font-size="13.5" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">Verified Runtime &amp; Build Benchmarks</text>
+  <text x="863" y="27" text-anchor="end" fill="#FBBF24" font-size="10" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">Measured</text>
+  <text x="466" y="48" fill="#E2D9F3" font-size="11.2" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#00F0FF">ChGhost v2.4.2</tspan>   377/377 xUnit tests pass (3s, .NET 10)</text>
+  <text x="466" y="66" fill="#E2D9F3" font-size="11.2" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#C4B5FD">batt-tray v1.4</tspan>   4.23 MB WS baseline · 280 KB bin · attested</text>
+  <text x="466" y="84" fill="#E2D9F3" font-size="11.2" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#FF2A85">CI Workflows</tspan>     4/4 green (batt-tray, campusmind, Neuro, Fin)</text>
+</svg>
