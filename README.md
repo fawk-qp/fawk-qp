@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <strong>Radim</strong> · AI Engineering · Backend · Systems &amp; Security<br/>
+  <strong>Radim</strong> · AI Engineering · Backend Architecture · Systems &amp; Security<br/>
   ITMO University (SE &amp; CS), Saint Petersburg · Building local LLM retrieval services, async backends, security labs, and zero-bloat native utilities.
 </p>
 
@@ -19,15 +19,16 @@
 
 ## Telemetry & Contribution Activity
 
-<p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=fawk-qp&show_icons=true&hide_border=false&border_color=3B237A&border_radius=12&bg_color=130F26&title_color=00F0FF&icon_color=FF2A85&text_color=E2D9F3&ring_color=8B5CF6&include_all_commits=true" alt="fawk-qp GitHub Stats" height="175" />
-  &nbsp;
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=fawk-qp&layout=compact&langs_count=6&hide_border=false&border_color=3B237A&border_radius=12&bg_color=130F26&title_color=FF2A85&text_color=E2D9F3&icon_color=00F0FF" alt="Top Languages" height="175" />
-</p>
-
-<p align="center">
-  <img src="https://streak-stats.demolab.com?user=fawk-qp&hide_border=false&border=3B237A&border_radius=12&background=130F26&stroke=8B5CF6&ring=00F0FF&fire=FF2A85&currStreakNum=FBBF24&sideNums=E2D9F3&currStreakLabel=00F0FF&sideLabels=C4B5FD&dates=9CA3AF" alt="GitHub Contribution Streak" height="175" />
-</p>
+<table align="center" width="100%">
+  <tr>
+    <td width="50%" align="center">
+      <img src="./assets/repo-telemetry.svg" alt="Repository Commit Telemetry" width="100%" />
+    </td>
+    <td width="50%" align="center">
+      <img src="./assets/lang-streak.svg" alt="Language Mix and Contribution Streak" width="100%" />
+    </td>
+  </tr>
+</table>
 
 <p align="center">
   <img src="./assets/activity-graph.svg" alt="Contribution Pulse and Activity Heatmap" width="100%" />
