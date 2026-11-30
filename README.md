@@ -10,7 +10,7 @@
 <p align="center">
   <a href="https://github.com/fawk-qp"><img src="https://img.shields.io/badge/-GitHub%20%40fawk--qp-130F26?style=flat-square&labelColor=8B5CF6&logo=github&logoColor=FFFFFF" alt="GitHub @fawk-qp" /></a>
   &nbsp;
-  <a href="mailto:habirovrad@gmail.com"><img src="https://img.shields.io/badge/-habirovrad%40gmail.com-130F26?style=flat-square&labelColor=FF2A85&logo=gmail&logoColor=FFFFFF" alt="habirovrad@gmail.com" /></a>
+  <a href="https://t.me/fawkqp"><img src="https://img.shields.io/badge/-@fawkqp-130F26?style=flat-square&labelColor=00F0FF&logo=telegram&logoColor=130F26" alt="Telegram @fawkqp" /></a>
 </p>
 
 <p align="center">
