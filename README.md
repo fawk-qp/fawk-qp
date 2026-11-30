@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner-top.png" alt="fawk-qp top banner" width="100%" />
+  <img src="./assets/banner-top.svg" alt="Radim — AI Engineering banner" width="100%" />
 </p>
 
 <p align="center">
@@ -20,9 +20,48 @@
 ## Telemetry & Contribution Activity
 
 <p align="center">
-  <img src="https://github-readme-stats.vercel.app/api?username=fawk-qp&show_icons=true&hide_border=false&border_color=3B237A&border_radius=12&bg_color=130F26&title_color=00F0FF&icon_color=FF2A85&text_color=E2D9F3&ring_color=8B5CF6&include_all_commits=true" alt="fawk-qp GitHub Stats" height="175" />
-  &nbsp;
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=fawk-qp&layout=compact&langs_count=6&hide_border=false&border_color=3B237A&border_radius=12&bg_color=130F26&title_color=FF2A85&text_color=E2D9F3&icon_color=00F0FF" alt="Top Languages" height="175" />
+  <table>
+    <tr>
+      <td width="25%" align="center" style="background:#130F26;border:1px solid #3B237A;border-radius:12px;padding:14px 8px;">
+        <div style="color:#00F0FF;font-size:26px;font-weight:700;">5</div>
+        <div style="color:#C4B5FD;font-size:11px;letter-spacing:1px;text-transform:uppercase;">Public Repos</div>
+      </td>
+      <td width="4%"></td>
+      <td width="25%" align="center" style="background:#130F26;border:1px solid #3B237A;border-radius:12px;padding:14px 8px;">
+        <div style="color:#FF2A85;font-size:26px;font-weight:700;">267/267</div>
+        <div style="color:#C4B5FD;font-size:11px;letter-spacing:1px;text-transform:uppercase;">ChGhost Tests</div>
+      </td>
+      <td width="4%"></td>
+      <td width="25%" align="center" style="background:#130F26;border:1px solid #3B237A;border-radius:12px;padding:14px 8px;">
+        <div style="color:#8B5CF6;font-size:26px;font-weight:700;">4.23 MB</div>
+        <div style="color:#C4B5FD;font-size:11px;letter-spacing:1px;text-transform:uppercase;">batt-tray RAM</div>
+      </td>
+      <td width="4%"></td>
+      <td width="25%" align="center" style="background:#130F26;border:1px solid #3B237A;border-radius:12px;padding:14px 8px;">
+        <div style="color:#FBBF24;font-size:26px;font-weight:700;">CI ✓</div>
+        <div style="color:#C4B5FD;font-size:11px;letter-spacing:1px;text-transform:uppercase;">Green Pipelines</div>
+      </td>
+    </tr>
+  </table>
+</p>
+
+<p align="center">
+  <table>
+    <tr>
+      <td width="33%" align="center" style="background:#130F26;border:1px solid #3B237A;border-radius:12px;padding:12px 8px;">
+        <div style="color:#E2D9F3;font-size:13px;font-weight:600;">ChGhost <span style="color:#00F0FF;">v2.4.2</span></div>
+        <div style="color:#9CA3AF;font-size:11px;">C# · .NET 10 · ONNX · Stockfish</div>
+      </td>
+      <td width="33%" align="center" style="background:#130F26;border:1px solid #3B237A;border-radius:12px;padding:12px 8px;">
+        <div style="color:#E2D9F3;font-size:13px;font-weight:600;">batt-tray <span style="color:#FF2A85;">v1.4.0</span></div>
+        <div style="color:#9CA3AF;font-size:11px;">Rust · C++17 · Win32 · libdbus</div>
+      </td>
+      <td width="33%" align="center" style="background:#130F26;border:1px solid #3B237A;border-radius:12px;padding:12px 8px;">
+        <div style="color:#E2D9F3;font-size:13px;font-weight:600;">tg-study-rag</div>
+        <div style="color:#9CA3AF;font-size:11px;">FastAPI · Postgres · Telethon · RAG</div>
+      </td>
+    </tr>
+  </table>
 </p>
 
 <p align="center">
@@ -68,9 +107,9 @@
 
 | Project | Stack | Focus & Architecture |
 | :--- | :--- | :--- |
-| [**batt-tray**](https://github.com/fawk-qp/batt-tray) `v1.4.0` | `Rust` · `C++17` · `Win32` · `libdbus` · `HID / BLE` | Lightweight native Windows & Linux tray utility reading peripheral HID/Bluetooth battery telemetry (`~2–5 MB` RAM) with zero runtime dependencies. |
-| [**ChGhost**](https://github.com/fawk-qp/ChGhost) `v2.3.1` | `C#` · `.NET 10 WPF` · `ONNX Runtime` · `Stockfish UCI` | Desktop chess assistant with local `pieces_48x48_tiny.onnx` board inference, Win32 overlay/hotkey integration, Stockfish UCI communication, and 14 xUnit tests. |
-| [**campusmind**](https://github.com/fawk-qp/campusmind) | `FastAPI` · `PostgreSQL` · `SQLAlchemy` · `asyncpg` · `Alembic` · `Telethon` · `React / Vite` | Async study knowledge base uniting Telegram channel ingestion, schema-migrated Postgres storage, and RAG over local LLM endpoints. |
+| [**batt-tray**](https://github.com/fawk-qp/batt-tray) `v1.4.0` | `Rust` · `C++17` · `Win32` · `libdbus` · `HID / BLE` | Lightweight native Windows & Linux tray utility reading peripheral HID/Bluetooth battery telemetry (~4.23 MB RAM measured) with zero runtime dependencies. |
+| [**ChGhost**](https://github.com/fawk-qp/ChGhost) `v2.4.2` | `C#` · `.NET 10 WPF` · `ONNX Runtime` · `Stockfish UCI` | Desktop chess assistant with universal `64x64`/`48x48` ONNX board inference, Win32 overlay/hotkey integration, Stockfish UCI communication, and 267 xUnit tests. |
+| [**tg-study-rag**](https://github.com/fawk-qp/campusmind) | `FastAPI` · `PostgreSQL` · `SQLAlchemy` · `asyncpg` · `Alembic` · `Telethon` · `React / Vite` | Async study knowledge base uniting Telegram channel ingestion, schema-migrated Postgres storage, and RAG over local LLM endpoints. |
 | [**Neuro_Project**](https://github.com/fawk-qp/Neuro_Project) | `Python` · `PyTorch` · `MNE` · `SHAP` · `FastAPI` · `Streamlit` · `Docker Compose` | End-to-end EEG preprocessing and explainable ML classification pipeline with containerized API inference and interactive visual dashboards. |
 | [**financial_exchange**](https://github.com/fawk-qp/financial_exchange) | `C++ (pybind11)` · `Python` · `Tinkoff Invest API` · `Telegram Bot` | Hybrid C++/Python brokerage integration bridging native compute bindings with Tinkoff Invest market APIs and bot notifications. |
 
