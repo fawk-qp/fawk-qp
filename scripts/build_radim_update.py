@@ -148,20 +148,29 @@ def refresh_gql_snapshot(gql_path):
     return parsed
 
 
-def grade_obsidian_mono(img: Image.Image) -> Image.Image:
+def grade_obsidian_mono(
+    img: Image.Image,
+    shadow_floor: float = 0.28,
+    highlight_gamma: float = 1.0,
+    sky_suppress: float = 0.0,
+    sharpness: float = 1.15,
+) -> Image.Image:
     """Unified monochrome obsidian grading curve shared across all three banners."""
     has_alpha = img.mode == "RGBA"
     alpha_band = img.getchannel("A") if has_alpha else None
-    rgb = img.convert("RGB")
-    rgb = ImageEnhance.Sharpness(rgb).enhance(1.15)
+    rgb = ImageEnhance.Sharpness(img.convert("RGB")).enhance(sharpness)
     arr = np.asarray(rgb, dtype=np.float32) / 255.0
 
     # Photographic luminance weighting: sinks blue skies & indigo shadows cleanly to #0D1117
     # while lifting porcelain-white blossoms, Echidna's hair, and Naga's highlights.
     lum = 0.54 * arr[..., 0] + 0.40 * arr[..., 1] + 0.06 * arr[..., 2]
+    if sky_suppress > 0.0:
+        gb_excess = np.clip(0.5 * (arr[..., 1] + arr[..., 2]) - arr[..., 0], 0.0, 1.0)
+        lum = np.clip(lum - sky_suppress * gb_excess, 0.0, 1.0)
 
-    shadow_floor = 0.28
-    norm = np.clip((lum - shadow_floor) / (1.0 - shadow_floor), 0.0, 1.0)
+    norm = np.clip((lum - shadow_floor) / max(1e-5, 1.0 - shadow_floor), 0.0, 1.0)
+    if highlight_gamma != 1.0:
+        norm = np.power(norm, highlight_gamma)
     s_curve = norm * norm * (3.0 - 2.0 * norm)
     toned = np.clip(0.58 * np.power(norm, 0.92) + 0.42 * s_curve, 0.0, 1.0)
 
@@ -269,49 +278,35 @@ def blend_outer_border_obsidian(img_rgba: Image.Image, edge_x=22.0, edge_y=16.0)
     return Image.fromarray(np.clip(blended, 0, 255).astype(np.uint8), mode="RGB")
 
 
-def extract_real_sakura_accent(tree_raw: Image.Image, crop_frac, target_size, flip_x=False, key_shadows=False, opacity=1.0):
-    """Crop real cherry branches/petals from tree-source, apply unified grade_obsidian_mono, and soft-feather."""
-    tw, th = tree_raw.size
-    x0 = int(round(crop_frac[0] * tw))
-    y0 = int(round(crop_frac[1] * th))
-    x1 = int(round(crop_frac[2] * tw))
-    y1 = int(round(crop_frac[3] * th))
-    patch = tree_raw.crop((x0, y0, x1, y1))
-    if flip_x:
-        patch = patch.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
-    resized = patch.resize(target_size, Image.Resampling.LANCZOS)
-    graded = grade_obsidian_mono(resized)
-
-    if key_shadows:
-        # Suppress sky & background noise cleanly into alpha=0 so only crisp white blossoms appear
-        rgb = np.asarray(graded.convert("RGB"), dtype=np.float32)
-        lum = (rgb[..., 0] - CANVAS_RGB[0]) / max(1.0, 242.0 - CANVAS_RGB[0])
-        alpha_key = smoothstep(0.28, 0.56, lum) * opacity
-        graded.putalpha(Image.fromarray(np.clip(alpha_key * 255.0, 0, 255).astype(np.uint8), mode="L"))
-    elif opacity < 1.0:
-        a = np.asarray(graded.getchannel("A"), dtype=np.float32) * opacity
-        graded.putalpha(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), mode="L"))
-
-    return graded
-
-
 def build_hero_tree_banner(assets_dir, tree_art_path=None):
-    """Build Banner 1 (Top Hero — assets/banner-hero-tree.png, 1600x480) with real cherry tree photograph."""
+    """Build Banner 1 (Top Hero — assets/banner-hero-tree.png, 1600x480) with nocturnal cherry branches."""
     W, H = 1600, 480
     source_path = resolve_tree_source(assets_dir, tree_art_path)
     raw_tree = Image.open(source_path).convert("RGB")
     base = create_obsidian_canvas(W, H, halo_center=(1180.0, 240.0), halo_radii=(420.0, 240.0), dot_opacity=0.05)
 
-    # Crop dense weeping branch canopy (~2.29:1) for crisp detail across the right ~68% of the hero canvas
+    # Crop watermark-free nocturnal yozakura branch region before mirroring so branches arch inward from right
     tw, th = raw_tree.size
-    tree_crop = raw_tree.crop((int(tw * 0.04), int(th * 0.06), tw, int(th * 0.64)))
-    target_w = 1120
-    resized = tree_crop.resize((target_w, H), Image.Resampling.LANCZOS)
-    graded = grade_obsidian_mono(resized)
-    feathered = apply_feathered_mask(graded, left_fade=390.0, right_fade=95.0, top_fade=44.0, bottom_fade=52.0)
+    clean_crop = raw_tree.crop((int(tw * 0.02), int(th * 0.01), int(tw * 0.89), int(th * 0.85)))
+    flipped_tree = clean_crop.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    target_w = 1040
+    cw, ch = flipped_tree.size
+    scaled_h = int(round(target_w * (ch / float(cw))))
+    resized = flipped_tree.resize((target_w, scaled_h), Image.Resampling.LANCZOS)
+    if scaled_h > H:
+        y_off = (scaled_h - H) // 2
+        resized = resized.crop((0, y_off, target_w, y_off + H))
+
+    graded = grade_obsidian_mono(
+        resized,
+        shadow_floor=0.14,
+        highlight_gamma=1.45,
+        sharpness=1.25,
+    )
+    feathered = apply_feathered_mask(graded, left_fade=340.0, right_fade=72.0, top_fade=34.0, bottom_fade=44.0)
 
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    layer.paste(feathered, (W - target_w, 0), feathered)
+    layer.paste(feathered, (W - target_w, (H - feathered.height) // 2), feathered)
     base = Image.alpha_composite(base, layer)
 
     # Left ~42% crisp monochrome Radim typography block
@@ -391,59 +386,54 @@ def build_hero_tree_banner(assets_dir, tree_art_path=None):
 
 
 def build_echidna_banner(assets_dir, echidna_art_path=None, tree_art_path=None):
-    """Build Banner 2 (Mid-Page — assets/banner-echidna.png, 1600x440) from 1:1 anime Echidna + real sakura branches."""
-    W, H = 1600, 440
+    """Build Banner 2 (Mid-Page — assets/banner-echidna.png, 1600x420) as a seamless widescreen Echidna frame."""
+    del tree_art_path  # Banner 2 is intentionally 100% pure widescreen Echidna without collage patches.
+    W, H = 1600, 420
     ech_path = resolve_echidna_source(assets_dir, echidna_art_path)
-    tree_path = resolve_tree_source(assets_dir, tree_art_path)
-
     raw_ech = Image.open(ech_path).convert("RGB")
-    raw_tree = Image.open(tree_path).convert("RGB")
-    base = create_obsidian_canvas(W, H, halo_center=(1120.0, 220.0), halo_radii=(360.0, 210.0), dot_opacity=0.05)
+    base = create_obsidian_canvas(W, H, halo_center=(808.0, 210.0), halo_radii=(580.0, 210.0), dot_opacity=0.04)
 
-    # 1. Left dark edge: sweeping real weeping cherry branches & white blossoms entering naturally from left edge
-    branch_left = extract_real_sakura_accent(
-        raw_tree,
-        crop_frac=(0.10, 0.08, 0.96, 0.72),
-        target_size=(840, H),
-        flip_x=True,
-        key_shadows=False,
-        opacity=0.94,
+    # Scale landscape 16:9 Echidna frame preserving exact 1:1 aspect ratio so full hair crown & collar fit cleanly
+    target_w = 1520
+    scaled_h = int(round(raw_ech.height * (target_w / float(raw_ech.width))))
+    ech_resized = raw_ech.resize((target_w, scaled_h), Image.Resampling.LANCZOS)
+    y0 = max(0, min(scaled_h - H, int(round(scaled_h * 0.095))))
+    ech_cropped = ech_resized.crop((0, y0, target_w, y0 + H))
+
+    ech_graded = grade_obsidian_mono(
+        ech_cropped,
+        shadow_floor=0.19,
+        highlight_gamma=1.20,
+        sky_suppress=0.08,
+        sharpness=1.22,
     )
-    branch_left = apply_feathered_mask(branch_left, left_fade=56.0, right_fade=360.0, top_fade=44.0, bottom_fade=54.0)
-    bl_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    bl_layer.paste(branch_left, (0, 0), branch_left)
-    base = Image.alpha_composite(base, bl_layer)
-
-    # 2. Right-center subject: authentic 1:1 anime Echidna graded with the exact same grade_obsidian_mono curve
-    # Smooth horizontal + top/bottom edge fade preserves her full face, glowing white hair, butterfly pin, and collar.
-    ech_w = int(round(raw_ech.width * (H / float(raw_ech.height))))
-    ech_resized = raw_ech.resize((ech_w, H), Image.Resampling.LANCZOS)
-    ech_graded = grade_obsidian_mono(ech_resized)
-    ech_masked = apply_feathered_mask(ech_graded, left_fade=250.0, right_fade=175.0, top_fade=22.0, bottom_fade=36.0)
+    ech_masked = apply_feathered_mask(ech_graded, left_fade=190.0, right_fade=190.0, top_fade=34.0, bottom_fade=44.0)
+    ech_masked = apply_radial_feather(ech_masked, cx_frac=0.505, cy_frac=0.49, rx_frac=0.52, ry_frac=0.66, inner=0.38)
 
     ech_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ech_layer.paste(ech_masked, (740, 0), ech_masked)
+    ech_layer.paste(ech_masked, ((W - target_w) // 2, 0), ech_masked)
     base = Image.alpha_composite(base, ech_layer)
 
-    out_img = blend_outer_border_obsidian(base, edge_x=22.0, edge_y=16.0)
+    out_img = blend_outer_border_obsidian(base, edge_x=24.0, edge_y=18.0)
     out_path = os.path.join(assets_dir, "banner-echidna.png")
     out_img.save(out_path, format="PNG", optimize=True)
-    print(f"Saved {out_path} ({os.path.getsize(out_path)} bytes, {W}x{H}, authentic anime Echidna + real sakura)")
+    print(f"Saved {out_path} ({os.path.getsize(out_path)} bytes, {W}x{H}, seamless widescreen anime Echidna)")
 
 
 def build_naga_footer_banner(assets_dir, naga_mode="mono", naga_source=None, tree_art_path=None):
     """Build Banner 3 (Bottom Footer — assets/banner-naga.png, 1600x480) from untouched Naga artwork."""
+    del tree_art_path
     W, H = 1600, 480
     src_path = resolve_naga_source(assets_dir, naga_source)
-    tree_path = resolve_tree_source(assets_dir, tree_art_path)
     raw = Image.open(src_path).convert("RGB")
-    raw_tree = Image.open(tree_path).convert("RGB")
 
-    # Preserve 100% of Naga's hat & face; scale cleanly to full 480px height
-    inner_h = H
-    scale = inner_h / raw.height
-    scaled_w = int(round(raw.width * scale))
-    resized = raw.resize((scaled_w, inner_h), Image.Resampling.LANCZOS)
+    # Widen Naga smoothly across the horizontal canvas while keeping 100% of her hat dome, face, collar, and trident
+    target_w = 1480
+    scaled_h = int(round(raw.height * (target_w / float(raw.width))))
+    resized = raw.resize((target_w, scaled_h), Image.Resampling.LANCZOS)
+    if scaled_h > H:
+        y0 = min(scaled_h - H, 4)
+        resized = resized.crop((0, y0, target_w, y0 + H))
 
     if naga_mode == "mono":
         graded = grade_obsidian_mono(resized)
@@ -453,40 +443,13 @@ def build_naga_footer_banner(assets_dir, naga_mode="mono", naga_source=None, tre
     else:
         raise ValueError(f"Unsupported --naga-mode: {naga_mode}")
 
-    feathered = apply_feathered_mask(graded, left_fade=270.0, right_fade=270.0, top_fade=26.0, bottom_fade=38.0)
+    feathered = apply_feathered_mask(graded, left_fade=145.0, right_fade=145.0, top_fade=22.0, bottom_fade=34.0)
 
-    base = create_obsidian_canvas(W, H, halo_center=(800.0, 240.0), halo_radii=(520.0, 220.0), dot_opacity=0.045)
-    paste_x = (W - scaled_w) // 2
+    base = create_obsidian_canvas(W, H, halo_center=(800.0, 240.0), halo_radii=(620.0, 220.0), dot_opacity=0.045)
+    paste_x = (W - target_w) // 2
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    layer.paste(feathered, (paste_x, 0), feathered)
+    layer.paste(feathered, (paste_x, (H - feathered.height) // 2), feathered)
     base = Image.alpha_composite(base, layer)
-
-    # Matching real photographic cherry branch & petal accents gently anchored in the outer dark wings
-    left_wing = extract_real_sakura_accent(
-        raw_tree,
-        crop_frac=(0.42, 0.14, 0.96, 0.72),
-        target_size=(340, 320),
-        flip_x=True,
-        key_shadows=False,
-        opacity=0.55,
-    )
-    left_wing = apply_feathered_mask(left_wing, left_fade=42.0, right_fade=190.0, top_fade=42.0, bottom_fade=140.0)
-    lw_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    lw_layer.paste(left_wing, (0, 0), left_wing)
-    base = Image.alpha_composite(base, lw_layer)
-
-    right_wing = extract_real_sakura_accent(
-        raw_tree,
-        crop_frac=(0.06, 0.10, 0.60, 0.68),
-        target_size=(340, 320),
-        flip_x=False,
-        key_shadows=False,
-        opacity=0.55,
-    )
-    right_wing = apply_feathered_mask(right_wing, left_fade=190.0, right_fade=42.0, top_fade=42.0, bottom_fade=140.0)
-    rw_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    rw_layer.paste(right_wing, (W - 340, 0), right_wing)
-    base = Image.alpha_composite(base, rw_layer)
 
     out_img = blend_outer_border_obsidian(base, edge_x=22.0, edge_y=16.0)
     out_path = os.path.join(assets_dir, "banner-naga.png")
@@ -1392,17 +1355,19 @@ def main():
     )
     parser.add_argument("--gql-json", default=DEFAULT_GQL_JSON, help="Path to GraphQL telemetry JSON snapshot.")
     parser.add_argument("--refresh-gql", action="store_true", help="Refresh GraphQL telemetry via gh CLI before building.")
+    parser.add_argument("--banners-only", action="store_true", help="Rebuild only the three PNG banner images without touching SVGs.")
     args = parser.parse_args()
 
     os.makedirs(args.assets_dir, exist_ok=True)
-    if args.refresh_gql:
+    if args.refresh_gql and not args.banners_only:
         refresh_gql_snapshot(args.gql_json)
 
     build_hero_tree_banner(args.assets_dir, tree_art_path=args.tree_art)
     build_echidna_banner(args.assets_dir, echidna_art_path=args.echidna_art, tree_art_path=args.tree_art)
     build_naga_footer_banner(args.assets_dir, naga_mode=args.naga_mode, naga_source=args.naga_source, tree_art_path=args.tree_art)
-    build_divider_svg(args.assets_dir)
-    build_telemetry_and_showcase(args.assets_dir, args.gql_json)
+    if not args.banners_only:
+        build_divider_svg(args.assets_dir)
+        build_telemetry_and_showcase(args.assets_dir, args.gql_json)
 
 
 if __name__ == "__main__":
