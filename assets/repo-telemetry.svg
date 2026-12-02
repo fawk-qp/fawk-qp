@@ -1,29 +1,40 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 232" width="440" height="232" fill="none">
   <defs>
+    <linearGradient id="rtBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#0E131D"/>
+    </linearGradient>
     <linearGradient id="rtTrim" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#00F0FF"/>
       <stop offset="50%" stop-color="#8B5CF6"/>
       <stop offset="100%" stop-color="#FF2A85"/>
     </linearGradient>
+    <clipPath id="rtClip">
+      <rect x="1" y="1" width="438" height="230" rx="12"/>
+    </clipPath>
   </defs>
-  <rect x="1" y="1" width="438" height="230" rx="12" fill="#130F26" stroke="#3B237A" stroke-width="1.5"/>
-  <rect x="16" y="1" width="408" height="3" rx="1.5" fill="url(#rtTrim)"/>
+  <rect x="1" y="1" width="438" height="230" rx="12" fill="url(#rtBg)" stroke="#23293A" stroke-width="1.4"/>
+  <g clip-path="url(#rtClip)">
+    <rect x="18" y="1" width="404" height="2.5" rx="1.25" fill="url(#rtTrim)"/>
+    <text x="20" y="27" fill="#00F0FF" font-size="13" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">REPOSITORY COMMIT TELEMETRY</text>
+    <text x="420" y="27" text-anchor="end" fill="#94A3B8" font-size="9.8" font-family="JetBrains Mono, Consolas, monospace">Repo Snapshot</text>
 
-  <text x="18" y="27" fill="#00F0FF" font-size="13.5" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">REPOSITORY COMMIT TELEMETRY</text>
-  <text x="422" y="27" text-anchor="end" fill="#9D8EC7" font-size="10" font-family="JetBrains Mono, Consolas, monospace">Live Repo Audit</text>
+    <rect x="20" y="38" width="94" height="24" rx="6" fill="#111724" stroke="#00F0FF" stroke-opacity="0.4"/>
+    <text x="67" y="54" text-anchor="middle" fill="#E2E8F0" font-size="10.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#00F0FF">168</tspan> Contribs</text>
 
-  <!-- KPI strip -->
-  <rect x="18" y="38" width="96" height="24" rx="6" fill="#1B1538" stroke="#00F0FF" stroke-opacity="0.45"/>
-  <text x="66" y="54" text-anchor="middle" fill="#E2D9F3" font-size="10.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#00F0FF">151</tspan> Contribs</text>
+    <rect x="122" y="38" width="94" height="24" rx="6" fill="#111724" stroke="#FF2A85" stroke-opacity="0.4"/>
+    <text x="169" y="54" text-anchor="middle" fill="#E2E8F0" font-size="10.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#FF2A85">159</tspan> Commits</text>
 
-  <rect x="122" y="38" width="96" height="24" rx="6" fill="#1B1538" stroke="#FF2A85" stroke-opacity="0.45"/>
-  <text x="170" y="54" text-anchor="middle" fill="#E2D9F3" font-size="10.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#FF2A85">142</tspan> Commits</text>
+    <rect x="224" y="38" width="94" height="24" rx="6" fill="#111724" stroke="#8B5CF6" stroke-opacity="0.45"/>
+    <text x="271" y="54" text-anchor="middle" fill="#E2E8F0" font-size="10.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#C4B5FD">7</tspan> Repos</text>
 
-  <rect x="226" y="38" width="92" height="24" rx="6" fill="#1B1538" stroke="#8B5CF6" stroke-opacity="0.45"/>
-  <text x="272" y="54" text-anchor="middle" fill="#E2D9F3" font-size="10.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#C4B5FD">7</tspan> Repos</text>
+    <rect x="326" y="38" width="94" height="24" rx="6" fill="#111724" stroke="#FBBF24" stroke-opacity="0.4"/>
+    <text x="373" y="54" text-anchor="middle" fill="#E2E8F0" font-size="10.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#FBBF24">32/d</tspan> Peak</text>
 
-  <rect x="326" y="38" width="96" height="24" rx="6" fill="#1B1538" stroke="#FBBF24" stroke-opacity="0.45"/>
-  <text x="374" y="54" text-anchor="middle" fill="#E2D9F3" font-size="10.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#FBBF24">25/d</tspan> Peak</text>
+    <text x="20" y="84" fill="#F8FAFC" font-size="11.2" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">ChGhost v2.4.2</text><text x="20" y="95" fill="#94A3B8" font-size="8.8" font-family="JetBrains Mono, Consolas, monospace">C# .NET 10 · 377/377 xUnit</text><rect x="228" y="77" width="152" height="8.5" rx="4.25" fill="#151B28"/><rect x="228" y="77" width="152.0" height="8.5" rx="4.25" fill="#00F0FF"/><text x="420" y="84" text-anchor="end" fill="#00F0FF" font-size="10.8" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">40c</text><text x="20" y="112" fill="#F8FAFC" font-size="11.2" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">batt-tray v1.4.0</text><text x="20" y="123" fill="#94A3B8" font-size="8.8" font-family="JetBrains Mono, Consolas, monospace">Rust/C++ · 4.23 MB WS · CI pass</text><rect x="228" y="105" width="152" height="8.5" rx="4.25" fill="#151B28"/><rect x="228" y="105" width="106.4" height="8.5" rx="4.25" fill="#8B5CF6"/><text x="420" y="112" text-anchor="end" fill="#8B5CF6" font-size="10.8" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">28c</text><text x="20" y="140" fill="#F8FAFC" font-size="11.2" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">Neuro_Project</text><text x="20" y="151" fill="#94A3B8" font-size="8.8" font-family="JetBrains Mono, Consolas, monospace">XGBoost 98.06% CV · 45/45 tests</text><rect x="228" y="133" width="152" height="8.5" rx="4.25" fill="#151B28"/><rect x="228" y="133" width="72.2" height="8.5" rx="4.25" fill="#FBBF24"/><text x="420" y="140" text-anchor="end" fill="#FBBF24" font-size="10.8" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">19c</text><text x="20" y="168" fill="#F8FAFC" font-size="11.2" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">campusmind</text><text x="20" y="179" fill="#94A3B8" font-size="8.8" font-family="JetBrains Mono, Consolas, monospace">FastAPI · PG · 58 tests · CI pass</text><rect x="228" y="161" width="152" height="8.5" rx="4.25" fill="#151B28"/><rect x="228" y="161" width="68.4" height="8.5" rx="4.25" fill="#FF2A85"/><text x="420" y="168" text-anchor="end" fill="#FF2A85" font-size="10.8" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">18c</text><text x="20" y="196" fill="#F8FAFC" font-size="11.2" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">financial_exchange</text><text x="20" y="207" fill="#94A3B8" font-size="8.8" font-family="JetBrains Mono, Consolas, monospace">C++ pybind11 · 30 tests · CI pass</text><rect x="228" y="189" width="152" height="8.5" rx="4.25" fill="#151B28"/><rect x="228" y="189" width="34.2" height="8.5" rx="4.25" fill="#C026D3"/><text x="420" y="196" text-anchor="end" fill="#C026D3" font-size="10.8" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">9c</text>
 
-  <text x="18" y="82" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">ChGhost v2.4.2</text><text x="18" y="93" fill="#9D8EC7" font-size="9" font-family="JetBrains Mono, Consolas, monospace">C# .NET 10 · 377/377 xUnit</text><rect x="224" y="75" width="156" height="9" rx="4.5" fill="#1D163C"/><rect x="224" y="75" width="156.0" height="9" rx="4.5" fill="#00F0FF"/><text x="422" y="82" text-anchor="end" fill="#00F0FF" font-size="11" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">39c</text><text x="18" y="110" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">batt-tray v1.4.0</text><text x="18" y="121" fill="#9D8EC7" font-size="9" font-family="JetBrains Mono, Consolas, monospace">Rust/C++ · 4.23 MB WS · CI pass</text><rect x="224" y="103" width="156" height="9" rx="4.5" fill="#1D163C"/><rect x="224" y="103" width="108.0" height="9" rx="4.5" fill="#8B5CF6"/><text x="422" y="110" text-anchor="end" fill="#8B5CF6" font-size="11" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">27c</text><text x="18" y="138" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">campusmind (tg-study-rag)</text><text x="18" y="149" fill="#9D8EC7" font-size="9" font-family="JetBrains Mono, Consolas, monospace">FastAPI · PG · RAG · CI pass</text><rect x="224" y="131" width="156" height="9" rx="4.5" fill="#1D163C"/><rect x="224" y="131" width="60.0" height="9" rx="4.5" fill="#FF2A85"/><text x="422" y="138" text-anchor="end" fill="#FF2A85" font-size="11" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">15c</text><text x="18" y="166" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">Neuro_Project</text><text x="18" y="177" fill="#9D8EC7" font-size="9" font-family="JetBrains Mono, Consolas, monospace">PyTorch · 98.06% CV · CI pass</text><rect x="224" y="159" width="156" height="9" rx="4.5" fill="#1D163C"/><rect x="224" y="159" width="48.0" height="9" rx="4.5" fill="#FBBF24"/><text x="422" y="166" text-anchor="end" fill="#FBBF24" font-size="11" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">12c</text><text x="18" y="194" fill="#FFFFFF" font-size="11.5" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">financial_exchange</text><text x="18" y="205" fill="#9D8EC7" font-size="9" font-family="JetBrains Mono, Consolas, monospace">C++ pybind11 · MPT · CI pass</text><rect x="224" y="187" width="156" height="9" rx="4.5" fill="#1D163C"/><rect x="224" y="187" width="24.0" height="9" rx="4.5" fill="#C026D3"/><text x="422" y="194" text-anchor="end" fill="#C026D3" font-size="11" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">6c</text>
+    <g transform="translate(398.0,219.0) rotate(24.0)" opacity="0.65"><path d="M 0 -0.34 C -1.43 -1.43, -1.68 -3.28, -0.63 -4.12 Q -0.21 -3.95, 0 -3.44 Q 0.21 -3.95, 0.63 -4.12 C 1.68 -3.28, 1.43 -1.43, 0 -0.34 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.4" stroke-opacity="0.45"/></g>
+    <g transform="translate(416.0,214.0) rotate(-18.0)" opacity="0.80"><path d="M 0 -0.40 C -1.70 -1.70, -2.00 -3.90, -0.75 -4.90 Q -0.25 -4.70, 0 -4.10 Q 0.25 -4.70, 0.75 -4.90 C 2.00 -3.90, 1.70 -1.70, 0 -0.40 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.4" stroke-opacity="0.45"/></g>
+    <g transform="translate(378.0,221.0) rotate(48.0)" opacity="0.48"><path d="M 0 -0.29 C -1.22 -1.22, -1.44 -2.81, -0.54 -3.53 Q -0.18 -3.38, 0 -2.95 Q 0.18 -3.38, 0.54 -3.53 C 1.44 -2.81, 1.22 -1.22, 0 -0.29 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.4" stroke-opacity="0.45"/></g>
+  </g>
 </svg>

@@ -1,19 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 104" width="880" height="104" fill="none">
-  <rect x="1" y="2" width="430" height="100" rx="10" fill="#130F26" stroke="#3B237A" stroke-width="1.5"/>
-  <rect x="1" y="16" width="3.5" height="72" rx="1.75" fill="#C026D3"/>
-  <text x="18" y="27" fill="#00F0FF" font-size="13.5" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">financial_exchange</text>
-  <text x="415" y="27" text-anchor="end" fill="#22C55E" font-size="10" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">CI: PASSING</text>
-  <text x="18" y="48" fill="#E2D9F3" font-size="11.2" font-family="Segoe UI, system-ui, sans-serif">Hybrid C++ (pybind11) Markowitz MPT core + Tinkoff Invest API &amp; Telegram bot</text>
-  <text x="18" y="65" fill="#9D8EC7" font-size="10.2" font-family="JetBrains Mono, Consolas, monospace">Efficient Frontier · GIL-free native engine · Pure-Python graceful fallback</text>
-  <circle cx="23" cy="83" r="4" fill="#3572A5"/>
-  <text x="33" y="87" fill="#C4B5FD" font-size="10.5" font-family="Segoe UI, system-ui, sans-serif">Python / C++</text>
-  <text x="415" y="87" text-anchor="end" fill="#9D8EC7" font-size="10" font-family="JetBrains Mono, Consolas, monospace">6 commits · MIT</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 116" width="880" height="116" fill="none">
+  <defs>
+    <linearGradient id="pbBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090B10"/>
+      <stop offset="100%" stop-color="#0E131D"/>
+    </linearGradient>
+    <radialGradient id="pbGlowL" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#C026D3" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#C026D3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pbGlowR" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#00F0FF" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="pbLeftClip">
+      <rect x="1" y="1" width="428" height="114" rx="11"/>
+    </clipPath>
+    <clipPath id="pbRightClip">
+      <rect x="451" y="1" width="428" height="114" rx="11"/>
+    </clipPath>
+  </defs>
 
-  <rect x="449" y="2" width="430" height="100" rx="10" fill="#130F26" stroke="#3B237A" stroke-width="1.5"/>
-  <rect x="449" y="16" width="3.5" height="72" rx="1.75" fill="#00F0FF"/>
-  <text x="466" y="27" fill="#FF2A85" font-size="13.5" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">Verified Runtime &amp; Build Benchmarks</text>
-  <text x="863" y="27" text-anchor="end" fill="#FBBF24" font-size="10" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">Measured</text>
-  <text x="466" y="48" fill="#E2D9F3" font-size="11.2" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#00F0FF">ChGhost v2.4.2</tspan>   377/377 xUnit tests pass (3s, .NET 10)</text>
-  <text x="466" y="66" fill="#E2D9F3" font-size="11.2" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#C4B5FD">batt-tray v1.4</tspan>   4.23 MB WS baseline · 280 KB bin · attested</text>
-  <text x="466" y="84" fill="#E2D9F3" font-size="11.2" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="#FF2A85">CI Workflows</tspan>     4/4 green (batt-tray, campusmind, Neuro, Fin)</text>
+  <rect x="1" y="1" width="428" height="114" rx="11" fill="url(#pbBg)" stroke="#23293A" stroke-width="1.4"/>
+  <g clip-path="url(#pbLeftClip)">
+    <rect x="1" y="16" width="3.5" height="84" rx="1.75" fill="#C026D3"/>
+    <circle cx="405" cy="96" r="28" fill="url(#pbGlowL)"/>
+
+    <text x="20" y="29" fill="#FFFFFF" font-size="14" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">financial_exchange</text>
+    <rect x="314" y="15" width="96" height="20" rx="5" fill="#101826" stroke="#34D399" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="362" y="28.5" text-anchor="middle" fill="#34D399" font-size="9.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">CI: PASSING</text>
+
+    <text x="20" y="54" fill="#E2E8F0" font-size="11.2" font-family="Segoe UI, system-ui, sans-serif">Hybrid C++17 (pybind11) MPT core + Python comparator</text>
+    <text x="20" y="73" fill="#94A3B8" font-size="9.8" font-family="JetBrains Mono, Consolas, monospace">Efficient Frontier · SciPy SLSQP · 30 pytest + C++ CI</text>
+
+    <circle cx="24" cy="96" r="4" fill="#3572A5"/>
+    <text x="34" y="100" fill="#CBD5E1" font-size="10.5" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Python / C++17</text>
+    <text x="378" y="100" text-anchor="end" fill="#94A3B8" font-size="9.8" font-family="JetBrains Mono, Consolas, monospace">Interactive CLI · MIT</text>
+
+    <g transform="translate(405.0,96.0) rotate(18.0)" opacity="0.92"><g transform="rotate(0)"><path d="M 0 -0.66 C -2.95 -2.79, -3.61 -6.40, -1.39 -8.04 Q -0.49 -7.79, 0 -6.72 Q 0.49 -7.79, 1.39 -8.04 C 3.61 -6.40, 2.95 -2.79, 0 -0.66 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.55"/><path d="M 0 -0.66 C -2.95 -2.79, -3.61 -6.40, -1.39 -8.04 Q -0.49 -7.79, 0 -6.72 Q 0.49 -7.79, 1.39 -8.04 C 3.61 -6.40, 2.95 -2.79, 0 -0.66 Z" transform="scale(0.50, 0.44)" fill="#E9D5FF" fill-opacity="0.32"/><line x1="0" y1="-1.15" x2="0" y2="-4.76" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.45"/></g><g transform="rotate(72)"><path d="M 0 -0.66 C -2.95 -2.79, -3.61 -6.40, -1.39 -8.04 Q -0.49 -7.79, 0 -6.72 Q 0.49 -7.79, 1.39 -8.04 C 3.61 -6.40, 2.95 -2.79, 0 -0.66 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.55"/><path d="M 0 -0.66 C -2.95 -2.79, -3.61 -6.40, -1.39 -8.04 Q -0.49 -7.79, 0 -6.72 Q 0.49 -7.79, 1.39 -8.04 C 3.61 -6.40, 2.95 -2.79, 0 -0.66 Z" transform="scale(0.50, 0.44)" fill="#E9D5FF" fill-opacity="0.32"/><line x1="0" y1="-1.15" x2="0" y2="-4.76" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.45"/></g><g transform="rotate(144)"><path d="M 0 -0.66 C -2.95 -2.79, -3.61 -6.40, -1.39 -8.04 Q -0.49 -7.79, 0 -6.72 Q 0.49 -7.79, 1.39 -8.04 C 3.61 -6.40, 2.95 -2.79, 0 -0.66 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.55"/><path d="M 0 -0.66 C -2.95 -2.79, -3.61 -6.40, -1.39 -8.04 Q -0.49 -7.79, 0 -6.72 Q 0.49 -7.79, 1.39 -8.04 C 3.61 -6.40, 2.95 -2.79, 0 -0.66 Z" transform="scale(0.50, 0.44)" fill="#E9D5FF" fill-opacity="0.32"/><line x1="0" y1="-1.15" x2="0" y2="-4.76" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.45"/></g><g transform="rotate(216)"><path d="M 0 -0.66 C -2.95 -2.79, -3.61 -6.40, -1.39 -8.04 Q -0.49 -7.79, 0 -6.72 Q 0.49 -7.79, 1.39 -8.04 C 3.61 -6.40, 2.95 -2.79, 0 -0.66 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.55"/><path d="M 0 -0.66 C -2.95 -2.79, -3.61 -6.40, -1.39 -8.04 Q -0.49 -7.79, 0 -6.72 Q 0.49 -7.79, 1.39 -8.04 C 3.61 -6.40, 2.95 -2.79, 0 -0.66 Z" transform="scale(0.50, 0.44)" fill="#E9D5FF" fill-opacity="0.32"/><line x1="0" y1="-1.15" x2="0" y2="-4.76" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.45"/></g><g transform="rotate(288)"><path d="M 0 -0.66 C -2.95 -2.79, -3.61 -6.40, -1.39 -8.04 Q -0.49 -7.79, 0 -6.72 Q 0.49 -7.79, 1.39 -8.04 C 3.61 -6.40, 2.95 -2.79, 0 -0.66 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.55"/><path d="M 0 -0.66 C -2.95 -2.79, -3.61 -6.40, -1.39 -8.04 Q -0.49 -7.79, 0 -6.72 Q 0.49 -7.79, 1.39 -8.04 C 3.61 -6.40, 2.95 -2.79, 0 -0.66 Z" transform="scale(0.50, 0.44)" fill="#E9D5FF" fill-opacity="0.32"/><line x1="0" y1="-1.15" x2="0" y2="-4.76" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.45"/></g><circle cx="0" cy="0" r="1.48" fill="#F3E8FF" fill-opacity="0.6"/><line x1="0" y1="0" x2="2.15" y2="0.54" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="2.15" cy="0.54" r="0.75" fill="#C026D3"/><line x1="0" y1="0" x2="0.92" y2="2.01" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="0.92" cy="2.01" r="0.75" fill="#C026D3"/><line x1="0" y1="0" x2="-1.00" y2="1.98" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="-1.00" cy="1.98" r="0.75" fill="#C026D3"/><line x1="0" y1="0" x2="-2.17" y2="0.45" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="-2.17" cy="0.45" r="0.75" fill="#C026D3"/><line x1="0" y1="0" x2="-1.70" y2="-1.41" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="-1.70" cy="-1.41" r="0.75" fill="#C026D3"/><line x1="0" y1="0" x2="0.04" y2="-2.21" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="0.04" cy="-2.21" r="0.75" fill="#C026D3"/><line x1="0" y1="0" x2="1.76" y2="-1.35" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="1.76" cy="-1.35" r="0.75" fill="#C026D3"/><circle cx="0" cy="0" r="0.90" fill="#1E1B4B"/></g>
+    <g transform="translate(386.0,105.0) rotate(-26.0)" opacity="0.68"><path d="M 0 -0.34 C -1.43 -1.43, -1.68 -3.28, -0.63 -4.12 Q -0.21 -3.95, 0 -3.44 Q 0.21 -3.95, 0.63 -4.12 C 1.68 -3.28, 1.43 -1.43, 0 -0.34 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.4" stroke-opacity="0.45"/></g>
+    <g transform="translate(418.0,78.0) rotate(44.0)" opacity="0.58"><path d="M 0 -0.30 C -1.29 -1.29, -1.52 -2.96, -0.57 -3.72 Q -0.19 -3.57, 0 -3.12 Q 0.19 -3.57, 0.57 -3.72 C 1.52 -2.96, 1.29 -1.29, 0 -0.30 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.4" stroke-opacity="0.45"/></g>
+  </g>
+
+  <rect x="451" y="1" width="428" height="114" rx="11" fill="url(#pbBg)" stroke="#23293A" stroke-width="1.4"/>
+  <g clip-path="url(#pbRightClip)">
+    <rect x="451" y="16" width="3.5" height="84" rx="1.75" fill="#00F0FF"/>
+    <circle cx="855" cy="97" r="28" fill="url(#pbGlowR)"/>
+
+    <text x="470" y="29" fill="#FF2A85" font-size="13.5" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">Verified Runtime &amp; Build Benchmarks</text>
+    <rect x="782" y="15" width="78" height="20" rx="5" fill="#101826" stroke="#00F0FF" stroke-opacity="0.6" stroke-width="1"/>
+    <circle cx="793" cy="25" r="2.5" fill="#FFFFFF"/>
+    <text x="826" y="28.5" text-anchor="middle" fill="#F8FAFC" font-size="9.5" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">Verified</text>
+
+    <text x="470" y="54" fill="#00F0FF" font-size="10.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">ChGhost v2.4.2</text>
+    <text x="586" y="54" fill="#E2E8F0" font-size="10.2" font-family="JetBrains Mono, Consolas, monospace">377/377 xUnit pass (2s, .NET 10)</text>
+
+    <text x="470" y="74" fill="#C4B5FD" font-size="10.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">batt-tray v1.4.0</text>
+    <text x="586" y="74" fill="#E2E8F0" font-size="10.2" font-family="JetBrains Mono, Consolas, monospace">4.23 MB idle WS · 17 Rust + C++</text>
+
+    <text x="470" y="94" fill="#FF2A85" font-size="10.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">AI &amp; Quant CI</text>
+    <text x="586" y="94" fill="#E2E8F0" font-size="10.2" font-family="JetBrains Mono, Consolas, monospace">Neuro 45 · campusmind 58 · Fin 30</text>
+
+    <g transform="translate(855.0,97.0) rotate(-15.0)" opacity="0.92"><g transform="rotate(0)"><path d="M 0 -0.62 C -2.81 -2.65, -3.43 -6.08, -1.33 -7.64 Q -0.47 -7.41, 0 -6.40 Q 0.47 -7.41, 1.33 -7.64 C 3.43 -6.08, 2.81 -2.65, 0 -0.62 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.55"/><path d="M 0 -0.62 C -2.81 -2.65, -3.43 -6.08, -1.33 -7.64 Q -0.47 -7.41, 0 -6.40 Q 0.47 -7.41, 1.33 -7.64 C 3.43 -6.08, 2.81 -2.65, 0 -0.62 Z" transform="scale(0.50, 0.44)" fill="#E9D5FF" fill-opacity="0.32"/><line x1="0" y1="-1.09" x2="0" y2="-4.52" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.45"/></g><g transform="rotate(72)"><path d="M 0 -0.62 C -2.81 -2.65, -3.43 -6.08, -1.33 -7.64 Q -0.47 -7.41, 0 -6.40 Q 0.47 -7.41, 1.33 -7.64 C 3.43 -6.08, 2.81 -2.65, 0 -0.62 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.55"/><path d="M 0 -0.62 C -2.81 -2.65, -3.43 -6.08, -1.33 -7.64 Q -0.47 -7.41, 0 -6.40 Q 0.47 -7.41, 1.33 -7.64 C 3.43 -6.08, 2.81 -2.65, 0 -0.62 Z" transform="scale(0.50, 0.44)" fill="#E9D5FF" fill-opacity="0.32"/><line x1="0" y1="-1.09" x2="0" y2="-4.52" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.45"/></g><g transform="rotate(144)"><path d="M 0 -0.62 C -2.81 -2.65, -3.43 -6.08, -1.33 -7.64 Q -0.47 -7.41, 0 -6.40 Q 0.47 -7.41, 1.33 -7.64 C 3.43 -6.08, 2.81 -2.65, 0 -0.62 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.55"/><path d="M 0 -0.62 C -2.81 -2.65, -3.43 -6.08, -1.33 -7.64 Q -0.47 -7.41, 0 -6.40 Q 0.47 -7.41, 1.33 -7.64 C 3.43 -6.08, 2.81 -2.65, 0 -0.62 Z" transform="scale(0.50, 0.44)" fill="#E9D5FF" fill-opacity="0.32"/><line x1="0" y1="-1.09" x2="0" y2="-4.52" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.45"/></g><g transform="rotate(216)"><path d="M 0 -0.62 C -2.81 -2.65, -3.43 -6.08, -1.33 -7.64 Q -0.47 -7.41, 0 -6.40 Q 0.47 -7.41, 1.33 -7.64 C 3.43 -6.08, 2.81 -2.65, 0 -0.62 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.55"/><path d="M 0 -0.62 C -2.81 -2.65, -3.43 -6.08, -1.33 -7.64 Q -0.47 -7.41, 0 -6.40 Q 0.47 -7.41, 1.33 -7.64 C 3.43 -6.08, 2.81 -2.65, 0 -0.62 Z" transform="scale(0.50, 0.44)" fill="#E9D5FF" fill-opacity="0.32"/><line x1="0" y1="-1.09" x2="0" y2="-4.52" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.45"/></g><g transform="rotate(288)"><path d="M 0 -0.62 C -2.81 -2.65, -3.43 -6.08, -1.33 -7.64 Q -0.47 -7.41, 0 -6.40 Q 0.47 -7.41, 1.33 -7.64 C 3.43 -6.08, 2.81 -2.65, 0 -0.62 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.55"/><path d="M 0 -0.62 C -2.81 -2.65, -3.43 -6.08, -1.33 -7.64 Q -0.47 -7.41, 0 -6.40 Q 0.47 -7.41, 1.33 -7.64 C 3.43 -6.08, 2.81 -2.65, 0 -0.62 Z" transform="scale(0.50, 0.44)" fill="#E9D5FF" fill-opacity="0.32"/><line x1="0" y1="-1.09" x2="0" y2="-4.52" stroke="#CBD5E1" stroke-width="0.45" stroke-opacity="0.45"/></g><circle cx="0" cy="0" r="1.40" fill="#F3E8FF" fill-opacity="0.6"/><line x1="0" y1="0" x2="2.04" y2="0.51" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="2.04" cy="0.51" r="0.75" fill="#00F0FF"/><line x1="0" y1="0" x2="0.88" y2="1.92" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="0.88" cy="1.92" r="0.75" fill="#00F0FF"/><line x1="0" y1="0" x2="-0.95" y2="1.88" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="-0.95" cy="1.88" r="0.75" fill="#00F0FF"/><line x1="0" y1="0" x2="-2.06" y2="0.43" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="-2.06" cy="0.43" r="0.75" fill="#00F0FF"/><line x1="0" y1="0" x2="-1.62" y2="-1.35" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="-1.62" cy="-1.35" r="0.75" fill="#00F0FF"/><line x1="0" y1="0" x2="0.04" y2="-2.11" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="0.04" cy="-2.11" r="0.75" fill="#00F0FF"/><line x1="0" y1="0" x2="1.67" y2="-1.28" stroke="#94A3B8" stroke-width="0.65" stroke-opacity="0.85"/><circle cx="1.67" cy="-1.28" r="0.75" fill="#00F0FF"/><circle cx="0" cy="0" r="0.90" fill="#1E1B4B"/></g>
+    <g transform="translate(836.0,106.0) rotate(30.0)" opacity="0.65"><path d="M 0 -0.30 C -1.29 -1.29, -1.52 -2.96, -0.57 -3.72 Q -0.19 -3.57, 0 -3.12 Q 0.19 -3.57, 0.57 -3.72 C 1.52 -2.96, 1.29 -1.29, 0 -0.30 Z" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="0.4" stroke-opacity="0.45"/></g>
+  </g>
 </svg>
