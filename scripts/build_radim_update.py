@@ -105,14 +105,33 @@ def resolve_echidna_source(assets_dir, explicit_path=None):
         return explicit_path
     search_dirs = [os.path.join(assets_dir, "sources"), assets_dir]
     for sdir in search_dirs:
-        for ext in ("png", "jpg", "jpeg", "webp"):
-            candidate = os.path.join(sdir, f"echidna-source.{ext}")
+        for stem in ("echidna-new", "echidna-source"):
+            for ext in ("png", "jpg", "jpeg", "webp"):
+                candidate = os.path.join(sdir, f"{stem}.{ext}")
+                if os.path.exists(candidate):
+                    return candidate
+            matches = sorted(glob.glob(os.path.join(sdir, f"{stem}.*")))
+            if matches:
+                return matches[0]
+    raise FileNotFoundError("No authentic Echidna source found (expected assets/sources/echidna-source.*).")
+
+
+def resolve_spider_lilies_source(assets_dir, explicit_path=None):
+    """Locate real spider lily field photograph via CLI flag, assets/sources/, or assets/."""
+    if explicit_path:
+        if not os.path.exists(explicit_path):
+            raise FileNotFoundError(f"Spider lilies source not found: {explicit_path}")
+        return explicit_path
+    search_dirs = [os.path.join(assets_dir, "sources"), assets_dir]
+    for sdir in search_dirs:
+        for ext in ("jpg", "jpeg", "png", "webp"):
+            candidate = os.path.join(sdir, f"spider-lilies-source.{ext}")
             if os.path.exists(candidate):
                 return candidate
-        matches = sorted(glob.glob(os.path.join(sdir, "echidna-source.*")))
+        matches = sorted(glob.glob(os.path.join(sdir, "spider-lilies-source.*")))
         if matches:
             return matches[0]
-    raise FileNotFoundError("No authentic Echidna source found (expected assets/sources/echidna-source.*).")
+    raise FileNotFoundError("No real spider lily field photo found (expected assets/sources/spider-lilies-source.*).")
 
 
 def resolve_echidna_matte(assets_dir):
@@ -415,11 +434,11 @@ def grade_anime_echidna_mono(img: Image.Image, edge_vignette: bool = False) -> I
     line_enh = np.where(fine_diff < 0.0, 0.75 * fine_diff, 0.22 * fine_diff) * gate
     lum_crisp = np.clip(lum + line_enh, 0.0, 1.0)
 
-    # Highlight-preserving tone curve: anchors shadows to #0D1117 while spreading skin & hair stops.
-    black_pt = 0.095
+    # Highlight-preserving tone curve: anchors shadows to #0D1117 while lifting shaded cel skin & hair cleanly.
+    black_pt = 0.072
     x = np.clip((lum_crisp - black_pt) / (1.0 - black_pt), 0.0, 1.0)
-    ctrl_x = np.array([0.0, 0.09, 0.24, 0.44, 0.65, 0.79, 0.89, 0.945, 0.98, 1.0], dtype=np.float32)
-    ctrl_y = np.array([0.0, 0.022, 0.095, 0.23, 0.43, 0.60, 0.765, 0.87, 0.945, 0.99], dtype=np.float32)
+    ctrl_x = np.array([0.0, 0.09, 0.21, 0.35, 0.49, 0.62, 0.74, 0.85, 0.94, 1.0], dtype=np.float32)
+    ctrl_y = np.array([0.0, 0.022, 0.105, 0.28, 0.54, 0.76, 0.89, 0.955, 0.985, 0.996], dtype=np.float32)
     toned = np.interp(x, ctrl_x, ctrl_y)
 
     h, w = toned.shape
@@ -480,10 +499,10 @@ def extract_echidna_cutout(ech_path: str, matte_path: str) -> Image.Image:
     raw_ech = Image.open(ech_path).convert("RGB")
     rw, rh = raw_ech.size
     crop_box = (
-        int(round(rw * (600.0 / 1920.0))),
-        int(round(rh * (165.0 / 1080.0))),
-        int(round(rw * (1315.0 / 1920.0))),
-        int(round(rh * (1080.0 / 1080.0))),
+        int(round(rw * (300.0 / 1350.0))),
+        int(round(rh * (50.0 / 768.0))),
+        int(round(rw * (1030.0 / 1350.0))),
+        int(round(rh * (742.0 / 768.0))),
     )
     ech_crop = raw_ech.crop(crop_box)
     matte = Image.open(matte_path).convert("L")
@@ -492,7 +511,7 @@ def extract_echidna_cutout(ech_path: str, matte_path: str) -> Image.Image:
 
     rgb = np.asarray(ech_crop, dtype=np.float32) / 255.0
     alpha = np.asarray(matte, dtype=np.float32) / 255.0
-    rgb_clean = extend_interior_rgb(rgb, alpha, solid_thresh=0.94, iters=6)
+    rgb_clean = extend_interior_rgb(rgb, alpha, solid_thresh=0.92, iters=7)
     rgb_clean_im = Image.fromarray(np.clip(rgb_clean * 255.0, 0, 255).astype(np.uint8), mode="RGB")
 
     mono_rgb = grade_anime_echidna_mono(rgb_clean_im, edge_vignette=False).convert("RGBA")
@@ -500,112 +519,108 @@ def extract_echidna_cutout(ech_path: str, matte_path: str) -> Image.Image:
     return mono_rgb
 
 
-def extract_crisp_sakura_spray(tree_path: str) -> Image.Image:
-    """Mask sharp foreground cherry blossom twig & petals cleanly from tree-source without bokeh haze."""
-    raw_tree = Image.open(tree_path).convert("RGB")
-    tw, th = raw_tree.size
-    crop_box = (
-        int(round(tw * (780.0 / 2048.0))),
-        int(round(th * (445.0 / 1151.0))),
-        int(round(tw * (1650.0 / 2048.0))),
-        int(round(th * (935.0 / 1151.0))),
+def grade_spider_lilies(
+    img: Image.Image,
+    lilies_mode: str = "mono",
+    shadow_floor: float = 0.15,
+    petal_gain: float = 0.86,
+    stem_gain: float = 0.14,
+    highlight_cap: float = 0.86,
+):
+    """Grade real Lycoris radiata photograph into crisp obsidian monochrome (or muted dark-crimson petals).
+
+    Preserves fine spiky petal & stamen separation without clipping dense blossoms into solid white blobs.
+    Returns (graded_rgb_uint8, petal_signal_float32, stem_signal_float32, toned_float32).
+    """
+    sharp_img = ImageEnhance.Sharpness(img.convert("RGB")).enhance(1.18)
+    arr = np.asarray(sharp_img, dtype=np.float32) / 255.0
+
+    # Separate crimson spider lily petals/stamens from dark soil and green stems
+    petal_sig = np.clip((arr[..., 0] - 0.56 * arr[..., 1] - 0.26 * arr[..., 2]) * 1.15, 0.0, 1.0)
+    stem_sig = np.clip((arr[..., 1] - 0.86 * arr[..., 0]) * 1.05, 0.0, 0.55)
+    base_lum = 0.62 * arr[..., 0] + 0.30 * arr[..., 1] + 0.08 * arr[..., 2]
+
+    raw_lum = np.clip(0.38 * base_lum + 0.48 * petal_sig * petal_gain + stem_gain * stem_sig, 0.0, 1.0)
+
+    # Subtle micro-contrast on spiky stamens and curled petal edges without haloing
+    blur_lum = np.asarray(
+        Image.fromarray(np.clip(raw_lum * 255.0, 0, 255).astype(np.uint8), mode="L").filter(
+            ImageFilter.GaussianBlur(radius=0.85)
+        ),
+        dtype=np.float32,
+    ) / 255.0
+    lum_crisp = np.clip(raw_lum + 0.28 * (raw_lum - blur_lum), 0.0, 1.0)
+
+    # Anchor dark soil/canopy firmly to #0D1117 while retaining rich midtone petal curl detail
+    norm = np.clip((lum_crisp - shadow_floor) / max(1e-5, 1.0 - shadow_floor), 0.0, 1.0)
+    norm = np.power(norm, 1.28)
+    toned = np.clip(np.power(norm, 0.96) * highlight_cap, 0.0, 1.0)
+
+    stops_t = np.array([0.0, 0.07, 0.44, 0.74, 1.0], dtype=np.float32)
+    stops_r = np.array([13.0, 22.0, 118.0, 178.0, 236.0], dtype=np.float32)
+    stops_g = np.array([17.0, 27.0, 126.0, 186.0, 240.0], dtype=np.float32)
+    stops_b = np.array([23.0, 34.0, 141.0, 198.0, 245.0], dtype=np.float32)
+
+    out = np.empty_like(arr)
+    out[..., 0] = np.interp(toned, stops_t, stops_r)
+    out[..., 1] = np.interp(toned, stops_t, stops_g)
+    out[..., 2] = np.interp(toned, stops_t, stops_b)
+
+    if lilies_mode == "crimson":
+        # Mute only the spider lily petals to deep obsidian-crimson while keeping stems/shadows monochrome
+        petal_mask = smoothstep(0.08, 0.34, petal_sig) * smoothstep(0.05, 0.22, toned)
+        crim_r = np.clip(105.0 + 105.0 * toned, 13.0, 212.0)
+        crim_g = np.clip(18.0 + 26.0 * np.power(toned, 1.35), 17.0, 48.0)
+        crim_b = np.clip(26.0 + 30.0 * np.power(toned, 1.35), 23.0, 58.0)
+        out[..., 0] = out[..., 0] * (1.0 - petal_mask) + crim_r * petal_mask
+        out[..., 1] = out[..., 1] * (1.0 - petal_mask) + crim_g * petal_mask
+        out[..., 2] = out[..., 2] * (1.0 - petal_mask) + crim_b * petal_mask
+
+    return np.clip(out, 0, 255).astype(np.uint8), petal_sig, stem_sig, toned
+
+
+def extract_foreground_lily_cluster(
+    raw_lily: Image.Image,
+    rel_box: tuple[float, float, float, float],
+    target_size: tuple[int, int],
+    lilies_mode: str = "mono",
+    edge_fades: tuple[float, float, float, float] = (54.0, 54.0, 56.0, 6.0),
+) -> Image.Image:
+    """Extract a crisp foreground cluster of spider lily blossoms & stems with transparent shadow gaps."""
+    lw, lh = raw_lily.size
+    crop = raw_lily.crop((
+        int(round(lw * rel_box[0])),
+        int(round(lh * rel_box[1])),
+        int(round(lw * rel_box[2])),
+        int(round(lh * rel_box[3])),
+    )).resize(target_size, Image.Resampling.LANCZOS)
+
+    rgb_u8, petal_sig, stem_sig, toned = grade_spider_lilies(
+        crop, lilies_mode=lilies_mode, shadow_floor=0.115, petal_gain=1.12, stem_gain=0.18, highlight_cap=0.98
     )
-    spray = raw_tree.crop(crop_box)
-    if spray.size != (870, 490):
-        spray = spray.resize((870, 490), Image.Resampling.LANCZOS)
 
-    s_arr = np.asarray(ImageEnhance.Sharpness(spray).enhance(1.32), dtype=np.float32) / 255.0
-    sh, sw = s_arr.shape[:2]
-    syy, sxx = np.mgrid[0:sh, 0:sw].astype(np.float32)
-    lum_s = 0.54 * s_arr[..., 0] + 0.40 * s_arr[..., 1] + 0.06 * s_arr[..., 2]
+    # Isolate crisp petals and slender stems while dropping dark background soil gaps
+    floral_signal = np.maximum(petal_sig * 1.18, stem_sig * 0.72 + toned * 0.30)
+    alpha = smoothstep(0.075, 0.26, floral_signal)
 
-    # Unified obsidian monochrome curve preserving delicate petal folds
-    shadow_floor = 0.13
-    norm_s = np.clip((lum_s - shadow_floor) / (1.0 - shadow_floor), 0.0, 1.0)
-    norm_s = np.power(norm_s, 1.22)
-    s_curve = norm_s * norm_s * (3.0 - 2.0 * norm_s)
-    toned_s = np.clip(0.58 * np.power(norm_s, 0.92) + 0.42 * s_curve, 0.0, 1.0)
-    stops_t = np.array([0.0, 0.05, 0.48, 0.73, 1.0], dtype=np.float32)
-    stops_r = np.array([11.0, 22.0, 122.0, 180.0, 242.0], dtype=np.float32)
-    stops_g = np.array([14.0, 27.0, 130.0, 188.0, 244.0], dtype=np.float32)
-    stops_b = np.array([20.0, 34.0, 145.0, 200.0, 248.0], dtype=np.float32)
-    s_rgb = np.empty_like(s_arr)
-    s_rgb[..., 0] = np.interp(toned_s, stops_t, stops_r)
-    s_rgb[..., 1] = np.interp(toned_s, stops_t, stops_g)
-    s_rgb[..., 2] = np.interp(toned_s, stops_t, stops_b)
-
-    # Isolate razor-sharp foreground twig & unbroken petals while excluding background bokeh pockets
-    twig_y = np.interp(sxx, [0.0, 100.0, 200.0, 300.0, 420.0], [200.0, 217.0, 226.0, 212.0, 206.0])
-    twig_corridor = smoothstep(20.0, 7.0, np.abs(syy - twig_y)) * smoothstep(450.0, 360.0, sxx)
-
-    upper_cluster = smoothstep(340.0, 366.0, sxx) * smoothstep(78.0, 108.0, syy + 0.25 * np.maximum(0.0, 520.0 - sxx))
-    # Suppress faint out-of-focus cloud to the top-left of the crisp flower (x < 410, y < 145)
-    upper_cluster *= 1.0 - smoothstep(412.0, 355.0, sxx) * smoothstep(145.0, 105.0, syy)
-    lower_hanging = smoothstep(180.0, 204.0, sxx) * smoothstep(240.0, 268.0, syy)
-    right_tip = smoothstep(460.0, 525.0, sxx)
-    blossom_zone = np.maximum(lower_hanging, np.maximum(upper_cluster, right_tip))
-    # Trim out-of-focus background blobs on lower-right & mid-right edges cleanly
-    blossom_zone *= 1.0 - smoothstep(580.0, 640.0, sxx) * smoothstep(330.0, 385.0, syy)
-    blossom_zone *= 1.0 - smoothstep(730.0, 775.0, sxx) * smoothstep(218.0, 265.0, syy)
-    blossom_zone *= smoothstep(sh - 2.0, sh - 18.0, syy) * smoothstep(sw - 2.0, sw - 16.0, sxx)
-
-    zone = np.maximum(twig_corridor, blossom_zone)
-    magenta_haze = np.clip((s_arr[..., 0] - s_arr[..., 1]) * 1.4 - 0.08, 0.0, 1.0) * smoothstep(0.36, 0.16, lum_s)
-    alpha_s = smoothstep(0.14, 0.27, np.clip(lum_s - magenta_haze, 0.0, 1.0)) * zone
-
-    # Morphological closing keeps shadowed inner petal folds solid
-    closed_u8 = np.where(alpha_s > 0.36, 255, 0).astype(np.uint8)
-    closed_im = Image.fromarray(closed_u8, "L").filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.MinFilter(11))
-    solid_bl = np.asarray(closed_im, dtype=np.float32) / 255.0
-    alpha_s = np.where((solid_bl > 0.5) & (blossom_zone > 0.5), np.maximum(alpha_s, 0.92 * blossom_zone), alpha_s)
-
-    twig_lum = 0.55 * s_arr[..., 0] + 0.45 * s_arr[..., 1]
-    alpha_twig = smoothstep(0.10, 0.20, twig_lum) * twig_corridor
-    alpha_s = np.clip(np.maximum(alpha_s, alpha_twig), 0.0, 1.0)
-
-    open_u8 = np.where(alpha_s > 0.20, 255, 0).astype(np.uint8)
-    open_im = Image.fromarray(open_u8, "L").filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(5))
-    keep_mask = np.asarray(open_im.filter(ImageFilter.GaussianBlur(0.8)), dtype=np.float32) / 255.0
-    alpha_s = np.clip(alpha_s * smoothstep(0.15, 0.70, keep_mask), 0.0, 1.0)
+    cw, ch = target_size
+    yy, xx = np.mgrid[0:ch, 0:cw].astype(np.float32)
+    lf, rf, tf, bf = edge_fades
+    if lf > 0:
+        alpha *= smoothstep(0.0, lf, xx)
+    if rf > 0:
+        alpha *= smoothstep(float(cw), float(cw) - rf, xx)
+    if tf > 0:
+        # Organic wavy top fade so clusters blend naturally without a straight horizontal line
+        wave = 14.0 * np.sin(xx * 0.032) + 8.0 * np.cos(xx * 0.075)
+        alpha *= smoothstep(6.0, tf + 6.0, yy + wave)
+    if bf > 0:
+        alpha *= smoothstep(float(ch), float(ch) - bf, yy)
 
     return Image.fromarray(
-        np.dstack([np.clip(s_rgb, 0, 255).astype(np.uint8), np.clip(alpha_s * 255.0, 0, 255).astype(np.uint8)]),
+        np.dstack([rgb_u8, np.clip(alpha * 255.0, 0, 255).astype(np.uint8)]),
         mode="RGBA",
     )
-
-
-def _cubic_bezier_pts(p0, p1, p2, p3, steps=14):
-    """Sample a 2D cubic Bezier curve into a polyline."""
-    pts = []
-    for i in range(steps + 1):
-        t = i / float(steps)
-        u = 1.0 - t
-        pts.append((
-            (u**3) * p0[0] + 3 * (u**2) * t * p1[0] + 3 * u * (t**2) * p2[0] + (t**3) * p3[0],
-            (u**3) * p0[1] + 3 * (u**2) * t * p1[1] + 3 * u * (t**2) * p2[1] + (t**3) * p3[1],
-        ))
-    return pts
-
-
-def draw_bezier_sakura_petal(length_px: int, angle_deg: float, opacity: float = 0.80, fill=(242, 244, 248)) -> Image.Image:
-    """Render a supersampled notched monochrome sakura petal matching the profile SVG petal geometry."""
-    ss = 4
-    side = int(length_px * 1.6) * ss
-    img = Image.new("RGBA", (side, side), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(img)
-    cx, cy = side * 0.5, side * 0.85
-    r = length_px * ss
-    right_curve = _cubic_bezier_pts(
-        (cx, cy - 0.08 * r), (cx + 0.34 * r, cy - 0.34 * r), (cx + 0.40 * r, cy - 0.78 * r), (cx + 0.15 * r, cy - 0.98 * r)
-    )
-    notch = [(cx + 0.05 * r, cy - 0.94 * r), (cx, cy - 0.82 * r), (cx - 0.05 * r, cy - 0.94 * r)]
-    left_curve = _cubic_bezier_pts(
-        (cx - 0.15 * r, cy - 0.98 * r), (cx - 0.40 * r, cy - 0.78 * r), (cx - 0.34 * r, cy - 0.34 * r), (cx, cy - 0.08 * r)
-    )
-    draw.polygon(right_curve + notch + left_curve, fill=fill + (int(round(255 * opacity)),))
-    draw.line([(cx, cy - 0.15 * r), (cx, cy - 0.55 * r)], fill=(139, 148, 158, int(round(95 * opacity))), width=max(1, ss // 2))
-    rot = img.rotate(angle_deg, resample=Image.Resampling.BICUBIC, expand=True)
-    return rot.resize((max(1, rot.width // ss), max(1, rot.height // ss)), Image.Resampling.LANCZOS)
 
 
 def apply_hairline_card_frame(img_rgb: Image.Image, inset: int = 2, radius: int = 22, border_w: int = 2) -> Image.Image:
@@ -628,69 +643,72 @@ def apply_hairline_card_frame(img_rgb: Image.Image, inset: int = 2, radius: int 
     return Image.alpha_composite(framed, border).convert("RGB")
 
 
-def build_echidna_banner(assets_dir, echidna_art_path=None, tree_art_path=None):
-    """Build Banner 2 (Mid-Page — assets/banner-echidna.png, 1600x400) as a razor-sharp obsidian cutout composition."""
+def build_echidna_banner(assets_dir, echidna_art_path=None, tree_art_path=None, lilies_art_path=None, lilies_mode="mono"):
+    """Build Banner 2 (Mid-Page — assets/banner-echidna.png, 1600x400) with Echidna inside a real spider lily field."""
+    del tree_art_path
     W, H = 1600, 400
     ech_path = resolve_echidna_source(assets_dir, echidna_art_path)
     matte_path = resolve_echidna_matte(assets_dir)
-    tree_path = resolve_tree_source(assets_dir, tree_art_path)
+    lilies_path = resolve_spider_lilies_source(assets_dir, lilies_art_path)
+
+    raw_lilies = Image.open(lilies_path).convert("RGB")
+    lw, lh = raw_lilies.size
 
     ech_cutout = extract_echidna_cutout(ech_path, matte_path)
     target_h = 382
     scale = target_h / float(ech_cutout.height)
     ech_w = int(round(ech_cutout.width * scale))
     ech_scaled = ech_cutout.resize((ech_w, target_h), Image.Resampling.LANCZOS)
-    ech_x = int(round(W * 0.64 - ech_w * 0.5))
+    ech_x = int(round(W * 0.635 - ech_w * 0.5))
     ech_y = H - target_h - 2
 
-    # Pure sharp #0B0E14 obsidian base with subtle banding-free radial depth into #0D1117
+    # Layer 1: Pure deep obsidian #0B0E14 -> #0D1117 backdrop with subtle radial depth behind Echidna
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    d_rad = np.sqrt(((xx - W * 0.64) / 760.0) ** 2 + ((yy - H * 0.52) / 310.0) ** 2)
+    d_rad = np.sqrt(((xx - W * 0.635) / 760.0) ** 2 + ((yy - H * 0.54) / 310.0) ** 2)
     t_rad = np.exp(-d_rad * d_rad * 0.9)
     rng = np.random.default_rng(42)
     dither = rng.uniform(-0.35, 0.35, size=(H, W)).astype(np.float32)
     bg_arr = np.dstack([11.0 + 2.5 * t_rad + dither, 14.0 + 3.2 * t_rad + dither, 20.0 + 3.8 * t_rad + dither])
     base = Image.fromarray(np.clip(bg_arr, 0, 255).astype(np.uint8), mode="RGB").convert("RGBA")
 
-    # Whisper-subtle cool rim glow behind her shoulders/hair so black cloak separates crisply from obsidian
+    # Layer 2: Real mid/background spider lily field sweeping across the lower/mid banner
+    field_crop = raw_lilies.crop((0, int(round(lh * 0.26)), lw, int(round(lh * 0.90))))
+    field_scaled_h = int(round(field_crop.height * (W / float(field_crop.width))))
+    field_resized = field_crop.resize((W, field_scaled_h), Image.Resampling.LANCZOS)
+    field_band_h = min(338, field_scaled_h)
+    field_band = field_resized.crop((0, field_scaled_h - field_band_h, W, field_scaled_h))
+
+    field_rgb_u8, _, _, field_toned = grade_spider_lilies(
+        field_band, lilies_mode=lilies_mode, shadow_floor=0.165, petal_gain=0.78, stem_gain=0.12, highlight_cap=0.74
+    )
+    field_canvas = np.zeros((H, W, 4), dtype=np.float32)
+    y_start = H - field_band_h
+    fy = yy[y_start:H, :]
+    fx = xx[y_start:H, :]
+
+    # Smooth atmospheric obsidian fade upward + clean negative space behind top-left label + subtle depth behind Echidna
+    sky_fade = smoothstep(float(y_start) + 14.0, float(y_start) + 178.0, fy)
+    label_quiet = 1.0 - 0.92 * smoothstep(640.0, 310.0, fx) * smoothstep(205.0, 118.0, fy)
+    ech_depth_dim = 1.0 - 0.42 * np.exp(-(((fx - W * 0.635) / 225.0) ** 2 + ((fy - 230.0) / 145.0) ** 2))
+    field_alpha = np.clip(sky_fade * label_quiet * ech_depth_dim * smoothstep(0.02, 0.22, field_toned + 0.09), 0.0, 0.88)
+
+    field_canvas[y_start:H, :, :3] = field_rgb_u8.astype(np.float32)
+    field_canvas[y_start:H, :, 3] = field_alpha * 255.0
+    base = Image.alpha_composite(base, Image.fromarray(np.clip(field_canvas, 0, 255).astype(np.uint8), mode="RGBA"))
+
+    # Cool rim separation behind Echidna's black dress and hair
     a_full = Image.new("L", (W, H), 0)
     a_full.paste(ech_scaled.getchannel("A"), (ech_x, ech_y))
     tight_glow = np.asarray(a_full.filter(ImageFilter.GaussianBlur(6.5)), dtype=np.float32) / 255.0
     wide_glow = np.asarray(a_full.filter(ImageFilter.GaussianBlur(24.0)), dtype=np.float32) / 255.0
     shoulder_boost = 0.35 + 0.65 * smoothstep(140.0, 230.0, yy)
     edge_fade = smoothstep(0.0, 24.0, yy) * smoothstep(float(H), float(H) - 10.0, yy)
-    glow_strength = (0.30 * tight_glow + 0.14 * wide_glow) * shoulder_boost * edge_fade
+    glow_strength = (0.36 * tight_glow + 0.16 * wide_glow) * shoulder_boost * edge_fade
     rim_col = np.array([34.0, 44.0, 62.0], dtype=np.float32)[None, None, :]
     lit_rgb = np.clip(np.asarray(base.convert("RGB"), dtype=np.float32) + glow_strength[..., None] * rim_col, 0, 255).astype(np.uint8)
     base = Image.fromarray(lit_rgb, mode="RGB").convert("RGBA")
 
-    # Calm sharp monochrome sakura twig + blossoms masked cleanly from hero cherry tree photo
-    spray_rgba = extract_crisp_sakura_spray(tree_path)
-    sp_w = 485
-    sp_h = int(round(spray_rgba.height * (sp_w / float(spray_rgba.width))))
-    sp = spray_rgba.resize((sp_w, sp_h), Image.Resampling.LANCZOS)
-    base.paste(sp, (-8, H - sp_h + 6), sp)
-
-    for px, py, plen, pang, pop, pcol in (
-        (492, 166, 26, -54, 0.84, (242, 244, 248)),
-        (584, 246, 21, -72, 0.64, (208, 215, 222)),
-        (668, 122, 19, -42, 0.50, (242, 244, 248)),
-        (762, 218, 16, -64, 0.36, (180, 188, 200)),
-    ):
-        petal = draw_bezier_sakura_petal(plen, pang, opacity=pop, fill=pcol)
-        base.paste(petal, (px, py), petal)
-
-    # Minimal editorial hairline accent aligned with heatmap card header
-    draw = ImageDraw.Draw(base)
-    f_mono_title = pick_font(FONT_MONO, 21)
-    f_mono_sub = pick_font(FONT_MONO, 16)
-    lx, ly = 54, 44
-    draw.rectangle((lx, ly + 2, lx + 4, ly + 24), fill=(242, 244, 248, 240))
-    draw.text((lx + 16, ly + 3), "ECHIDNA  //  OBSIDIAN ARCHIVE", font=f_mono_title, fill=(230, 236, 244, 245))
-    draw.line((lx + 16, ly + 35, lx + 408, ly + 35), fill=(36, 41, 51, 240), width=1)
-    draw.text((lx + 16, ly + 45), "WITCH OF GREED  ·  MONOCHROME INTERLUDE", font=f_mono_sub, fill=(139, 148, 158, 230))
-
-    # Anchor Echidna cleanly to the bottom border with a subtle 8px feather
+    # Layer 3: Anchor Echidna cleanly to the bottom border with a subtle 8px feather
     ech_arr = np.asarray(ech_scaled, dtype=np.float32)
     eh = ech_arr.shape[0]
     eyy = np.mgrid[0:eh, 0:ech_arr.shape[1]][0].astype(np.float32)
@@ -701,10 +719,40 @@ def build_echidna_banner(assets_dir, echidna_art_path=None, tree_art_path=None):
     char_layer.paste(ech_anchored, (ech_x, ech_y), ech_anchored)
     base = Image.alpha_composite(base, char_layer)
 
+    # Layer 4: Crisp foreground spider lily blooms & stems wrapping around lower-left and Echidna's very bottom edges
+    fg_left = extract_foreground_lily_cluster(
+        raw_lilies, (0.01, 0.62, 0.36, 0.99), (560, 220), lilies_mode=lilies_mode, edge_fades=(4.0, 88.0, 56.0, 4.0)
+    )
+    fg_skirt_left = extract_foreground_lily_cluster(
+        raw_lilies, (0.38, 0.72, 0.68, 0.99), (380, 128), lilies_mode=lilies_mode, edge_fades=(74.0, 72.0, 50.0, 4.0)
+    )
+    fg_right = extract_foreground_lily_cluster(
+        raw_lilies, (0.68, 0.68, 0.99, 0.99), (460, 165), lilies_mode=lilies_mode, edge_fades=(82.0, 4.0, 54.0, 4.0)
+    )
+
+    fg_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    fg_layer.paste(fg_left, (-8, H - fg_left.height + 6), fg_left)
+    fg_layer.paste(fg_skirt_left, (ech_x - 165, H - fg_skirt_left.height + 6), fg_skirt_left)
+    fg_layer.paste(fg_right, (ech_x + ech_w - 135, H - fg_right.height + 6), fg_right)
+    base = Image.alpha_composite(base, fg_layer)
+
+    # Clean minimal editorial hairline header in the quiet top-left obsidian negative space
+    draw = ImageDraw.Draw(base)
+    f_mono_title = pick_font(FONT_MONO, 21)
+    f_mono_sub = pick_font(FONT_MONO, 16)
+    lx, ly = 54, 44
+    draw.rectangle((lx, ly + 2, lx + 4, ly + 24), fill=(242, 244, 248, 240))
+    draw.text((lx + 16, ly + 3), "ECHIDNA  //  OBSIDIAN ARCHIVE", font=f_mono_title, fill=(230, 236, 244, 245))
+    draw.line((lx + 16, ly + 35, lx + 408, ly + 35), fill=(36, 41, 51, 240), width=1)
+    draw.text((lx + 16, ly + 45), "WITCH OF GREED  ·  MONOCHROME INTERLUDE", font=f_mono_sub, fill=(139, 148, 158, 230))
+
     out_img = apply_hairline_card_frame(base.convert("RGB"), inset=2, radius=22, border_w=2)
     out_path = os.path.join(assets_dir, "banner-echidna.png")
     out_img.save(out_path, format="PNG", optimize=True)
-    print(f"Saved {out_path} ({os.path.getsize(out_path)} bytes, {W}x{H}, razor-sharp obsidian cutout Echidna)")
+    print(
+        f"Saved {out_path} ({os.path.getsize(out_path)} bytes, {W}x{H}, "
+        f"depth-layered obsidian Echidna x real spider lilies [{lilies_mode}])"
+    )
 
 
 def build_naga_footer_banner(assets_dir, naga_mode="mono", naga_source=None, tree_art_path=None):
@@ -1633,6 +1681,13 @@ def main():
     parser.add_argument("--assets-dir", default=DEFAULT_ASSETS_DIR, help="Output assets directory.")
     parser.add_argument("--tree-art", default=None, help="Real blooming cherry tree photograph path.")
     parser.add_argument("--echidna-art", default=None, help="Authentic anime Echidna source frame path.")
+    parser.add_argument("--spider-lilies", default=None, help="Real spider lily field photograph path.")
+    parser.add_argument(
+        "--lilies-mode",
+        choices=("mono", "crimson"),
+        default="mono",
+        help="Render spider lily petals in unified obsidian monochrome (default) or muted deep dark crimson.",
+    )
     parser.add_argument("--naga-source", default=None, help="Optional Naga source artwork path.")
     parser.add_argument(
         "--naga-mode",
@@ -1648,14 +1703,26 @@ def main():
 
     os.makedirs(args.assets_dir, exist_ok=True)
     if args.echidna_only:
-        build_echidna_banner(args.assets_dir, echidna_art_path=args.echidna_art, tree_art_path=args.tree_art)
+        build_echidna_banner(
+            args.assets_dir,
+            echidna_art_path=args.echidna_art,
+            tree_art_path=args.tree_art,
+            lilies_art_path=args.spider_lilies,
+            lilies_mode=args.lilies_mode,
+        )
         return
 
     if args.refresh_gql and not args.banners_only:
         refresh_gql_snapshot(args.gql_json)
 
     build_hero_tree_banner(args.assets_dir, tree_art_path=args.tree_art)
-    build_echidna_banner(args.assets_dir, echidna_art_path=args.echidna_art, tree_art_path=args.tree_art)
+    build_echidna_banner(
+        args.assets_dir,
+        echidna_art_path=args.echidna_art,
+        tree_art_path=args.tree_art,
+        lilies_art_path=args.spider_lilies,
+        lilies_mode=args.lilies_mode,
+    )
     build_naga_footer_banner(args.assets_dir, naga_mode=args.naga_mode, naga_source=args.naga_source, tree_art_path=args.tree_art)
     if not args.banners_only:
         build_divider_svg(args.assets_dir)
