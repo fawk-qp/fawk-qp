@@ -8,9 +8,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/fawk-qp"><img src="https://img.shields.io/badge/-GitHub%20%40fawk--qp-0B0E14?style=flat-square&labelColor=9D8CD6&logo=github&logoColor=0B0E14" alt="GitHub @fawk-qp" /></a>
+  <a href="https://github.com/fawk-qp"><img src="https://img.shields.io/badge/GitHub-%40fawk--qp-9D8CD6?style=flat-square&labelColor=0D1117&logo=github&logoColor=EDF1F7" alt="GitHub @fawk-qp" /></a>
   &nbsp;
-  <a href="https://t.me/fawkqp"><img src="https://img.shields.io/badge/-@fawkqp-0B0E14?style=flat-square&labelColor=7EA6D6&logo=telegram&logoColor=0B0E14" alt="Telegram @fawkqp" /></a>
+  <a href="https://t.me/fawkqp"><img src="https://img.shields.io/badge/Telegram-%40fawkqp-7EA6D6?style=flat-square&labelColor=0D1117&logo=telegram&logoColor=EDF1F7" alt="Telegram @fawkqp" /></a>
 </p>
 
 <p align="center">

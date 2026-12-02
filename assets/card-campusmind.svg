@@ -2,7 +2,7 @@
   <defs>
     <linearGradient id="cardBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0B0E14"/>
-      <stop offset="100%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#10141D"/>
     </linearGradient>
     <radialGradient id="sakuraGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#9D8CD6" stop-opacity="0.05"/>

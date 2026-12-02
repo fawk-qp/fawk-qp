@@ -2,7 +2,7 @@
   <defs>
     <linearGradient id="lsBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0B0E14"/>
-      <stop offset="100%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#10141D"/>
     </linearGradient>
     <clipPath id="lsClip">
       <rect x="1" y="1" width="438" height="230" rx="12"/>
