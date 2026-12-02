@@ -385,39 +385,93 @@ def build_hero_tree_banner(assets_dir, tree_art_path=None):
     print(f"Saved {out_path} ({os.path.getsize(out_path)} bytes, {W}x{H}, real cherry tree photo)")
 
 
+def grade_anime_echidna_mono(img: Image.Image) -> Image.Image:
+    """Highlight-preserving cool obsidian monochrome grading tuned for pale anime skin & lineart."""
+    arr = np.asarray(img.convert("RGB"), dtype=np.float32) / 255.0
+
+    # Cool-balanced anime luminance preserves pink lips/blush shading and blue-white hair strands.
+    lum = 0.20 * arr[..., 0] + 0.58 * arr[..., 1] + 0.22 * arr[..., 2]
+
+    # Tame strongly blue background forest light shafts without touching neutral skin or white hair.
+    blue_excess = np.clip((arr[..., 2] - arr[..., 0]) - 0.040, 0.0, 1.0)
+    lum = np.clip(lum - 0.72 * blue_excess, 0.0, 1.0)
+
+    # Thresholded micro-lineart crispness avoids wide halos and keeps flat cel skin smooth.
+    blur_img = Image.fromarray(np.clip(lum * 255.0, 0, 255).astype(np.uint8), mode="L").filter(
+        ImageFilter.GaussianBlur(radius=0.85)
+    )
+    blur_fine = np.asarray(blur_img, dtype=np.float32) / 255.0
+    fine_diff = lum - blur_fine
+    gate = smoothstep(0.007, 0.022, np.abs(fine_diff))
+    line_enh = np.where(fine_diff < 0.0, 0.75 * fine_diff, 0.22 * fine_diff) * gate
+    lum_crisp = np.clip(lum + line_enh, 0.0, 1.0)
+
+    # Highlight-preserving tone curve: anchors shadows to #0D1117 while spreading skin & hair stops.
+    black_pt = 0.095
+    x = np.clip((lum_crisp - black_pt) / (1.0 - black_pt), 0.0, 1.0)
+    ctrl_x = np.array([0.0, 0.09, 0.24, 0.44, 0.65, 0.79, 0.89, 0.945, 0.98, 1.0], dtype=np.float32)
+    ctrl_y = np.array([0.0, 0.022, 0.095, 0.23, 0.43, 0.60, 0.765, 0.87, 0.945, 0.99], dtype=np.float32)
+    toned = np.interp(x, ctrl_x, ctrl_y)
+
+    # Subtle outer 8% edge-depth easing toward the frame border without creating a circular spotlight.
+    h, w = toned.shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    edge_x = smoothstep(0.0, w * 0.085, xx) * smoothstep(float(w), float(w) - w * 0.085, xx)
+    edge_y = smoothstep(0.0, h * 0.070, yy) * smoothstep(float(h), float(h) - h * 0.070, yy)
+    toned = toned * (0.76 + 0.24 * edge_x * edge_y)
+
+    # Unified GitHub Obsidian Monochrome stops (#0D1117 -> #161B22 -> #7A8291 -> #B4BCC8 -> #F2F4F8).
+    stops_t = np.array([0.0, 0.05, 0.48, 0.73, 1.0], dtype=np.float32)
+    stops_r = np.array([13.0, 22.0, 122.0, 180.0, 242.0], dtype=np.float32)
+    stops_g = np.array([17.0, 27.0, 130.0, 188.0, 244.0], dtype=np.float32)
+    stops_b = np.array([23.0, 34.0, 145.0, 200.0, 248.0], dtype=np.float32)
+
+    out = np.empty((h, w, 3), dtype=np.float32)
+    out[..., 0] = np.interp(toned, stops_t, stops_r)
+    out[..., 1] = np.interp(toned, stops_t, stops_g)
+    out[..., 2] = np.interp(toned, stops_t, stops_b)
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), mode="RGB")
+
+
+def apply_hairline_card_frame(img_rgb: Image.Image, inset: int = 2, radius: int = 22, border_w: int = 2) -> Image.Image:
+    """Frame an image with a supersampled #242933 hairline rounded border matching profile cards."""
+    w, h = img_rgb.size
+    ss = 2
+    box = (inset * ss, inset * ss, (w - inset) * ss - 1, (h - inset) * ss - 1)
+    mask_hi = Image.new("L", (w * ss, h * ss), 0)
+    ImageDraw.Draw(mask_hi).rounded_rectangle(box, radius=radius * ss, fill=255)
+    mask = mask_hi.resize((w, h), Image.Resampling.LANCZOS)
+
+    bg = Image.new("RGBA", (w, h), CANVAS_RGB + (255,))
+    framed = Image.composite(img_rgb.convert("RGBA"), bg, mask)
+
+    border_hi = Image.new("RGBA", (w * ss, h * ss), (0, 0, 0, 0))
+    ImageDraw.Draw(border_hi).rounded_rectangle(
+        box, radius=radius * ss, outline=(36, 41, 51, 255), width=border_w * ss
+    )
+    border = border_hi.resize((w, h), Image.Resampling.LANCZOS)
+    return Image.alpha_composite(framed, border).convert("RGB")
+
+
 def build_echidna_banner(assets_dir, echidna_art_path=None, tree_art_path=None):
-    """Build Banner 2 (Mid-Page — assets/banner-echidna.png, 1600x420) as a seamless widescreen Echidna frame."""
+    """Build Banner 2 (Mid-Page — assets/banner-echidna.png, 1600x420) as a crisp highlight-safe anime frame."""
     del tree_art_path  # Banner 2 is intentionally 100% pure widescreen Echidna without collage patches.
     W, H = 1600, 420
     ech_path = resolve_echidna_source(assets_dir, echidna_art_path)
     raw_ech = Image.open(ech_path).convert("RGB")
-    base = create_obsidian_canvas(W, H, halo_center=(808.0, 210.0), halo_radii=(580.0, 210.0), dot_opacity=0.04)
 
-    # Scale landscape 16:9 Echidna frame preserving exact 1:1 aspect ratio so full hair crown & collar fit cleanly
-    target_w = 1520
-    scaled_h = int(round(raw_ech.height * (target_w / float(raw_ech.width))))
-    ech_resized = raw_ech.resize((target_w, scaled_h), Image.Resampling.LANCZOS)
-    y0 = max(0, min(scaled_h - H, int(round(scaled_h * 0.095))))
-    ech_cropped = ech_resized.crop((0, y0, target_w, y0 + H))
+    # Crop exact 1600:420 widescreen slice natively across full width focusing on crown, eyes, face, & collar.
+    rw, rh = raw_ech.size
+    crop_h = min(rh, int(round(rw * (H / float(W)))))
+    y0 = max(0, min(rh - crop_h, int(round(rh * (144.0 / 1080.0)))))
+    ech_cropped = raw_ech.crop((0, y0, rw, y0 + crop_h)).resize((W, H), Image.Resampling.LANCZOS)
 
-    ech_graded = grade_obsidian_mono(
-        ech_cropped,
-        shadow_floor=0.19,
-        highlight_gamma=1.20,
-        sky_suppress=0.08,
-        sharpness=1.22,
-    )
-    ech_masked = apply_feathered_mask(ech_graded, left_fade=190.0, right_fade=190.0, top_fade=34.0, bottom_fade=44.0)
-    ech_masked = apply_radial_feather(ech_masked, cx_frac=0.505, cy_frac=0.49, rx_frac=0.52, ry_frac=0.66, inner=0.38)
+    ech_graded = grade_anime_echidna_mono(ech_cropped)
+    out_img = apply_hairline_card_frame(ech_graded, inset=2, radius=22, border_w=2)
 
-    ech_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ech_layer.paste(ech_masked, ((W - target_w) // 2, 0), ech_masked)
-    base = Image.alpha_composite(base, ech_layer)
-
-    out_img = blend_outer_border_obsidian(base, edge_x=24.0, edge_y=18.0)
     out_path = os.path.join(assets_dir, "banner-echidna.png")
     out_img.save(out_path, format="PNG", optimize=True)
-    print(f"Saved {out_path} ({os.path.getsize(out_path)} bytes, {W}x{H}, seamless widescreen anime Echidna)")
+    print(f"Saved {out_path} ({os.path.getsize(out_path)} bytes, {W}x{H}, highlight-safe widescreen anime Echidna)")
 
 
 def build_naga_footer_banner(assets_dir, naga_mode="mono", naga_source=None, tree_art_path=None):
@@ -1356,9 +1410,14 @@ def main():
     parser.add_argument("--gql-json", default=DEFAULT_GQL_JSON, help="Path to GraphQL telemetry JSON snapshot.")
     parser.add_argument("--refresh-gql", action="store_true", help="Refresh GraphQL telemetry via gh CLI before building.")
     parser.add_argument("--banners-only", action="store_true", help="Rebuild only the three PNG banner images without touching SVGs.")
+    parser.add_argument("--echidna-only", action="store_true", help="Rebuild only assets/banner-echidna.png without touching other banners or SVGs.")
     args = parser.parse_args()
 
     os.makedirs(args.assets_dir, exist_ok=True)
+    if args.echidna_only:
+        build_echidna_banner(args.assets_dir, echidna_art_path=args.echidna_art, tree_art_path=args.tree_art)
+        return
+
     if args.refresh_gql and not args.banners_only:
         refresh_gql_snapshot(args.gql_json)
 
