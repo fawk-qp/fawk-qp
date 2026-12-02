@@ -79,18 +79,40 @@ def smoothstep(edge0, edge1, x):
     return t * t * (3.0 - 2.0 * t)
 
 
+def resolve_tree_source(assets_dir, explicit_path=None):
+    """Locate real cherry tree photograph via CLI flag, assets/sources/, or assets/."""
+    if explicit_path:
+        if not os.path.exists(explicit_path):
+            raise FileNotFoundError(f"Cherry tree source not found: {explicit_path}")
+        return explicit_path
+    search_dirs = [os.path.join(assets_dir, "sources"), assets_dir]
+    for sdir in search_dirs:
+        for ext in ("jpg", "jpeg", "png", "webp"):
+            candidate = os.path.join(sdir, f"tree-source.{ext}")
+            if os.path.exists(candidate):
+                return candidate
+        matches = sorted(glob.glob(os.path.join(sdir, "tree-source.*")))
+        if matches:
+            return matches[0]
+    raise FileNotFoundError("No real cherry tree source found (expected assets/sources/tree-source.*).")
+
+
 def resolve_echidna_source(assets_dir, explicit_path=None):
-    """Find user-supplied Echidna artwork via CLI flag or assets/echidna-source.*."""
+    """Locate authentic anime Echidna frame via CLI flag, assets/sources/, or assets/."""
     if explicit_path:
         if not os.path.exists(explicit_path):
             raise FileNotFoundError(f"Echidna source not found: {explicit_path}")
         return explicit_path
-    for ext in ("png", "jpg", "jpeg", "webp"):
-        candidate = os.path.join(assets_dir, f"echidna-source.{ext}")
-        if os.path.exists(candidate):
-            return candidate
-    matches = sorted(glob.glob(os.path.join(assets_dir, "echidna-source.*")))
-    return matches[0] if matches else None
+    search_dirs = [os.path.join(assets_dir, "sources"), assets_dir]
+    for sdir in search_dirs:
+        for ext in ("png", "jpg", "jpeg", "webp"):
+            candidate = os.path.join(sdir, f"echidna-source.{ext}")
+            if os.path.exists(candidate):
+                return candidate
+        matches = sorted(glob.glob(os.path.join(sdir, "echidna-source.*")))
+        if matches:
+            return matches[0]
+    raise FileNotFoundError("No authentic Echidna source found (expected assets/sources/echidna-source.*).")
 
 
 def resolve_naga_source(assets_dir, explicit_path=None):
@@ -126,26 +148,33 @@ def refresh_gql_snapshot(gql_path):
     return parsed
 
 
-def grade_monochrome_obsidian(img: Image.Image, r_w=0.34, g_w=0.52, b_w=0.14, shadow_floor=0.12, contrast_gamma=0.92):
-    """Grade RGB/RGBA artwork into high-contrast porcelain-white and obsidian monochrome."""
+def grade_obsidian_mono(img: Image.Image) -> Image.Image:
+    """Unified monochrome obsidian grading curve shared across all three banners."""
     has_alpha = img.mode == "RGBA"
     alpha_band = img.getchannel("A") if has_alpha else None
     rgb = img.convert("RGB")
-    rgb = ImageEnhance.Sharpness(rgb).enhance(1.12)
+    rgb = ImageEnhance.Sharpness(rgb).enhance(1.15)
     arr = np.asarray(rgb, dtype=np.float32) / 255.0
 
-    lum = r_w * arr[..., 0] + g_w * arr[..., 1] + b_w * arr[..., 2]
-    # Anchor shadows softly above pure black toward obsidian #0D1117, lift porcelain highlights
-    norm = np.clip((lum - shadow_floor) / max(1e-5, 1.0 - shadow_floor), 0.0, 1.0)
-    # Refined editorial S-curve
+    # Photographic luminance weighting: sinks blue skies & indigo shadows cleanly to #0D1117
+    # while lifting porcelain-white blossoms, Echidna's hair, and Naga's highlights.
+    lum = 0.54 * arr[..., 0] + 0.40 * arr[..., 1] + 0.06 * arr[..., 2]
+
+    shadow_floor = 0.28
+    norm = np.clip((lum - shadow_floor) / (1.0 - shadow_floor), 0.0, 1.0)
     s_curve = norm * norm * (3.0 - 2.0 * norm)
-    toned = 0.68 * np.power(norm, contrast_gamma) + 0.32 * s_curve
-    toned = np.clip(toned, 0.0, 1.0)
+    toned = np.clip(0.58 * np.power(norm, 0.92) + 0.42 * s_curve, 0.0, 1.0)
+
+    # Strictly neutral cool-obsidian palette stops: #0D1117 -> #161B22 -> #7A8291 -> #B4BCC8 -> #F2F4F8
+    stops_t = np.array([0.0, 0.05, 0.48, 0.73, 1.0], dtype=np.float32)
+    stops_r = np.array([13.0, 22.0, 122.0, 180.0, 242.0], dtype=np.float32)
+    stops_g = np.array([17.0, 27.0, 130.0, 188.0, 244.0], dtype=np.float32)
+    stops_b = np.array([23.0, 34.0, 145.0, 200.0, 248.0], dtype=np.float32)
 
     out = np.empty((arr.shape[0], arr.shape[1], 3), dtype=np.float32)
-    out[..., 0] = CANVAS_RGB[0] + toned * (245.0 - CANVAS_RGB[0])
-    out[..., 1] = CANVAS_RGB[1] + toned * (247.0 - CANVAS_RGB[1])
-    out[..., 2] = CANVAS_RGB[2] + toned * (251.0 - CANVAS_RGB[2])
+    out[..., 0] = np.interp(toned, stops_t, stops_r)
+    out[..., 1] = np.interp(toned, stops_t, stops_g)
+    out[..., 2] = np.interp(toned, stops_t, stops_b)
 
     graded = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), mode="RGB").convert("RGBA")
     if alpha_band is not None:
@@ -153,50 +182,8 @@ def grade_monochrome_obsidian(img: Image.Image, r_w=0.34, g_w=0.52, b_w=0.14, sh
     return graded
 
 
-def draw_pil_petal(draw, cx, cy, r, rot_deg, fill_rgba, shade_rgba=None):
-    """Draw a smooth notched cherry-blossom petal polygon in Pillow coordinates."""
-    ang_rad = math.radians(rot_deg)
-    cos_a, sin_a = math.cos(ang_rad), math.sin(ang_rad)
-    # Parametric notched petal contour in local space (tip upward)
-    local_pts = [
-        (0.0, -0.06 * r),
-        (-0.26 * r, -0.32 * r),
-        (-0.38 * r, -0.62 * r),
-        (-0.29 * r, -0.88 * r),
-        (-0.14 * r, -0.98 * r),
-        (0.0, -0.82 * r),
-        (0.14 * r, -0.98 * r),
-        (0.29 * r, -0.88 * r),
-        (0.38 * r, -0.62 * r),
-        (0.26 * r, -0.32 * r),
-    ]
-    pts = [(cx + lx * cos_a - ly * sin_a, cy + lx * sin_a + ly * cos_a) for lx, ly in local_pts]
-    draw.polygon(pts, fill=fill_rgba)
-    if shade_rgba is not None:
-        inner = [(cx + 0.45 * (lx * cos_a - ly * sin_a), cy + 0.45 * (lx * sin_a + ly * cos_a)) for lx, ly in local_pts]
-        draw.polygon(inner, fill=shade_rgba)
-
-
-def draw_pil_blossom(draw, cx, cy, r, rot_deg, alpha=235):
-    """Draw a 5-petal porcelain-white cherry blossom with cool silver stamens."""
-    petal_fill = (242, 244, 248, alpha)
-    inner_shade = (176, 185, 198, int(alpha * 0.28))
-    for k in range(5):
-        draw_pil_petal(draw, cx, cy, r, rot_deg + k * 72.0, petal_fill, inner_shade)
-    draw.ellipse((cx - r * 0.17, cy - r * 0.17, cx + r * 0.17, cy + r * 0.17), fill=(210, 217, 228, int(alpha * 0.65)))
-    for k in range(7):
-        a = math.radians(k * (360.0 / 7.0) + 12.0 + rot_deg)
-        sx = cx + r * 0.27 * math.cos(a)
-        sy = cy + r * 0.27 * math.sin(a)
-        draw.line([(cx, cy), (sx, sy)], fill=(122, 130, 145, int(alpha * 0.8)), width=max(1, int(r * 0.045)))
-        sr = max(1.0, r * 0.055)
-        draw.ellipse((sx - sr, sy - sr, sx + sr, sy + sr), fill=(255, 255, 255, alpha))
-    cr = max(1.2, r * 0.085)
-    draw.ellipse((cx - cr, cy - cr, cx + cr, cy + cr), fill=(18, 22, 30, alpha))
-
-
 def draw_pil_sparkle(draw, cx, cy, r_outer, r_inner, color, rotation_deg=0.0):
-    """Draw a crisp 4-point editorial star/sparkle."""
+    """Draw a crisp 4-point geometric UI bullet star."""
     pts = []
     for i in range(8):
         ang = math.radians(i * 45.0 + rotation_deg)
@@ -205,7 +192,7 @@ def draw_pil_sparkle(draw, cx, cy, r_outer, r_inner, color, rotation_deg=0.0):
     draw.polygon(pts, fill=color)
 
 
-def create_obsidian_canvas(width, height, halo_center=None, halo_radii=(360.0, 240.0), dot_opacity=0.08):
+def create_obsidian_canvas(width, height, halo_center=None, halo_radii=(360.0, 240.0), dot_opacity=0.055):
     """Create a deep #0D1117 obsidian base with subtle editorial micro-dot grain and soft silver halo."""
     yy, xx = np.mgrid[0:height, 0:width].astype(np.float32)
     canvas = np.zeros((height, width, 3), dtype=np.float32)
@@ -213,16 +200,15 @@ def create_obsidian_canvas(width, height, halo_center=None, halo_radii=(360.0, 2
     canvas[..., 1] = CANVAS_RGB[1]
     canvas[..., 2] = CANVAS_RGB[2]
 
-    # Subtle micro-dot grid that fades smoothly toward outer edges
     sp = 16.0
     gx = (xx % sp) - sp * 0.5
     gy = (yy % sp) - sp * 0.5
     dist = np.sqrt(gx * gx + gy * gy)
     edge_mask = (
-        smoothstep(0.0, 90.0, xx)
-        * smoothstep(width, width - 90.0, xx)
-        * smoothstep(0.0, 50.0, yy)
-        * smoothstep(height, height - 50.0, yy)
+        smoothstep(0.0, 96.0, xx)
+        * smoothstep(width, width - 96.0, xx)
+        * smoothstep(0.0, 52.0, yy)
+        * smoothstep(height, height - 52.0, yy)
     )
     dot_alpha = np.clip((1.15 - dist) / 1.1, 0.0, 1.0) * dot_opacity * edge_mask
     canvas = canvas * (1.0 - dot_alpha[..., None]) + np.array([150.0, 162.0, 180.0])[None, None, :] * dot_alpha[..., None]
@@ -232,7 +218,7 @@ def create_obsidian_canvas(width, height, halo_center=None, halo_radii=(360.0, 2
         rx, ry = halo_radii
         d2 = ((xx - hx) / rx) ** 2 + ((yy - hy) / ry) ** 2
         halo = np.exp(-d2 * 1.45) * edge_mask
-        canvas += halo[..., None] * np.array([22.0, 26.0, 34.0])[None, None, :]
+        canvas += halo[..., None] * np.array([18.0, 22.0, 29.0])[None, None, :]
 
     return Image.fromarray(np.clip(canvas, 0, 255).astype(np.uint8), mode="RGB").convert("RGBA")
 
@@ -254,167 +240,81 @@ def apply_feathered_mask(img_rgba: Image.Image, left_fade=160.0, right_fade=48.0
     return res
 
 
-def sample_catmull_rom(points, samples_per_seg=10):
-    """Interpolate smooth organic curve points through control knots."""
-    if len(points) < 2:
-        return points
-    ext = [points[0]] + list(points) + [points[-1]]
-    out = []
-    for i in range(1, len(ext) - 2):
-        p0, p1, p2, p3 = ext[i - 1], ext[i], ext[i + 1], ext[i + 2]
-        for s in range(samples_per_seg):
-            t = s / float(samples_per_seg)
-            t2 = t * t
-            t3 = t2 * t
-            res = tuple(
-                0.5
-                * (
-                    (2.0 * p1[k])
-                    + (-p0[k] + p2[k]) * t
-                    + (2.0 * p0[k] - 5.0 * p1[k] + 4.0 * p2[k] - p3[k]) * t2
-                    + (-p0[k] + 3.0 * p1[k] - 3.0 * p2[k] + p3[k]) * t3
-                )
-                for k in range(len(p1))
-            )
-            out.append(res)
-    out.append(points[-1])
-    return out
+def apply_radial_feather(img_rgba: Image.Image, cx_frac=0.5, cy_frac=0.5, rx_frac=0.50, ry_frac=0.52, inner=0.45):
+    """Multiply alpha with a smooth elliptical radial falloff so subjects emerge organically from #0D1117."""
+    w, h = img_rgba.size
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    dist = np.sqrt(((xx - w * cx_frac) / max(1.0, w * rx_frac)) ** 2 + ((yy - h * cy_frac) / max(1.0, h * ry_frac)) ** 2)
+    mask = smoothstep(1.0, inner, dist)
+    existing = np.asarray(img_rgba.getchannel("A"), dtype=np.float32) / 255.0
+    out_alpha = np.clip(existing * mask * 255.0, 0, 255).astype(np.uint8)
+    res = img_rgba.copy()
+    res.putalpha(Image.fromarray(out_alpha, mode="L"))
+    return res
 
 
-def draw_sakura_hero_motif(base: Image.Image):
-    """Render supersampled monochrome sumi-e sakura branch + crescent halo placeholder on right side."""
-    w, h = base.size
-    ss = 2
-    overlay = Image.new("RGBA", (w * ss, h * ss), (0, 0, 0, 0))
-    d = ImageDraw.Draw(overlay)
-
-    # Crisp thin editorial crescent/orbital arcs (soft glow already supplied seamlessly by canvas halo)
-    cx, cy = 1230 * ss, 232 * ss
-    d.arc(
-        (cx - 172 * ss, cy - 172 * ss, cx + 172 * ss, cy + 172 * ss),
-        start=200,
-        end=48,
-        fill=(148, 160, 178, 56),
-        width=max(2, int(1.3 * ss)),
+def blend_outer_border_obsidian(img_rgba: Image.Image, edge_x=22.0, edge_y=16.0) -> Image.Image:
+    """Ensure all four outer edges dissolve seamlessly to exact GitHub Dark #0D1117."""
+    w, h = img_rgba.size
+    arr = np.asarray(img_rgba.convert("RGB"), dtype=np.float32)
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    border_fade = (
+        smoothstep(0.0, edge_x, xx)
+        * smoothstep(float(w), float(w) - edge_x, xx)
+        * smoothstep(0.0, edge_y, yy)
+        * smoothstep(float(h), float(h) - edge_y, yy)
     )
-    d.arc(
-        (cx - 154 * ss, cy - 154 * ss, cx + 154 * ss, cy + 154 * ss),
-        start=224,
-        end=26,
-        fill=(108, 120, 138, 34),
-        width=max(1, int(0.9 * ss)),
-    )
-
-    # Smooth Catmull-Rom calligraphic sumi-e branch entering from upper-right
-    def poly_branch(ctrl_pts_w, fill_core=(8, 11, 16, 255), rim=(68, 78, 94, 215)):
-        dense = sample_catmull_rom(ctrl_pts_w, samples_per_seg=10)
-        upper, lower = [], []
-        for idx, (px, py, bw) in enumerate(dense):
-            if idx < len(dense) - 1:
-                dx = dense[idx + 1][0] - px
-                dy = dense[idx + 1][1] - py
-            else:
-                dx = px - dense[idx - 1][0]
-                dy = py - dense[idx - 1][1]
-            ln = math.hypot(dx, dy) or 1.0
-            nx, ny = -dy / ln, dx / ln
-            upper.append((px * ss + nx * bw * 0.5 * ss, py * ss + ny * bw * 0.5 * ss))
-            lower.append((px * ss - nx * bw * 0.5 * ss, py * ss - ny * bw * 0.5 * ss))
-        d.polygon(upper + list(reversed(lower)), fill=fill_core)
-        d.line(upper, fill=rim, width=max(2, int(1.4 * ss)), joint="curve")
-
-    poly_branch(
-        [(1604, 112, 27), (1490, 144, 20), (1376, 194, 14.5), (1256, 226, 11), (1134, 244, 8), (1018, 290, 5), (912, 326, 1.8)]
-    )
-    poly_branch([(1382, 190, 9.5), (1310, 140, 6.6), (1220, 108, 4.0), (1120, 96, 1.5)])
-    poly_branch([(1268, 224, 8.0), (1214, 286, 5.2), (1144, 336, 3.0), (1074, 368, 1.2)])
-    poly_branch([(1474, 148, 8.5), (1438, 232, 5.6), (1378, 306, 3.2), (1302, 364, 1.3)])
-
-    # Crisp layered white cherry blossoms
-    blossoms = [
-        (1250, 226, 26, 12, 245),
-        (1146, 244, 21, -24, 235),
-        (1348, 198, 24, 34, 240),
-        (1224, 112, 19, -15, 230),
-        (1134, 98, 14, 28, 215),
-        (1392, 294, 20, 18, 230),
-        (1154, 330, 17, -32, 220),
-        (1024, 290, 16, 40, 225),
-        (1476, 148, 22, -10, 235),
-        (1292, 156, 14, 48, 205),
-        (1312, 356, 14, -22, 205),
-        (930, 324, 12, 15, 200),
-    ]
-    for bx, by, br, brot, balpha in blossoms:
-        draw_pil_blossom(d, bx * ss, by * ss, br * ss, brot, alpha=balpha)
-
-    # Drifting white sakura petals crossing gracefully into the negative space
-    petals = [
-        (885, 240, 11.0, -34, 195),
-        (838, 164, 9.5, 42, 170),
-        (792, 354, 10.0, -18, 160),
-        (745, 108, 8.0, 55, 140),
-        (960, 184, 9.0, -45, 185),
-        (1055, 172, 8.5, 24, 170),
-        (1002, 396, 10.5, -28, 165),
-        (1264, 398, 9.0, 36, 155),
-        (1450, 360, 10.0, -52, 175),
-        (1532, 260, 9.5, 20, 180),
-        (696, 284, 7.5, 28, 120),
-    ]
-    for px, py, pr, prot, pa in petals:
-        draw_pil_petal(d, px * ss, py * ss, pr * ss, prot, (242, 244, 248, pa))
-
-    # Subtle 4-point silver-white sparkles
-    for sx, sy, sr, sa in [(1068, 76, 7, 190), (1410, 88, 9, 210), (968, 412, 6, 160), (1516, 408, 7, 180)]:
-        draw_pil_sparkle(d, sx * ss, sy * ss, sr * ss, sr * 0.25 * ss, (235, 240, 248, sa))
-
-    downsampled = overlay.resize((w, h), Image.Resampling.LANCZOS)
-    return Image.alpha_composite(base, downsampled)
+    bg_arr = np.array(CANVAS_RGB, dtype=np.float32)[None, None, :]
+    blended = bg_arr * (1.0 - border_fade[..., None]) + arr * border_fade[..., None]
+    return Image.fromarray(np.clip(blended, 0, 255).astype(np.uint8), mode="RGB")
 
 
-def build_echidna_hero_banner(assets_dir, echidna_art_path=None):
-    """Build Banner 1 (Top Hero — assets/banner-echidna.png, 1600x480) in strict Echidna monochrome."""
+def extract_real_sakura_accent(tree_raw: Image.Image, crop_frac, target_size, flip_x=False, key_shadows=False, opacity=1.0):
+    """Crop real cherry branches/petals from tree-source, apply unified grade_obsidian_mono, and soft-feather."""
+    tw, th = tree_raw.size
+    x0 = int(round(crop_frac[0] * tw))
+    y0 = int(round(crop_frac[1] * th))
+    x1 = int(round(crop_frac[2] * tw))
+    y1 = int(round(crop_frac[3] * th))
+    patch = tree_raw.crop((x0, y0, x1, y1))
+    if flip_x:
+        patch = patch.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    resized = patch.resize(target_size, Image.Resampling.LANCZOS)
+    graded = grade_obsidian_mono(resized)
+
+    if key_shadows:
+        # Suppress sky & background noise cleanly into alpha=0 so only crisp white blossoms appear
+        rgb = np.asarray(graded.convert("RGB"), dtype=np.float32)
+        lum = (rgb[..., 0] - CANVAS_RGB[0]) / max(1.0, 242.0 - CANVAS_RGB[0])
+        alpha_key = smoothstep(0.28, 0.56, lum) * opacity
+        graded.putalpha(Image.fromarray(np.clip(alpha_key * 255.0, 0, 255).astype(np.uint8), mode="L"))
+    elif opacity < 1.0:
+        a = np.asarray(graded.getchannel("A"), dtype=np.float32) * opacity
+        graded.putalpha(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), mode="L"))
+
+    return graded
+
+
+def build_hero_tree_banner(assets_dir, tree_art_path=None):
+    """Build Banner 1 (Top Hero — assets/banner-hero-tree.png, 1600x480) with real cherry tree photograph."""
     W, H = 1600, 480
-    source_path = resolve_echidna_source(assets_dir, echidna_art_path)
-    base = create_obsidian_canvas(W, H, halo_center=(1210.0, 240.0), halo_radii=(360.0, 230.0), dot_opacity=0.075)
+    source_path = resolve_tree_source(assets_dir, tree_art_path)
+    raw_tree = Image.open(source_path).convert("RGB")
+    base = create_obsidian_canvas(W, H, halo_center=(1180.0, 240.0), halo_radii=(420.0, 240.0), dot_opacity=0.05)
 
-    if source_path:
-        raw_art = Image.open(source_path)
-        graded = grade_monochrome_obsidian(raw_art, r_w=0.33, g_w=0.53, b_w=0.14, shadow_floor=0.10, contrast_gamma=0.90)
-        scale = H / graded.height
-        new_w = max(1, int(round(graded.width * scale)))
-        if new_w > 1100:
-            # Keep face/subject centered on right canvas without invading left typography zone
-            crop_x = max(0, (new_w - 1060) // 2)
-            resized = graded.resize((new_w, H), Image.Resampling.LANCZOS).crop((crop_x, 0, crop_x + 1060, H))
-        else:
-            resized = graded.resize((new_w, H), Image.Resampling.LANCZOS)
+    # Crop dense weeping branch canopy (~2.29:1) for crisp detail across the right ~68% of the hero canvas
+    tw, th = raw_tree.size
+    tree_crop = raw_tree.crop((int(tw * 0.04), int(th * 0.06), tw, int(th * 0.64)))
+    target_w = 1120
+    resized = tree_crop.resize((target_w, H), Image.Resampling.LANCZOS)
+    graded = grade_obsidian_mono(resized)
+    feathered = apply_feathered_mask(graded, left_fade=390.0, right_fade=95.0, top_fade=44.0, bottom_fade=52.0)
 
-        feathered = apply_feathered_mask(resized, left_fade=260.0, right_fade=36.0, top_fade=20.0, bottom_fade=20.0)
-        paste_x = W - feathered.width
-        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-        layer.paste(feathered, (paste_x, 0), feathered)
-        base = Image.alpha_composite(base, layer)
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    layer.paste(feathered, (W - target_w, 0), feathered)
+    base = Image.alpha_composite(base, layer)
 
-        # Delicate white drifting petals across transition zone
-        ss = 2
-        petal_ov = Image.new("RGBA", (W * ss, H * ss), (0, 0, 0, 0))
-        pd = ImageDraw.Draw(petal_ov)
-        for px, py, pr, prot, pa in [
-            (690, 96, 9.0, 32, 165),
-            (742, 344, 10.5, -24, 180),
-            (812, 186, 8.5, 48, 155),
-            (650, 250, 7.5, -40, 125),
-            (1510, 88, 9.5, 18, 175),
-            (1480, 396, 9.0, -34, 160),
-        ]:
-            draw_pil_petal(pd, px * ss, py * ss, pr * ss, prot, (242, 244, 248, pa))
-        base = Image.alpha_composite(base, petal_ov.resize((W, H), Image.Resampling.LANCZOS))
-    else:
-        base = draw_sakura_hero_motif(base)
-
-    # Left typography & obsidian negative space
+    # Left ~42% crisp monochrome Radim typography block
     f_eyebrow = pick_font(FONT_MONO, 14)
     f_handle = pick_font(FONT_MONO, 15)
     f_title = pick_font(FONT_BOLD, 92)
@@ -434,7 +334,7 @@ def build_echidna_hero_banner(assets_dir, echidna_art_path=None):
     eyebrow = "AI SYSTEMS  //  BACKEND  //  SECURITY"
     ebb = draw.textbbox((0, 0), eyebrow, font=f_eyebrow)
     eb_w = (ebb[2] - ebb[0]) + 28
-    draw.rounded_rectangle((x0, 60, x0 + eb_w, 89), radius=5, fill=(18, 22, 30, 242), outline=(43, 50, 64, 230), width=1)
+    draw.rounded_rectangle((x0, 60, x0 + eb_w, 89), radius=5, fill=(18, 22, 30, 245), outline=(43, 50, 64, 235), width=1)
     draw.rectangle((x0, 60, x0 + 4, 89), fill=(242, 244, 248, 255))
     draw.text((x0 + 14, 67), eyebrow, font=f_eyebrow, fill=(208, 215, 222, 255))
 
@@ -443,15 +343,15 @@ def build_echidna_hero_banner(assets_dir, echidna_art_path=None):
     hbb = draw.textbbox((0, 0), h_text, font=f_handle)
     hx = x0 + eb_w + 10
     hw = (hbb[2] - hbb[0]) + 22
-    draw.rounded_rectangle((hx, 60, hx + hw, 89), radius=5, fill=(18, 22, 30, 242), outline=(56, 65, 80, 230), width=1)
+    draw.rounded_rectangle((hx, 60, hx + hw, 89), radius=5, fill=(18, 22, 30, 245), outline=(56, 65, 80, 235), width=1)
     draw.text((hx + 11, 66), h_text, font=f_handle, fill=(242, 244, 248, 255))
 
     # Crisp porcelain-white Radim title with subtle obsidian separation shadow
     title_y = 104
     shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     sd = ImageDraw.Draw(shadow)
-    sd.text((x0, title_y + 4), "Radim", font=f_title, fill=(5, 7, 10, 210))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(radius=5))
+    sd.text((x0, title_y + 4), "Radim", font=f_title, fill=(5, 7, 10, 220))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(radius=6))
     base = Image.alpha_composite(base, shadow)
     draw = ImageDraw.Draw(base)
     draw.text((x0, title_y), "Radim", font=f_title, fill=(242, 244, 248, 255))
@@ -482,81 +382,115 @@ def build_echidna_hero_banner(assets_dir, echidna_art_path=None):
         else:
             px += pw + 12
 
-    if not source_path:
-        draw.text((x0, 412), "MONOCHROME EDITION  //  OBSIDIAN · SAKURA · NAGA", font=f_micro, fill=(96, 106, 122, 220))
+    draw.text((x0, 412), "MONOCHROME EDITION  //  OBSIDIAN · SAKURA · ECHIDNA · NAGA", font=f_micro, fill=(122, 130, 145, 225))
 
-    # Subtle outer vignette into #0D1117 so edges vanish seamlessly
-    arr = np.asarray(base.convert("RGB"), dtype=np.float32)
-    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-    border_fade = (
-        smoothstep(0.0, 18.0, xx)
-        * smoothstep(float(W), float(W - 18), xx)
-        * smoothstep(0.0, 14.0, yy)
-        * smoothstep(float(H), float(H - 14), yy)
+    out_img = blend_outer_border_obsidian(base, edge_x=22.0, edge_y=16.0)
+    out_path = os.path.join(assets_dir, "banner-hero-tree.png")
+    out_img.save(out_path, format="PNG", optimize=True)
+    print(f"Saved {out_path} ({os.path.getsize(out_path)} bytes, {W}x{H}, real cherry tree photo)")
+
+
+def build_echidna_banner(assets_dir, echidna_art_path=None, tree_art_path=None):
+    """Build Banner 2 (Mid-Page — assets/banner-echidna.png, 1600x440) from 1:1 anime Echidna + real sakura branches."""
+    W, H = 1600, 440
+    ech_path = resolve_echidna_source(assets_dir, echidna_art_path)
+    tree_path = resolve_tree_source(assets_dir, tree_art_path)
+
+    raw_ech = Image.open(ech_path).convert("RGB")
+    raw_tree = Image.open(tree_path).convert("RGB")
+    base = create_obsidian_canvas(W, H, halo_center=(1120.0, 220.0), halo_radii=(360.0, 210.0), dot_opacity=0.05)
+
+    # 1. Left dark edge: sweeping real weeping cherry branches & white blossoms entering naturally from left edge
+    branch_left = extract_real_sakura_accent(
+        raw_tree,
+        crop_frac=(0.10, 0.08, 0.96, 0.72),
+        target_size=(840, H),
+        flip_x=True,
+        key_shadows=False,
+        opacity=0.94,
     )
-    bg_arr = np.array(CANVAS_RGB, dtype=np.float32)[None, None, :]
-    blended = bg_arr * (1.0 - border_fade[..., None]) + arr * border_fade[..., None]
-    out_img = Image.fromarray(np.clip(blended, 0, 255).astype(np.uint8), mode="RGB")
+    branch_left = apply_feathered_mask(branch_left, left_fade=56.0, right_fade=360.0, top_fade=44.0, bottom_fade=54.0)
+    bl_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    bl_layer.paste(branch_left, (0, 0), branch_left)
+    base = Image.alpha_composite(base, bl_layer)
 
+    # 2. Right-center subject: authentic 1:1 anime Echidna graded with the exact same grade_obsidian_mono curve
+    # Smooth horizontal + top/bottom edge fade preserves her full face, glowing white hair, butterfly pin, and collar.
+    ech_w = int(round(raw_ech.width * (H / float(raw_ech.height))))
+    ech_resized = raw_ech.resize((ech_w, H), Image.Resampling.LANCZOS)
+    ech_graded = grade_obsidian_mono(ech_resized)
+    ech_masked = apply_feathered_mask(ech_graded, left_fade=250.0, right_fade=175.0, top_fade=22.0, bottom_fade=36.0)
+
+    ech_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ech_layer.paste(ech_masked, (740, 0), ech_masked)
+    base = Image.alpha_composite(base, ech_layer)
+
+    out_img = blend_outer_border_obsidian(base, edge_x=22.0, edge_y=16.0)
     out_path = os.path.join(assets_dir, "banner-echidna.png")
     out_img.save(out_path, format="PNG", optimize=True)
-    mode_lbl = "composited artwork" if source_path else "obsidian-sakura editorial placeholder"
-    print(f"Saved {out_path} ({os.path.getsize(out_path)} bytes, {W}x{H}, {mode_lbl})")
+    print(f"Saved {out_path} ({os.path.getsize(out_path)} bytes, {W}x{H}, authentic anime Echidna + real sakura)")
 
 
-def build_naga_footer_banner(assets_dir, naga_mode="mono", naga_source=None):
-    """Build Banner 3 (Bottom Footer — assets/banner-naga.png, 1600x480) from existing Naga artwork."""
+def build_naga_footer_banner(assets_dir, naga_mode="mono", naga_source=None, tree_art_path=None):
+    """Build Banner 3 (Bottom Footer — assets/banner-naga.png, 1600x480) from untouched Naga artwork."""
     W, H = 1600, 480
     src_path = resolve_naga_source(assets_dir, naga_source)
+    tree_path = resolve_tree_source(assets_dir, tree_art_path)
     raw = Image.open(src_path).convert("RGB")
+    raw_tree = Image.open(tree_path).convert("RGB")
 
-    # Preserve 100% of Naga's hat & face; scale cleanly to full 480px height for seamless top/bottom blend
+    # Preserve 100% of Naga's hat & face; scale cleanly to full 480px height
     inner_h = H
     scale = inner_h / raw.height
     scaled_w = int(round(raw.width * scale))
     resized = raw.resize((scaled_w, inner_h), Image.Resampling.LANCZOS)
 
     if naga_mode == "mono":
-        # Custom monochrome luminance weighting so dark violet sky dissolves into #0D1117 while Naga & waves pop cleanly
-        graded = grade_monochrome_obsidian(resized, r_w=0.38, g_w=0.48, b_w=0.14, shadow_floor=0.22, contrast_gamma=0.86)
+        graded = grade_obsidian_mono(resized)
     elif naga_mode == "color":
         enhanced = ImageEnhance.Contrast(ImageEnhance.Sharpness(resized).enhance(1.10)).enhance(1.04)
         graded = enhanced.convert("RGBA")
     else:
         raise ValueError(f"Unsupported --naga-mode: {naga_mode}")
 
-    feathered = apply_feathered_mask(graded, left_fade=290.0, right_fade=290.0, top_fade=22.0, bottom_fade=34.0)
+    feathered = apply_feathered_mask(graded, left_fade=270.0, right_fade=270.0, top_fade=26.0, bottom_fade=38.0)
 
-    base = create_obsidian_canvas(W, H, halo_center=(800.0, 240.0), halo_radii=(520.0, 220.0), dot_opacity=0.055)
+    base = create_obsidian_canvas(W, H, halo_center=(800.0, 240.0), halo_radii=(520.0, 220.0), dot_opacity=0.045)
     paste_x = (W - scaled_w) // 2
-    paste_y = (H - inner_h) // 2
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    layer.paste(feathered, (paste_x, paste_y), feathered)
+    layer.paste(feathered, (paste_x, 0), feathered)
     base = Image.alpha_composite(base, layer)
 
-    # Subtle drifting white sakura petals & monochrome 4-point sparkles in #0D1117 outer wings
-    ss = 2
-    ov = Image.new("RGBA", (W * ss, H * ss), (0, 0, 0, 0))
-    od = ImageDraw.Draw(ov)
-    for px, py, pr, prot, pa in [
-        (110, 128, 9.5, -28, 175),
-        (178, 296, 11.0, 36, 195),
-        (246, 188, 8.5, -42, 155),
-        (152, 392, 8.0, 18, 145),
-        (1468, 122, 10.0, 24, 185),
-        (1386, 286, 9.5, -36, 165),
-        (1494, 376, 11.0, 44, 190),
-        (1318, 176, 8.0, -18, 145),
-    ]:
-        draw_pil_petal(od, px * ss, py * ss, pr * ss, prot, (242, 244, 248, pa))
+    # Matching real photographic cherry branch & petal accents gently anchored in the outer dark wings
+    left_wing = extract_real_sakura_accent(
+        raw_tree,
+        crop_frac=(0.42, 0.14, 0.96, 0.72),
+        target_size=(340, 320),
+        flip_x=True,
+        key_shadows=False,
+        opacity=0.55,
+    )
+    left_wing = apply_feathered_mask(left_wing, left_fade=42.0, right_fade=190.0, top_fade=42.0, bottom_fade=140.0)
+    lw_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    lw_layer.paste(left_wing, (0, 0), left_wing)
+    base = Image.alpha_composite(base, lw_layer)
 
-    for sx, sy, sr, sa in [(96, 214, 7, 170), (220, 86, 6, 155), (1410, 82, 7, 180), (1516, 232, 6, 165)]:
-        draw_pil_sparkle(od, sx * ss, sy * ss, sr * ss, sr * 0.25 * ss, (242, 244, 248, sa))
+    right_wing = extract_real_sakura_accent(
+        raw_tree,
+        crop_frac=(0.06, 0.10, 0.60, 0.68),
+        target_size=(340, 320),
+        flip_x=False,
+        key_shadows=False,
+        opacity=0.55,
+    )
+    right_wing = apply_feathered_mask(right_wing, left_fade=190.0, right_fade=42.0, top_fade=42.0, bottom_fade=140.0)
+    rw_layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    rw_layer.paste(right_wing, (W - 340, 0), right_wing)
+    base = Image.alpha_composite(base, rw_layer)
 
-    base = Image.alpha_composite(base, ov.resize((W, H), Image.Resampling.LANCZOS))
-
+    out_img = blend_outer_border_obsidian(base, edge_x=22.0, edge_y=16.0)
     out_path = os.path.join(assets_dir, "banner-naga.png")
-    base.convert("RGB").save(out_path, format="PNG", optimize=True)
+    out_img.save(out_path, format="PNG", optimize=True)
     print(f"Saved {out_path} ({os.path.getsize(out_path)} bytes, {W}x{H}, naga_mode={naga_mode})")
 
 
@@ -734,182 +668,6 @@ def save_svg(path, svg_text, card_boxes=None):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(svg_text)
     print(f"Saved {path} ({len(svg_text)} bytes)")
-
-
-def build_sakura_tree_banner(assets_dir):
-    """Build Banner 2 (Mid-Page Interlude — assets/banner-sakura-tree.svg, 900x184) in strict monochrome."""
-    W, H = 900, 184
-
-    main_bough = [
-        (-12, 168, 28.0),
-        (58, 134, 21.0),
-        (134, 118, 16.5),
-        (218, 102, 13.5),
-        (308, 72, 10.5),
-        (402, 86, 8.0),
-        (492, 62, 5.4),
-        (586, 48, 3.2),
-        (666, 56, 1.6),
-    ]
-    upper_bough = [
-        (194, 106, 9.0),
-        (256, 58, 6.4),
-        (332, 34, 4.2),
-        (414, 26, 2.2),
-        (476, 30, 1.1),
-    ]
-    mid_droop = [
-        (372, 81, 6.8),
-        (434, 118, 4.8),
-        (506, 134, 3.0),
-        (566, 128, 1.4),
-    ]
-    lower_spur = [
-        (92, 128, 8.2),
-        (168, 152, 5.6),
-        (246, 156, 3.4),
-        (312, 146, 1.6),
-    ]
-    far_twig = [
-        (522, 58, 3.2),
-        (578, 82, 2.2),
-        (634, 96, 1.2),
-    ]
-    right_counter_twig = [
-        (912, 36, 7.5),
-        (848, 48, 4.8),
-        (786, 42, 2.8),
-        (728, 52, 1.3),
-    ]
-
-    # Back-layer subtle buds and blooms
-    back_layer = [
-        svg_sakura_blossom(236, 68, 9.5, rot_deg=-26, accent=ACCENT_MID, opacity=0.62),
-        svg_sakura_blossom(352, 42, 8.8, rot_deg=34, accent=ACCENT_MID, opacity=0.58),
-        svg_sakura_blossom(466, 72, 9.2, rot_deg=-14, accent=ACCENT_MID, opacity=0.64),
-        svg_sakura_blossom(542, 126, 8.5, rot_deg=22, accent=ACCENT_MID, opacity=0.58),
-        svg_sakura_blossom(184, 148, 8.5, rot_deg=-35, accent=ACCENT_MID, opacity=0.60),
-        svg_sakura_bud(290, 44, 6.2, rot_deg=-36, opacity=0.72),
-        svg_sakura_bud(424, 24, 5.8, rot_deg=54, opacity=0.74),
-        svg_sakura_bud(612, 46, 5.6, rot_deg=68, opacity=0.76),
-        svg_sakura_bud(662, 56, 5.2, rot_deg=82, opacity=0.78),
-        svg_sakura_bud(312, 145, 5.5, rot_deg=76, opacity=0.74),
-        svg_sakura_bud(742, 50, 5.4, rot_deg=-78, opacity=0.72),
-    ]
-
-    # Mid-layer blooms along forks
-    mid_layer = [
-        svg_sakura_blossom(138, 114, 12.2, rot_deg=18, accent=ACCENT_BRIGHT, opacity=0.86),
-        svg_sakura_blossom(264, 62, 11.4, rot_deg=-22, accent=ACCENT_BRIGHT, opacity=0.86),
-        svg_sakura_blossom(392, 84, 11.8, rot_deg=29, accent=ACCENT_BRIGHT, opacity=0.88),
-        svg_sakura_blossom(486, 62, 11.0, rot_deg=-18, accent=ACCENT_BRIGHT, opacity=0.88),
-        svg_sakura_blossom(446, 120, 10.2, rot_deg=42, accent=ACCENT_BRIGHT, opacity=0.84),
-        svg_sakura_blossom(586, 50, 9.8, rot_deg=-28, accent=ACCENT_BRIGHT, opacity=0.85),
-        svg_sakura_blossom(104, 130, 10.6, rot_deg=-12, accent=ACCENT_BRIGHT, opacity=0.84),
-        svg_sakura_blossom(252, 152, 9.6, rot_deg=15, accent=ACCENT_BRIGHT, opacity=0.82),
-        svg_sakura_blossom(818, 46, 11.0, rot_deg=-20, accent=ACCENT_BRIGHT, opacity=0.84),
-        svg_sakura_blossom(772, 46, 8.6, rot_deg=32, accent=ACCENT_BRIGHT, opacity=0.78),
-    ]
-
-    # Hero foreground white blossoms
-    hero_layer = [
-        svg_sakura_blossom(314, 72, 15.2, rot_deg=12, accent=ACCENT_PURE, opacity=0.96),
-        svg_sakura_blossom(214, 100, 14.2, rot_deg=-16, accent=ACCENT_PURE, opacity=0.95),
-        svg_sakura_blossom(336, 36, 12.6, rot_deg=28, accent=ACCENT_PURE, opacity=0.93),
-        svg_sakura_blossom(518, 60, 13.0, rot_deg=-30, accent=ACCENT_PURE, opacity=0.94),
-        svg_sakura_blossom(162, 112, 13.4, rot_deg=40, accent=ACCENT_PURE, opacity=0.93),
-        svg_sakura_blossom(504, 134, 11.4, rot_deg=8, accent=ACCENT_PURE, opacity=0.91),
-        svg_sakura_blossom(858, 46, 13.0, rot_deg=16, accent=ACCENT_PURE, opacity=0.92),
-    ]
-
-    # Delicate drifting white petals floating across the wide negative space
-    drifting = [
-        (562, 96, 5.0, 32, 0.72),
-        (618, 132, 4.6, -24, 0.68),
-        (658, 86, 5.4, 48, 0.78),
-        (694, 142, 4.2, -38, 0.62),
-        (728, 104, 5.6, 18, 0.74),
-        (764, 138, 4.0, -52, 0.56),
-        (798, 92, 5.0, 36, 0.68),
-        (834, 126, 4.8, -18, 0.62),
-        (868, 94, 4.4, 54, 0.52),
-        (644, 34, 4.0, -40, 0.54),
-        (688, 28, 3.6, 26, 0.44),
-        (368, 148, 4.6, 34, 0.64),
-        (288, 118, 4.4, -30, 0.60),
-        (434, 54, 4.2, 22, 0.58),
-        (194, 44, 4.2, -22, 0.52),
-        (114, 62, 3.8, 38, 0.46),
-        (74, 162, 4.2, -44, 0.48),
-        (746, 164, 3.8, 40, 0.36),
-        (816, 158, 4.2, -26, 0.34),
-    ]
-    petals_svg = [svg_sakura_petal(px, py, pr, prot, pop) for px, py, pr, prot, pop in drifting]
-
-    tree_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" fill="none">
-  <defs>
-    <clipPath id="sakuraTreeClip">
-      <rect x="0" y="0" width="{W}" height="{H}" rx="8"/>
-    </clipPath>
-    <radialGradient id="inkMistLeft" cx="30%" cy="48%" r="42%">
-      <stop offset="0%" stop-color="#1A202C" stop-opacity="0.58"/>
-      <stop offset="55%" stop-color="#121721" stop-opacity="0.24"/>
-      <stop offset="100%" stop-color="{CANVAS_BG}" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="inkMistRight" cx="84%" cy="32%" r="28%">
-      <stop offset="0%" stop-color="#191F2A" stop-opacity="0.44"/>
-      <stop offset="100%" stop-color="{CANVAS_BG}" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="horizonLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{CANVAS_BG}" stop-opacity="0"/>
-      <stop offset="18%" stop-color="{BORDER_COLOR}" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="{ACCENT_MID}" stop-opacity="0.30"/>
-      <stop offset="82%" stop-color="{BORDER_COLOR}" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="{CANVAS_BG}" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="edgeFadeL" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{CANVAS_BG}" stop-opacity="1"/>
-      <stop offset="100%" stop-color="{CANVAS_BG}" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="edgeFadeR" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{CANVAS_BG}" stop-opacity="0"/>
-      <stop offset="100%" stop-color="{CANVAS_BG}" stop-opacity="1"/>
-    </linearGradient>
-    <linearGradient id="edgeFadeT" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{CANVAS_BG}" stop-opacity="1"/>
-      <stop offset="100%" stop-color="{CANVAS_BG}" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="edgeFadeB" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="{CANVAS_BG}" stop-opacity="0"/>
-      <stop offset="100%" stop-color="{CANVAS_BG}" stop-opacity="1"/>
-    </linearGradient>
-  </defs>
-
-  <rect x="0" y="0" width="{W}" height="{H}" fill="{CANVAS_BG}"/>
-  <g clip-path="url(#sakuraTreeClip)">
-    <rect x="0" y="0" width="{W}" height="{H}" fill="url(#inkMistLeft)"/>
-    <rect x="0" y="0" width="{W}" height="{H}" fill="url(#inkMistRight)"/>
-    <line x1="20" y1="168" x2="880" y2="168" stroke="url(#horizonLine)" stroke-width="1"/>
-
-    {svg_tapered_bough(lower_spur)}
-    {svg_tapered_bough(mid_droop)}
-    {svg_tapered_bough(upper_bough)}
-    {svg_tapered_bough(far_twig)}
-    {svg_tapered_bough(right_counter_twig)}
-    {svg_tapered_bough(main_bough)}
-
-    {"".join(back_layer)}
-    {"".join(mid_layer)}
-    {"".join(hero_layer)}
-    {"".join(petals_svg)}
-
-    <rect x="0" y="0" width="46" height="{H}" fill="url(#edgeFadeL)"/>
-    <rect x="{W - 46}" y="0" width="46" height="{H}" fill="url(#edgeFadeR)"/>
-    <rect x="0" y="0" width="{W}" height="12" fill="url(#edgeFadeT)"/>
-    <rect x="0" y="{H - 12}" width="{W}" height="12" fill="url(#edgeFadeB)"/>
-  </g>
-</svg>'''
-    save_svg(os.path.join(assets_dir, "banner-sakura-tree.svg"), tree_svg)
 
 
 def build_divider_svg(assets_dir):
@@ -1620,16 +1378,17 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Deterministically build Radim (fawk-qp) monochrome Obsidian x Echidna x Sakura x Naga assets."
+        description="Deterministically build Radim (fawk-qp) monochrome Obsidian x Real Sakura x Echidna x Naga assets."
     )
     parser.add_argument("--assets-dir", default=DEFAULT_ASSETS_DIR, help="Output assets directory.")
-    parser.add_argument("--echidna-art", default=None, help="Optional Echidna source artwork path.")
+    parser.add_argument("--tree-art", default=None, help="Real blooming cherry tree photograph path.")
+    parser.add_argument("--echidna-art", default=None, help="Authentic anime Echidna source frame path.")
     parser.add_argument("--naga-source", default=None, help="Optional Naga source artwork path.")
     parser.add_argument(
         "--naga-mode",
         choices=("mono", "color"),
         default="mono",
-        help="Render bottom Naga banner in high-contrast monochrome (default) or original neon color.",
+        help="Render bottom Naga banner in unified obsidian monochrome (default) or original neon color.",
     )
     parser.add_argument("--gql-json", default=DEFAULT_GQL_JSON, help="Path to GraphQL telemetry JSON snapshot.")
     parser.add_argument("--refresh-gql", action="store_true", help="Refresh GraphQL telemetry via gh CLI before building.")
@@ -1639,9 +1398,9 @@ def main():
     if args.refresh_gql:
         refresh_gql_snapshot(args.gql_json)
 
-    build_echidna_hero_banner(args.assets_dir, echidna_art_path=args.echidna_art)
-    build_sakura_tree_banner(args.assets_dir)
-    build_naga_footer_banner(args.assets_dir, naga_mode=args.naga_mode, naga_source=args.naga_source)
+    build_hero_tree_banner(args.assets_dir, tree_art_path=args.tree_art)
+    build_echidna_banner(args.assets_dir, echidna_art_path=args.echidna_art, tree_art_path=args.tree_art)
+    build_naga_footer_banner(args.assets_dir, naga_mode=args.naga_mode, naga_source=args.naga_source, tree_art_path=args.tree_art)
     build_divider_svg(args.assets_dir)
     build_telemetry_and_showcase(args.assets_dir, args.gql_json)
 

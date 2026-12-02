@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/banner-echidna.png" alt="Radim — fawk-qp hero banner" width="100%" />
+  <img src="./assets/banner-hero-tree.png" alt="Radim — fawk-qp hero banner" width="100%" />
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/banner-sakura-tree.svg" alt="Obsidian sumi-e blooming white cherry blossom interlude" width="100%" />
+  <img src="./assets/banner-echidna.png" alt="Echidna — Re:Zero monochrome interlude" width="100%" />
 </p>
 
 ## Selected Engineering Work
