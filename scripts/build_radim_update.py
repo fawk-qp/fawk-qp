@@ -703,12 +703,73 @@ def save_svg(path, svg_text, card_boxes=None):
 
 
 STACK_ROWS = (
-    ("Languages", ("Python", "C#", "Rust", "C++")),
-    ("Backend & Data", ("FastAPI", "PostgreSQL", "SQLAlchemy", "asyncpg", "Alembic", "SQLite", "Telethon")),
-    ("AI / ML / Inference", ("PyTorch", "ONNX Runtime", "llama-server / LM Studio", "MNE / SHAP", "XGBoost / SciPy")),
-    ("Systems & Desktop", (".NET 10 WPF", "Win32 API", "Pillow", "Bluetooth", "Qt")),
-    ("Infra & Tools", ("Docker", "Git", "GitHub Actions", "Linux", "VMware")),
-    ("Supporting", ("React", "Vite", "HTML5", "Flask", "Streamlit", "Tinkoff Invest API")),
+    ("Languages", (
+        ("Python", "M4 7V4q0-2 2-2h3q2 0 2 2v3H5Q2 7 2 9v2h3m7-2v3q0 2-2 2H7q-2 0-2-2V9h6q3 0 3-2V5h-3M7 4h.1M9 12h.1"),
+        ("C#", "M7 5a4 4 0 1 0 0 6M10 4l-2 8m5-8-2 8M8 7h6M7 10h6"),
+        ("Rust", "M8 1l2 2h3v3l2 2-2 2v3h-3l-2 2-2-2H3v-3L1 8l2-2V3h3zM6 11V5h3a2 2 0 0 1 0 4H6m3 0 2 2"),
+        ("C++", "M6 5a4 4 0 1 0 0 6m3-5v4m-2-2h4m2-2v4m-2-2h4"),
+        ("SQL", "M2 3h7v10H2zM2 6h7M2 9h7m2-4 3 3-3 3"),
+        ("JavaScript", "M2 2h12v12H2zM7 5v5q0 2-2 1m7-6H9v3h3v3H9"),
+        ("TypeScript", "M2 2h12v12H2zM4 6h4M6 6v5m6-5H9v2h3v3H9"),
+    )),
+    ("Backend & Data", (
+        ("FastAPI", "M8 1a7 7 0 1 0 .1 0M9 3 5 9h3l-1 4 4-6H8z"),
+        ("PostgreSQL", "M4 3q4-3 8 0l2 3-2 4h-2v3q-2 3-4 0m3-7v6M4 3 2 6l2 4h3m-2-5h.1m6 0h.1"),
+        ("SQLAlchemy", "M8 2l6 11H2zM5 9h6M8 5v5"),
+        ("asyncpg", "M2 6a6 6 0 0 1 10-3l2 2m0-4v4h-4M14 10a6 6 0 0 1-10 3l-2-2m0 4v-4h4"),
+        ("Alembic", "M6 2h4m-3 0v5l-4 5q-1 2 1 2h8q2 0 1-2l-4-5V2M5 10h6"),
+        ("SQLite", "M3 2h6m-6 0v12h10V7M5 11l8-9 1 2-8 9z"),
+        ("Telethon", "M1 7l14-5-3 12-4-4-3 2V9l7-5-7 5z"),
+    )),
+    ("AI / ML / Inference", (
+        ("PyTorch", "M8 2l-4 4a5 5 0 1 0 8 0l-2-2m2-2h.1"),
+        ("ONNX Runtime", "M2 3h3v3H2zM11 3h3v3h-3zM6 10h4v4H6zM5 6l2 4m4-4-2 4"),
+        ("llama-server / LM Studio", "M2 3h12v10H2zM5 6l2 2-2 2m4 0h3"),
+        ("MNE / SHAP", "M1 8h3l2-5 3 10 2-5h4"),
+    )),
+    ("Systems & Desktop", (
+        (".NET 10 WPF", "M2 3h12v10H2zM2 6h12M6 6v7"),
+        ("Win32 API", "M2 4l12-2v12L2 12zM7 3v10M2 8h12"),
+        ("Bluetooth", "M5 4l7 7-4 3V2l4 3-7 7"),
+        ("Qt", "M2 4l12-1v9l-12 1zM6 6h4v4H6zM8 9l3 2"),
+    )),
+    ("Frontend & Supporting", (
+        ("Vue.js", "M1 3h4l3 5 3-5h4L8 14z"),
+        ("React", "M2 8c0-4 12-4 12 0S2 12 2 8zM5 3c3-2 9 8 6 10S2 5 5 3zM11 3c3 2-3 12-6 10S8 1 11 3z"),
+        ("Vite", "M1 3l7 11 7-11-6 2-1 4-1-5z"),
+        ("HTML5", "M2 2h12l-1 11-5 2-5-2zM11 5H5v3h6l-1 3-2 1-2-1"),
+        ("CSS3", "M2 2h12l-1 11-5 2-5-2zM5 5h6L8 8h3l-1 3-2 1-3-1"),
+        ("Flask", "M4 14h9M6 13l1-5 2-2 1-4 2 1-1 5-2 2 1 3M5 10h2"),
+        ("Streamlit", "M1 6l5 2 2-6 2 6 5-2-2 6H3z"),
+        ("Pillow", "M2 3h12v10H2zM2 11l4-4 3 3 2-2 3 3m-3-6h.1"),
+        ("Tinkoff Invest API", "M2 2v12h12M4 11l3-4 3 1 4-4m-3 0h3v3"),
+    )),
+    ("Infra & Tools", (
+        ("Docker", "M2 8h9l2-2 2 1-2 2q-1 4-6 4Q3 13 2 8zM4 8V5h6v3M7 5v3m0-3V2h3v3"),
+        ("Git", "M8 1l7 7-7 7-7-7zM5 4l4 4v4M7 6l4 1"),
+        ("GitHub Actions", "M2 5h4v4H2zM10 2h4v4h-4zM10 10h4v4h-4zM6 7h2V4h2M8 7v5h2"),
+        ("Linux", "M4 13c-3-3 1-5 1-8a3 3 0 0 1 6 0c0 3 4 5 1 8zM6 6l2 2 2-2zM6 4h.1m4 0h.1"),
+        ("VMware", "M2 2h8v8H2zM6 6h8v8H6z"),
+    )),
+)
+
+SECURITY_ROWS = (
+    ("AI Security & Red Teaming", (
+        ("Garak", "M8 1l6 3v4q0 4-6 7-6-3-6-7V4zM5 8h6M8 5v6"),
+        ("Promptfoo", "M2 3h12v8H8l-4 3v-3H2zM5 7l2 2 4-4"),
+    )),
+    ("Pentest & Network Recon", (
+        ("Parrot OS", "M3 12l3-4V5q0-3 4-3l4 3-4 1v3l-3 2-4 3zM9 4h.1"),
+        ("Nmap", "M8 1a7 7 0 1 0 .1 0M8 5a3 3 0 1 0 3 3M8 8l5-5"),
+        ("BloodHound", "M5 6 2 3v7l3 3h6l3-3V3l-3 3zM6 8h.1m4 0h.1M7 11h2"),
+        ("NetExec", "M2 2h12v8H2zM5 5l2 2-2 1m4 0h3M5 14h6m-3-4v4"),
+        ("OSINT / CTF", "M1 8q7-8 14 0-7 8-14 0zM8 5v6M6 8h4"),
+    )),
+    ("Lab & Hardening", (
+        ("VMware (Isolated Host-Only Labs)", "M1 1h14v14H1zM3 3h6v6H3zM7 7h6v6H7z"),
+        ("Win32 Process Mitigations", "M8 1l6 3v5l-6 6-6-6V4zM5 8h6v4H5zM6 8V6h4v2"),
+        ("Build Provenance / SHA256", "M3 1h7l3 3v11H3zM10 1v4h3M5 8h6m-6 3h6M7 7l-1 6m4-6-1 6"),
+    )),
 )
 
 # Each card has one icon path, two copy lines, and a separate implementation note.
@@ -732,35 +793,47 @@ def profile_text(x, y, label, size, color, *, bold=False, mono=False):
             f'{weight} fill="{color}">{escape(label)}</text>')
 
 
-def build_stack_grid(assets_dir, compact):
-    width = 360 if compact else 880
-    start = 16 if compact else 178
+def build_stack_grid(assets_dir, compact, *, security=False):
+    width = 390 if compact else 980
+    start = 16 if compact else 248
+    categories = SECURITY_ROWS if security else STACK_ROWS
+    title = "Security & AI Red Teaming" if security else "Tech Stack & Core Architecture"
     rows = []
     y = 1
-    for category, items in STACK_ROWS:
+    for category, items in categories:
         content = [profile_text(16, y + (25 if compact else 31), category, 16, "#E6EDF3", bold=True)]
         x, top = start, y + (36 if compact else 12)
-        for label in items:
-            chip = math.ceil(estimate_text_px(label, 14, True)) + 20
-            if x + chip > width - 14:
-                x, top = start, top + 32
-            content.append(f'<rect x="{x}" y="{top}" width="{chip}" height="26" rx="6" fill="#141820" stroke="#30363D"/>')
-            content.append(profile_text(x + 10, top + 18, label, 14, BODY_COLOR, mono=True))
+        for label, icon in items:
+            chip = math.ceil(estimate_text_px(label, 14, True)) + 44
+            if start + chip > width - 16:
+                raise ValueError(f"{label} does not fit the {width}px stack grid")
+            if x + chip > width - 16:
+                x, top = start, top + 36
+            content.append(f'<g><rect x="{x}" y="{top}" width="{chip}" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>')
+            content.append(f'<path d="{icon}" transform="translate({x + 9} {top + 7})" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>')
+            content.append(profile_text(x + 34, top + 20, label, 14, "#E6EDF3", mono=True) + "</g>")
             x += chip + 7
         bottom = top + 38
         rows.append(f'<path d="M1 {y}h{width - 2}" stroke="#262C36"/>')
         rows.extend(content)
         y = bottom
     if not compact:
-        rows.append(f'<path d="M162 1v{y - 1}" stroke="#262C36"/>')
+        rows.append(f'<path d="M232 1v{y - 1}" stroke="#262C36"/>')
     body = "\n  ".join(rows)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{y + 1}" viewBox="0 0 {width} {y + 1}">
-  <title>Engineering stack by category</title>
+  <title>{escape(title)}</title>
   <rect x="1" y="1" width="{width - 2}" height="{y - 1}" fill="#0D1117" stroke="#30363D"/>
   {body}
 </svg>'''
-    filename = "stack-mobile.svg" if compact else "stack.svg"
+    stem = "security-stack" if security else "stack"
+    filename = f"{stem}{'-mobile' if compact else ''}.svg"
     save_svg(os.path.join(assets_dir, filename), svg, [(0, 0, width, y + 1)])
+
+
+def build_stack_svgs(assets_dir):
+    for compact in (False, True):
+        for security in (False, True):
+            build_stack_grid(assets_dir, compact, security=security)
 
 
 def build_domain_cards(assets_dir, compact):
@@ -1363,8 +1436,8 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
     )
     build_benchmarks_card_svg(assets_dir)
 
+    build_stack_svgs(assets_dir)
     for compact in (False, True):
-        build_stack_grid(assets_dir, compact)
         build_domain_cards(assets_dir, compact)
 
     footer_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 120" width="900" height="120" fill="none">
@@ -1457,11 +1530,16 @@ def main():
     )
     parser.add_argument("--gql-json", default=DEFAULT_GQL_JSON, help="Path to GraphQL telemetry JSON snapshot.")
     parser.add_argument("--refresh-gql", action="store_true", help="Refresh GraphQL telemetry via gh CLI before building.")
-    parser.add_argument("--banners-only", action="store_true", help="Rebuild the hero and Naga PNG banners without touching SVGs.")
-    parser.add_argument("--echidna-only", action="store_true", help="Render echidna-preview.png without touching the animated profile banner.")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--banners-only", action="store_true", help="Rebuild the hero and Naga PNG banners without touching SVGs.")
+    modes.add_argument("--echidna-only", action="store_true", help="Render echidna-preview.png without touching the animated profile banner.")
+    modes.add_argument("--stack-only", action="store_true", help="Rebuild only the desktop and mobile stack SVGs.")
     args = parser.parse_args()
 
     os.makedirs(args.assets_dir, exist_ok=True)
+    if args.stack_only:
+        build_stack_svgs(args.assets_dir)
+        return
     if args.echidna_only:
         build_echidna_banner(
             args.assets_dir,
