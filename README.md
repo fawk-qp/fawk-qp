@@ -74,14 +74,7 @@
 <p align="center">
   <picture>
     <source media="(max-width: 700px)" srcset="./assets/stack-mobile.svg" />
-    <img src="./assets/stack.svg" width="100%" alt="Languages: Python, C#, Rust, C++, SQL, JavaScript, TypeScript. Backend &amp; Data: FastAPI, PostgreSQL, SQLAlchemy, asyncpg, Alembic, SQLite, Telethon. AI / ML / Inference: PyTorch, ONNX Runtime, llama-server / LM Studio, MNE / SHAP. Systems &amp; Desktop: .NET 10 WPF, Win32 API, Bluetooth, Qt. Frontend &amp; Supporting: Vue.js, React, Vite, HTML5, CSS3, Flask, Streamlit, Pillow, Tinkoff Invest API. Infra &amp; Tools: Docker, Git, GitHub Actions, Linux, VMware." />
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 700px)" srcset="./assets/domains-mobile.svg" />
-    <img src="./assets/domains.svg" width="100%" alt="RAG Architectures: route chunks by metadata and assemble context with citations. FastAPI + async PostgreSQL pipelines. Vector Search: index dense embeddings and combine lexical filters with semantic scores for low-latency multi-tenant retrieval. Prompt Engineering: set JSON constraints and guardrails. Budget context for local models. llama-server / LM Studio tuning." />
+    <img src="./assets/stack.svg" width="100%" alt="Languages: Python, C#, Rust, C++, SQL, JavaScript, TypeScript. Backend &amp; Data: FastAPI, PostgreSQL, SQLAlchemy, asyncpg, Alembic, SQLite, Telethon. AI / ML / Inference: PyTorch, ONNX Runtime, llama-server / LM Studio, MNE / SHAP, XGBoost / SciPy. Systems &amp; Desktop: .NET 10 WPF, Win32 API, Bluetooth, Qt. Frontend &amp; Supporting: Vue.js, React, Vite, HTML5, CSS3, Flask, Streamlit, Pillow, Tinkoff Invest API. Infra &amp; Tools: Docker, Git, GitHub Actions, Linux, VMware." />
   </picture>
 </p>
 
@@ -91,6 +84,15 @@
   <picture>
     <source media="(max-width: 700px)" srcset="./assets/security-stack-mobile.svg" />
     <img src="./assets/security-stack.svg" width="100%" alt="AI Security &amp; Red Teaming: Garak, Promptfoo. Pentest &amp; Network Recon: Parrot OS, Nmap, BloodHound, NetExec, OSINT / CTF. Lab &amp; Hardening: VMware (Isolated Host-Only Labs), Win32 Process Mitigations, Build Provenance / SHA256." />
+  </picture>
+</p>
+
+## Core AI Architecture
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 700px)" srcset="./assets/domains-mobile.svg" />
+    <img src="./assets/domains.svg" width="100%" alt="RAG Architectures: route chunks by metadata and assemble context with citations. FastAPI + async PostgreSQL pipelines. Vector Search: index dense embeddings and combine lexical filters with semantic scores for low-latency multi-tenant retrieval. Prompt Engineering: set JSON constraints and guardrails. Budget context for local models. llama-server / LM Studio tuning." />
   </picture>
 </p>
 

@@ -1,24 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="448" viewBox="0 0 360 448">
   <title>Core architecture</title>
-  <rect x="1" y="1" width="358" height="142" rx="12" fill="#0B0E14" stroke="#30363D"/>
-  <path transform="translate(16 15)" d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5" fill="none" stroke="#8B949E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="50" y="34" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700" fill="#E6EDF3">RAG Architectures</text>
+  <rect x="1" y="1" width="358" height="142" rx="12" fill="#0B0E14" stroke="#283141"/>
+  <rect x="14" y="13" width="28" height="28" rx="7" fill="#141A24" stroke="#283141"/>
+  <path transform="translate(19 18) scale(0.75)" d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5" fill="none" stroke="#9DA7B5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="52" y="33" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700" fill="#F2F4F8">RAG Architectures</text>
   <text x="16" y="66" font-family="Segoe UI, system-ui, sans-serif" font-size="14" fill="#B4BCC8">Route chunks by metadata and</text>
   <text x="16" y="87" font-family="Segoe UI, system-ui, sans-serif" font-size="14" fill="#B4BCC8">assemble context with citations.</text>
-  <path d="M16 104h328" stroke="#262C36"/>
+  <path d="M16 104h328" stroke="#1E2530"/>
   <text x="16" y="128" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#8B949E">FastAPI + async PostgreSQL pipelines</text>
-  <rect x="1" y="153" width="358" height="142" rx="12" fill="#0B0E14" stroke="#30363D"/>
-  <path transform="translate(16 167)" d="M5 5h14l-7 14z M3 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M17 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0" fill="none" stroke="#8B949E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="50" y="186" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700" fill="#E6EDF3">Vector Search</text>
+  <rect x="1" y="153" width="358" height="142" rx="12" fill="#0B0E14" stroke="#283141"/>
+  <rect x="14" y="165" width="28" height="28" rx="7" fill="#141A24" stroke="#283141"/>
+  <path transform="translate(19 170) scale(0.75)" d="M5 5h14l-7 14z M3 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M17 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0" fill="none" stroke="#9DA7B5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="52" y="185" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700" fill="#F2F4F8">Vector Search</text>
   <text x="16" y="218" font-family="Segoe UI, system-ui, sans-serif" font-size="14" fill="#B4BCC8">Index dense embeddings. Combine</text>
   <text x="16" y="239" font-family="Segoe UI, system-ui, sans-serif" font-size="14" fill="#B4BCC8">lexical filters with semantic scores.</text>
-  <path d="M16 256h328" stroke="#262C36"/>
+  <path d="M16 256h328" stroke="#1E2530"/>
   <text x="16" y="280" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#8B949E">low-latency multi-tenant retrieval</text>
-  <rect x="1" y="305" width="358" height="142" rx="12" fill="#0B0E14" stroke="#30363D"/>
-  <path transform="translate(16 319)" d="M3 4h18v13H9l-5 4v-4H3z M7 8l3 3-3 3 M13 13h4" fill="none" stroke="#8B949E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
-  <text x="50" y="338" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700" fill="#E6EDF3">Prompt Engineering</text>
+  <rect x="1" y="305" width="358" height="142" rx="12" fill="#0B0E14" stroke="#283141"/>
+  <rect x="14" y="317" width="28" height="28" rx="7" fill="#141A24" stroke="#283141"/>
+  <path transform="translate(19 322) scale(0.75)" d="M3 4h18v13H9l-5 4v-4H3z M7 8l3 3-3 3 M13 13h4" fill="none" stroke="#9DA7B5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="52" y="337" font-family="Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700" fill="#F2F4F8">Prompt Engineering</text>
   <text x="16" y="370" font-family="Segoe UI, system-ui, sans-serif" font-size="14" fill="#B4BCC8">Set JSON constraints and guardrails.</text>
   <text x="16" y="391" font-family="Segoe UI, system-ui, sans-serif" font-size="14" fill="#B4BCC8">Budget context for local models.</text>
-  <path d="M16 408h328" stroke="#262C36"/>
+  <path d="M16 408h328" stroke="#1E2530"/>
   <text x="16" y="432" font-family="Segoe UI, system-ui, sans-serif" font-size="13" fill="#8B949E">llama-server / LM Studio tuning</text>
 </svg>

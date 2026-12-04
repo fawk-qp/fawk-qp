@@ -1,124 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="390" height="806" viewBox="0 0 390 806">
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="840" viewBox="0 0 390 840">
   <title>Tech Stack &amp; Core Architecture</title>
-  <rect x="1" y="1" width="388" height="804" fill="#0D1117" stroke="#30363D"/>
-  <path d="M1 1h388" stroke="#262C36"/>
-  <text x="16" y="26" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">Languages</text>
-  <g><rect x="16" y="37" width="98" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M4 7V4q0-2 2-2h3q2 0 2 2v3H5Q2 7 2 9v2h3m7-2v3q0 2-2 2H7q-2 0-2-2V9h6q3 0 3-2V5h-3M7 4h.1M9 12h.1" transform="translate(25 44)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="1" y="1" width="388" height="838" rx="10" fill="#0B0E14" stroke="#283141"/>
+  <text x="16" y="26" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700" fill="#F2F4F8">Languages</text>
+  <g><rect x="16" y="37" width="98" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M4 7V4q0-2 2-2h3q2 0 2 2v3H5Q2 7 2 9v2h3m7-2v3q0 2-2 2H7q-2 0-2-2V9h6q3 0 3-2V5h-3M7 4h.1M9 12h.1" transform="translate(26 44)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="50" y="57" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Python</text></g>
-  <g><rect x="121" y="37" width="62" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M7 5a4 4 0 1 0 0 6M10 4l-2 8m5-8-2 8M8 7h6M7 10h6" transform="translate(130 44)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><rect x="121" y="37" width="62" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M7 5a4 4 0 1 0 0 6M10 4l-2 8m5-8-2 8M8 7h6M7 10h6" transform="translate(131 44)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="155" y="57" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">C#</text></g>
-  <g><rect x="190" y="37" width="80" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M8 1l2 2h3v3l2 2-2 2v3h-3l-2 2-2-2H3v-3L1 8l2-2V3h3zM6 11V5h3a2 2 0 0 1 0 4H6m3 0 2 2" transform="translate(199 44)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><rect x="190" y="37" width="80" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M8 1l2 2h3v3l2 2-2 2v3h-3l-2 2-2-2H3v-3L1 8l2-2V3h3zM6 11V5h3a2 2 0 0 1 0 4H6m3 0 2 2" transform="translate(200 44)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="224" y="57" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Rust</text></g>
-  <g><rect x="277" y="37" width="71" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M6 5a4 4 0 1 0 0 6m3-5v4m-2-2h4m2-2v4m-2-2h4" transform="translate(286 44)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+  <g><rect x="277" y="37" width="71" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M6 5a4 4 0 1 0 0 6m3-5v4m-2-2h4m2-2v4m-2-2h4" transform="translate(287 44)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="311" y="57" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">C++</text></g>
-  <g><rect x="16" y="73" width="71" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 3h7v10H2zM2 6h7M2 9h7m2-4 3 3-3 3" transform="translate(25 80)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="93" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">SQL</text></g>
-  <g><rect x="94" y="73" width="133" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 2h12v12H2zM7 5v5q0 2-2 1m7-6H9v3h3v3H9" transform="translate(103 80)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="128" y="93" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">JavaScript</text></g>
-  <g><rect x="234" y="73" width="133" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 2h12v12H2zM4 6h4M6 6v5m6-5H9v2h3v3H9" transform="translate(243 80)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="268" y="93" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">TypeScript</text></g>
-  <path d="M1 111h388" stroke="#262C36"/>
-  <text x="16" y="136" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">Backend &amp; Data</text>
-  <g><rect x="16" y="147" width="107" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M8 1a7 7 0 1 0 .1 0M9 3 5 9h3l-1 4 4-6H8z" transform="translate(25 154)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="167" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">FastAPI</text></g>
-  <g><rect x="130" y="147" width="133" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M4 3q4-3 8 0l2 3-2 4h-2v3q-2 3-4 0m3-7v6M4 3 2 6l2 4h3m-2-5h.1m6 0h.1" transform="translate(139 154)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="164" y="167" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">PostgreSQL</text></g>
-  <g><rect x="16" y="183" width="133" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M8 2l6 11H2zM5 9h6M8 5v5" transform="translate(25 190)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="203" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">SQLAlchemy</text></g>
-  <g><rect x="156" y="183" width="107" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 6a6 6 0 0 1 10-3l2 2m0-4v4h-4M14 10a6 6 0 0 1-10 3l-2-2m0 4v-4h4" transform="translate(165 190)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="190" y="203" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">asyncpg</text></g>
-  <g><rect x="16" y="219" width="107" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M6 2h4m-3 0v5l-4 5q-1 2 1 2h8q2 0 1-2l-4-5V2M5 10h6" transform="translate(25 226)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="239" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Alembic</text></g>
-  <g><rect x="130" y="219" width="98" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M3 2h6m-6 0v12h10V7M5 11l8-9 1 2-8 9z" transform="translate(139 226)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="164" y="239" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">SQLite</text></g>
-  <g><rect x="235" y="219" width="116" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M1 7l14-5-3 12-4-4-3 2V9l7-5-7 5z" transform="translate(244 226)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="269" y="239" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Telethon</text></g>
-  <path d="M1 257h388" stroke="#262C36"/>
-  <text x="16" y="282" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">AI / ML / Inference</text>
-  <g><rect x="16" y="293" width="107" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M8 2l-4 4a5 5 0 1 0 8 0l-2-2m2-2h.1" transform="translate(25 300)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="313" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">PyTorch</text></g>
-  <g><rect x="130" y="293" width="151" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 3h3v3H2zM11 3h3v3h-3zM6 10h4v4H6zM5 6l2 4m4-4-2 4" transform="translate(139 300)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="164" y="313" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">ONNX Runtime</text></g>
-  <g><rect x="16" y="329" width="258" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 3h12v10H2zM5 6l2 2-2 2m4 0h3" transform="translate(25 336)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="349" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">llama-server / LM Studio</text></g>
-  <g><rect x="16" y="365" width="133" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M1 8h3l2-5 3 10 2-5h4" transform="translate(25 372)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="385" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">MNE / SHAP</text></g>
-  <path d="M1 403h388" stroke="#262C36"/>
-  <text x="16" y="428" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">Systems &amp; Desktop</text>
-  <g><rect x="16" y="439" width="142" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 3h12v10H2zM2 6h12M6 6v7" transform="translate(25 446)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="459" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">.NET 10 WPF</text></g>
-  <g><rect x="165" y="439" width="125" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 4l12-2v12L2 12zM7 3v10M2 8h12" transform="translate(174 446)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="199" y="459" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Win32 API</text></g>
-  <g><rect x="16" y="475" width="125" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M5 4l7 7-4 3V2l4 3-7 7" transform="translate(25 482)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="495" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Bluetooth</text></g>
-  <g><rect x="148" y="475" width="62" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 4l12-1v9l-12 1zM6 6h4v4H6zM8 9l3 2" transform="translate(157 482)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="182" y="495" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Qt</text></g>
-  <path d="M1 513h388" stroke="#262C36"/>
-  <text x="16" y="538" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">Frontend &amp; Supporting</text>
-  <g><rect x="16" y="549" width="98" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M1 3h4l3 5 3-5h4L8 14z" transform="translate(25 556)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="569" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Vue.js</text></g>
-  <g><rect x="121" y="549" width="89" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 8c0-4 12-4 12 0S2 12 2 8zM5 3c3-2 9 8 6 10S2 5 5 3zM11 3c3 2-3 12-6 10S8 1 11 3z" transform="translate(130 556)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="155" y="569" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">React</text></g>
-  <g><rect x="217" y="549" width="80" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M1 3l7 11 7-11-6 2-1 4-1-5z" transform="translate(226 556)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="251" y="569" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Vite</text></g>
-  <g><rect x="16" y="585" width="89" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 2h12l-1 11-5 2-5-2zM11 5H5v3h6l-1 3-2 1-2-1" transform="translate(25 592)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="605" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">HTML5</text></g>
-  <g><rect x="112" y="585" width="80" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 2h12l-1 11-5 2-5-2zM5 5h6L8 8h3l-1 3-2 1-3-1" transform="translate(121 592)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="146" y="605" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">CSS3</text></g>
-  <g><rect x="199" y="585" width="89" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M4 14h9M6 13l1-5 2-2 1-4 2 1-1 5-2 2 1 3M5 10h2" transform="translate(208 592)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="233" y="605" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Flask</text></g>
-  <g><rect x="16" y="621" width="125" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M1 6l5 2 2-6 2 6 5-2-2 6H3z" transform="translate(25 628)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="641" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Streamlit</text></g>
-  <g><rect x="148" y="621" width="98" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 3h12v10H2zM2 11l4-4 3 3 2-2 3 3m-3-6h.1" transform="translate(157 628)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="182" y="641" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Pillow</text></g>
-  <g><rect x="16" y="657" width="205" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 2v12h12M4 11l3-4 3 1 4-4m-3 0h3v3" transform="translate(25 664)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="677" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Tinkoff Invest API</text></g>
-  <path d="M1 695h388" stroke="#262C36"/>
-  <text x="16" y="720" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">Infra &amp; Tools</text>
-  <g><rect x="16" y="731" width="98" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 8h9l2-2 2 1-2 2q-1 4-6 4Q3 13 2 8zM4 8V5h6v3M7 5v3m0-3V2h3v3" transform="translate(25 738)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="751" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Docker</text></g>
-  <g><rect x="121" y="731" width="71" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M8 1l7 7-7 7-7-7zM5 4l4 4v4M7 6l4 1" transform="translate(130 738)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="155" y="751" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Git</text></g>
-  <g><rect x="199" y="731" width="169" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 5h4v4H2zM10 2h4v4h-4zM10 10h4v4h-4zM6 7h2V4h2M8 7v5h2" transform="translate(208 738)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="233" y="751" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">GitHub Actions</text></g>
-  <g><rect x="16" y="767" width="89" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M4 13c-3-3 1-5 1-8a3 3 0 0 1 6 0c0 3 4 5 1 8zM6 6l2 2 2-2zM6 4h.1m4 0h.1" transform="translate(25 774)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="50" y="787" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Linux</text></g>
-  <g><rect x="112" y="767" width="98" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 2h8v8H2zM6 6h8v8H6z" transform="translate(121 774)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="146" y="787" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">VMware</text></g>
+  <g><rect x="16" y="74" width="71" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 3h7v10H2zM2 6h7M2 9h7m2-4 3 3-3 3" transform="translate(26 81)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="94" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">SQL</text></g>
+  <g><rect x="94" y="74" width="133" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 2h12v12H2zM7 5v5q0 2-2 1m7-6H9v3h3v3H9" transform="translate(104 81)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="128" y="94" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">JavaScript</text></g>
+  <g><rect x="234" y="74" width="133" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 2h12v12H2zM4 6h4M6 6v5m6-5H9v2h3v3H9" transform="translate(244 81)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="268" y="94" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">TypeScript</text></g>
+  <path d="M1 116h388" stroke="#1E2530"/>
+  <text x="16" y="141" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700" fill="#F2F4F8">Backend &amp; Data</text>
+  <g><rect x="16" y="152" width="107" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M8 1a7 7 0 1 0 .1 0M9 3 5 9h3l-1 4 4-6H8z" transform="translate(26 159)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="172" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">FastAPI</text></g>
+  <g><rect x="130" y="152" width="133" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M4 3q4-3 8 0l2 3-2 4h-2v3q-2 3-4 0m3-7v6M4 3 2 6l2 4h3m-2-5h.1m6 0h.1" transform="translate(140 159)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="164" y="172" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">PostgreSQL</text></g>
+  <g><rect x="16" y="189" width="133" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M8 2l6 11H2zM5 9h6M8 5v5" transform="translate(26 196)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="209" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">SQLAlchemy</text></g>
+  <g><rect x="156" y="189" width="107" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 6a6 6 0 0 1 10-3l2 2m0-4v4h-4M14 10a6 6 0 0 1-10 3l-2-2m0 4v-4h4" transform="translate(166 196)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="190" y="209" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">asyncpg</text></g>
+  <g><rect x="16" y="226" width="107" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M6 2h4m-3 0v5l-4 5q-1 2 1 2h8q2 0 1-2l-4-5V2M5 10h6" transform="translate(26 233)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="246" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Alembic</text></g>
+  <g><rect x="130" y="226" width="98" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M3 2h6m-6 0v12h10V7M5 11l8-9 1 2-8 9z" transform="translate(140 233)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="164" y="246" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">SQLite</text></g>
+  <g><rect x="235" y="226" width="116" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M1 7l14-5-3 12-4-4-3 2V9l7-5-7 5z" transform="translate(245 233)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="269" y="246" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Telethon</text></g>
+  <path d="M1 268h388" stroke="#1E2530"/>
+  <text x="16" y="293" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700" fill="#F2F4F8">AI / ML / Inference</text>
+  <g><rect x="16" y="304" width="107" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M8 2l-4 4a5 5 0 1 0 8 0l-2-2m2-2h.1" transform="translate(26 311)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="324" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">PyTorch</text></g>
+  <g><rect x="130" y="304" width="151" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 3h3v3H2zM11 3h3v3h-3zM6 10h4v4H6zM5 6l2 4m4-4-2 4" transform="translate(140 311)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="164" y="324" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">ONNX Runtime</text></g>
+  <g><rect x="16" y="341" width="258" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 3h12v10H2zM5 6l2 2-2 2m4 0h3" transform="translate(26 348)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="361" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">llama-server / LM Studio</text></g>
+  <g><rect x="16" y="378" width="133" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M1 8h3l2-5 3 10 2-5h4" transform="translate(26 385)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="398" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">MNE / SHAP</text></g>
+  <g><rect x="156" y="378" width="178" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M6 2h4v3H6zM8 5v2M4 7h8M4 7v3M12 7v3M2 10h4v4H2zM10 10h4v4h-4z" transform="translate(166 385)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="190" y="398" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">XGBoost / SciPy</text></g>
+  <path d="M1 420h388" stroke="#1E2530"/>
+  <text x="16" y="445" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700" fill="#F2F4F8">Systems &amp; Desktop</text>
+  <g><rect x="16" y="456" width="142" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 3h12v10H2zM2 6h12M6 6v7" transform="translate(26 463)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="476" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">.NET 10 WPF</text></g>
+  <g><rect x="165" y="456" width="125" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 4l12-2v12L2 12zM7 3v10M2 8h12" transform="translate(175 463)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="199" y="476" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Win32 API</text></g>
+  <g><rect x="16" y="493" width="125" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M5 4l7 7-4 3V2l4 3-7 7" transform="translate(26 500)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="513" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Bluetooth</text></g>
+  <g><rect x="148" y="493" width="62" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 4l12-1v9l-12 1zM6 6h4v4H6zM8 9l3 2" transform="translate(158 500)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="182" y="513" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Qt</text></g>
+  <path d="M1 535h388" stroke="#1E2530"/>
+  <text x="16" y="560" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700" fill="#F2F4F8">Frontend &amp; Supporting</text>
+  <g><rect x="16" y="571" width="98" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M1 3h4l3 5 3-5h4L8 14z" transform="translate(26 578)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="591" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Vue.js</text></g>
+  <g><rect x="121" y="571" width="89" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 8c0-4 12-4 12 0S2 12 2 8zM5 3c3-2 9 8 6 10S2 5 5 3zM11 3c3 2-3 12-6 10S8 1 11 3z" transform="translate(131 578)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="155" y="591" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">React</text></g>
+  <g><rect x="217" y="571" width="80" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M1 3l7 11 7-11-6 2-1 4-1-5z" transform="translate(227 578)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="251" y="591" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Vite</text></g>
+  <g><rect x="16" y="608" width="89" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 2h12l-1 11-5 2-5-2zM11 5H5v3h6l-1 3-2 1-2-1" transform="translate(26 615)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="628" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">HTML5</text></g>
+  <g><rect x="112" y="608" width="80" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 2h12l-1 11-5 2-5-2zM5 5h6L8 8h3l-1 3-2 1-3-1" transform="translate(122 615)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="146" y="628" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">CSS3</text></g>
+  <g><rect x="199" y="608" width="89" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M4 14h9M6 13l1-5 2-2 1-4 2 1-1 5-2 2 1 3M5 10h2" transform="translate(209 615)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="233" y="628" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Flask</text></g>
+  <g><rect x="16" y="645" width="125" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M1 6l5 2 2-6 2 6 5-2-2 6H3z" transform="translate(26 652)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="665" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Streamlit</text></g>
+  <g><rect x="148" y="645" width="98" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 3h12v10H2zM2 11l4-4 3 3 2-2 3 3m-3-6h.1" transform="translate(158 652)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="182" y="665" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Pillow</text></g>
+  <g><rect x="16" y="682" width="205" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 2v12h12M4 11l3-4 3 1 4-4m-3 0h3v3" transform="translate(26 689)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="702" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Tinkoff Invest API</text></g>
+  <path d="M1 724h388" stroke="#1E2530"/>
+  <text x="16" y="749" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700" fill="#F2F4F8">Infra &amp; Tools</text>
+  <g><rect x="16" y="760" width="98" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 8h9l2-2 2 1-2 2q-1 4-6 4Q3 13 2 8zM4 8V5h6v3M7 5v3m0-3V2h3v3" transform="translate(26 767)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="780" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Docker</text></g>
+  <g><rect x="121" y="760" width="71" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M8 1l7 7-7 7-7-7zM5 4l4 4v4M7 6l4 1" transform="translate(131 767)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="155" y="780" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Git</text></g>
+  <g><rect x="199" y="760" width="169" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 5h4v4H2zM10 2h4v4h-4zM10 10h4v4h-4zM6 7h2V4h2M8 7v5h2" transform="translate(209 767)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="233" y="780" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">GitHub Actions</text></g>
+  <g><rect x="16" y="797" width="89" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M4 13c-3-3 1-5 1-8a3 3 0 0 1 6 0c0 3 4 5 1 8zM6 6l2 2 2-2zM6 4h.1m4 0h.1" transform="translate(26 804)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="50" y="817" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Linux</text></g>
+  <g><rect x="112" y="797" width="98" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 2h8v8H2zM6 6h8v8H6z" transform="translate(122 804)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="146" y="817" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">VMware</text></g>
 </svg>

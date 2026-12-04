@@ -1,41 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="980" height="188" viewBox="0 0 980 188">
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="201" viewBox="0 0 980 201">
   <title>Security &amp; AI Red Teaming</title>
-  <rect x="1" y="1" width="978" height="186" fill="#0D1117" stroke="#30363D"/>
-  <path d="M1 1h978" stroke="#262C36"/>
-  <text x="16" y="32" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">AI Security &amp; Red Teaming</text>
-  <g><rect x="248" y="13" width="89" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M8 1l6 3v4q0 4-6 7-6-3-6-7V4zM5 8h6M8 5v6" transform="translate(257 20)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="282" y="33" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Garak</text></g>
-  <g><rect x="344" y="13" width="125" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 3h12v8H8l-4 3v-3H2zM5 7l2 2 4-4" transform="translate(353 20)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="378" y="33" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Promptfoo</text></g>
-  <path d="M1 51h978" stroke="#262C36"/>
-  <text x="16" y="82" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">Pentest &amp; Network Recon</text>
-  <g><rect x="248" y="63" width="125" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M3 12l3-4V5q0-3 4-3l4 3-4 1v3l-3 2-4 3zM9 4h.1" transform="translate(257 70)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="282" y="83" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Parrot OS</text></g>
-  <g><rect x="380" y="63" width="80" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M8 1a7 7 0 1 0 .1 0M8 5a3 3 0 1 0 3 3M8 8l5-5" transform="translate(389 70)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="414" y="83" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Nmap</text></g>
-  <g><rect x="467" y="63" width="133" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M5 6 2 3v7l3 3h6l3-3V3l-3 3zM6 8h.1m4 0h.1M7 11h2" transform="translate(476 70)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="501" y="83" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">BloodHound</text></g>
-  <g><rect x="607" y="63" width="107" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M2 2h12v8H2zM5 5l2 2-2 1m4 0h3M5 14h6m-3-4v4" transform="translate(616 70)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="641" y="83" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">NetExec</text></g>
-  <g><rect x="721" y="63" width="142" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M1 8q7-8 14 0-7 8-14 0zM8 5v6M6 8h4" transform="translate(730 70)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="755" y="83" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">OSINT / CTF</text></g>
-  <path d="M1 101h978" stroke="#262C36"/>
-  <text x="16" y="132" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">Lab &amp; Hardening</text>
-  <g><rect x="248" y="113" width="329" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M1 1h14v14H1zM3 3h6v6H3zM7 7h6v6H7z" transform="translate(257 120)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="282" y="133" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">VMware (Isolated Host-Only Labs)</text></g>
-  <g><rect x="584" y="113" width="267" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M8 1l6 3v5l-6 6-6-6V4zM5 8h6v4H5zM6 8V6h4v2" transform="translate(593 120)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="618" y="133" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Win32 Process Mitigations</text></g>
-  <g><rect x="248" y="149" width="267" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>
-  <path d="M3 1h7l3 3v11H3zM10 1v4h3M5 8h6m-6 3h6M7 7l-1 6m4-6-1 6" transform="translate(257 156)" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="282" y="169" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Build Provenance / SHA256</text></g>
-  <path d="M232 1v186" stroke="#262C36"/>
+  <rect x="1" y="1" width="978" height="199" rx="10" fill="#0B0E14" stroke="#283141"/>
+  <text x="16" y="33" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700" fill="#F2F4F8">AI Security &amp; Red Teaming</text>
+  <g><rect x="256" y="13" width="89" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M8 1l6 3v4q0 4-6 7-6-3-6-7V4zM5 8h6M8 5v6" transform="translate(266 20)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="290" y="33" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Garak</text></g>
+  <g><rect x="352" y="13" width="125" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 3h12v8H8l-4 3v-3H2zM5 7l2 2 4-4" transform="translate(362 20)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="386" y="33" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Promptfoo</text></g>
+  <path d="M1 55h978" stroke="#1E2530"/>
+  <text x="16" y="87" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700" fill="#F2F4F8">Pentest &amp; Network Recon</text>
+  <g><rect x="256" y="67" width="125" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M3 12l3-4V5q0-3 4-3l4 3-4 1v3l-3 2-4 3zM9 4h.1" transform="translate(266 74)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="290" y="87" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Parrot OS</text></g>
+  <g><rect x="388" y="67" width="80" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M8 1a7 7 0 1 0 .1 0M8 5a3 3 0 1 0 3 3M8 8l5-5" transform="translate(398 74)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="422" y="87" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Nmap</text></g>
+  <g><rect x="475" y="67" width="133" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M5 6 2 3v7l3 3h6l3-3V3l-3 3zM6 8h.1m4 0h.1M7 11h2" transform="translate(485 74)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="509" y="87" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">BloodHound</text></g>
+  <g><rect x="615" y="67" width="107" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M2 2h12v8H2zM5 5l2 2-2 1m4 0h3M5 14h6m-3-4v4" transform="translate(625 74)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="649" y="87" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">NetExec</text></g>
+  <g><rect x="729" y="67" width="142" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M1 8q7-8 14 0-7 8-14 0zM8 5v6M6 8h4" transform="translate(739 74)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="763" y="87" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">OSINT / CTF</text></g>
+  <path d="M1 109h978" stroke="#1E2530"/>
+  <text x="16" y="141" font-family="Segoe UI, system-ui, sans-serif" font-size="15" font-weight="700" fill="#F2F4F8">Lab &amp; Hardening</text>
+  <g><rect x="256" y="121" width="329" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M1 1h14v14H1zM3 3h6v6H3zM7 7h6v6H7z" transform="translate(266 128)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="290" y="141" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">VMware (Isolated Host-Only Labs)</text></g>
+  <g><rect x="592" y="121" width="267" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M8 1l6 3v5l-6 6-6-6V4zM5 8h6v4H5zM6 8V6h4v2" transform="translate(602 128)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="626" y="141" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Win32 Process Mitigations</text></g>
+  <g><rect x="256" y="158" width="267" height="30" rx="7" fill="#141A24" stroke="#283141"/>
+  <path d="M3 1h7l3 3v11H3zM10 1v4h3M5 8h6m-6 3h6M7 7l-1 6m4-6-1 6" transform="translate(266 165)" fill="none" stroke="#9DA7B5" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="290" y="178" font-family="Consolas, monospace" font-size="14" fill="#E6EDF3">Build Provenance / SHA256</text></g>
+  <path d="M240 1v199" stroke="#1E2530"/>
 </svg>

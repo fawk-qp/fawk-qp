@@ -726,6 +726,7 @@ STACK_ROWS = (
         ("ONNX Runtime", "M2 3h3v3H2zM11 3h3v3h-3zM6 10h4v4H6zM5 6l2 4m4-4-2 4"),
         ("llama-server / LM Studio", "M2 3h12v10H2zM5 6l2 2-2 2m4 0h3"),
         ("MNE / SHAP", "M1 8h3l2-5 3 10 2-5h4"),
+        ("XGBoost / SciPy", "M6 2h4v3H6zM8 5v2M4 7h8M4 7v3M12 7v3M2 10h4v4H2zM10 10h4v4h-4z"),
     )),
     ("Systems & Desktop", (
         (".NET 10 WPF", "M2 3h12v10H2zM2 6h12M6 6v7"),
@@ -795,34 +796,41 @@ def profile_text(x, y, label, size, color, *, bold=False, mono=False):
 
 def build_stack_grid(assets_dir, compact, *, security=False):
     width = 390 if compact else 980
-    start = 16 if compact else 248
+    divider_x = 240
+    start = 16 if compact else 256
     categories = SECURITY_ROWS if security else STACK_ROWS
     title = "Security & AI Red Teaming" if security else "Tech Stack & Core Architecture"
     rows = []
     y = 1
-    for category, items in categories:
-        content = [profile_text(16, y + (25 if compact else 31), category, 16, "#E6EDF3", bold=True)]
+    for idx, (category, items) in enumerate(categories):
+        content = [profile_text(16, y + (25 if compact else 32), category, 15, "#F2F4F8", bold=True)]
         x, top = start, y + (36 if compact else 12)
         for label, icon in items:
             chip = math.ceil(estimate_text_px(label, 14, True)) + 44
             if start + chip > width - 16:
                 raise ValueError(f"{label} does not fit the {width}px stack grid")
             if x + chip > width - 16:
-                x, top = start, top + 36
-            content.append(f'<g><rect x="{x}" y="{top}" width="{chip}" height="29" rx="6" fill="#0B0E14" stroke="#30363D"/>')
-            content.append(f'<path d="{icon}" transform="translate({x + 9} {top + 7})" fill="none" stroke="#A8B1BD" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>')
+                x, top = start, top + 37
+            content.append(
+                f'<g><rect x="{x}" y="{top}" width="{chip}" height="30" rx="7" fill="#141A24" stroke="#283141"/>'
+            )
+            content.append(
+                f'<path d="{icon}" transform="translate({x + 10} {top + 7})" fill="none" stroke="#9DA7B5" '
+                f'stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>'
+            )
             content.append(profile_text(x + 34, top + 20, label, 14, "#E6EDF3", mono=True) + "</g>")
             x += chip + 7
-        bottom = top + 38
-        rows.append(f'<path d="M1 {y}h{width - 2}" stroke="#262C36"/>')
+        bottom = top + 42
+        if idx > 0:
+            rows.append(f'<path d="M1 {y}h{width - 2}" stroke="#1E2530"/>')
         rows.extend(content)
         y = bottom
     if not compact:
-        rows.append(f'<path d="M232 1v{y - 1}" stroke="#262C36"/>')
+        rows.append(f'<path d="M{divider_x} 1v{y - 1}" stroke="#1E2530"/>')
     body = "\n  ".join(rows)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{y + 1}" viewBox="0 0 {width} {y + 1}">
   <title>{escape(title)}</title>
-  <rect x="1" y="1" width="{width - 2}" height="{y - 1}" fill="#0D1117" stroke="#30363D"/>
+  <rect x="1" y="1" width="{width - 2}" height="{y - 1}" rx="10" fill="#0B0E14" stroke="#283141"/>
   {body}
 </svg>'''
     stem = "security-stack" if security else "stack"
@@ -843,12 +851,13 @@ def build_domain_cards(assets_dir, compact):
     for i, (title, icon, lines, note) in enumerate(DOMAIN_CARDS):
         x, y = (0, i * 152) if compact else (i * 296, 0)
         cards.extend((
-            f'<rect x="{x + 1}" y="{y + 1}" width="{card_width - 2}" height="142" rx="12" fill="#0B0E14" stroke="#30363D"/>',
-            f'<path transform="translate({x + 16} {y + 15})" d="{icon}" fill="none" stroke="#8B949E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>',
-            profile_text(x + 50, y + 34, title, 17, "#E6EDF3", bold=True),
+            f'<rect x="{x + 1}" y="{y + 1}" width="{card_width - 2}" height="142" rx="12" fill="#0B0E14" stroke="#283141"/>',
+            f'<rect x="{x + 14}" y="{y + 13}" width="28" height="28" rx="7" fill="#141A24" stroke="#283141"/>',
+            f'<path transform="translate({x + 19} {y + 18}) scale(0.75)" d="{icon}" fill="none" stroke="#9DA7B5" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>',
+            profile_text(x + 52, y + 33, title, 17, "#F2F4F8", bold=True),
             profile_text(x + 16, y + 66, lines[0], 14, BODY_COLOR),
             profile_text(x + 16, y + 87, lines[1], 14, BODY_COLOR),
-            f'<path d="M{x + 16} {y + 104}h{card_width - 32}" stroke="#262C36"/>',
+            f'<path d="M{x + 16} {y + 104}h{card_width - 32}" stroke="#1E2530"/>',
             profile_text(x + 16, y + 128, note, 13, "#8B949E"),
         ))
         boxes.append((x, y, x + card_width, y + 144))
@@ -1539,6 +1548,8 @@ def main():
     os.makedirs(args.assets_dir, exist_ok=True)
     if args.stack_only:
         build_stack_svgs(args.assets_dir)
+        for compact in (False, True):
+            build_domain_cards(args.assets_dir, compact)
         return
     if args.echidna_only:
         build_echidna_banner(
