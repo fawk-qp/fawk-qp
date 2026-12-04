@@ -6,6 +6,7 @@ import os
 import subprocess
 from datetime import datetime
 from xml.etree import ElementTree as ET
+from xml.sax.saxutils import escape
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
@@ -701,6 +702,92 @@ def save_svg(path, svg_text, card_boxes=None):
     print(f"Saved {path} ({len(svg_text)} bytes)")
 
 
+STACK_ROWS = (
+    ("Languages", ("Python", "C#", "Rust", "C++")),
+    ("Backend & Data", ("FastAPI", "PostgreSQL", "SQLAlchemy", "asyncpg", "Alembic", "SQLite", "Telethon")),
+    ("AI / ML / Inference", ("PyTorch", "ONNX Runtime", "llama-server / LM Studio", "MNE / SHAP", "XGBoost / SciPy")),
+    ("Systems & Desktop", (".NET 10 WPF", "Win32 API", "Pillow", "Bluetooth", "Qt")),
+    ("Infra & Tools", ("Docker", "Git", "GitHub Actions", "Linux", "VMware")),
+    ("Supporting", ("React", "Vite", "HTML5", "Flask", "Streamlit", "Tinkoff Invest API")),
+)
+
+# Each card has one icon path, two copy lines, and a separate implementation note.
+DOMAIN_CARDS = (
+    ("RAG Architectures", "M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5",
+     ("Route chunks by metadata and", "assemble context with citations."),
+     "FastAPI + async PostgreSQL pipelines"),
+    ("Vector Search", "M5 5h14l-7 14z M3 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0 M17 5a2 2 0 1 0 4 0a2 2 0 1 0-4 0",
+     ("Index dense embeddings. Combine", "lexical filters with semantic scores."),
+     "low-latency multi-tenant retrieval"),
+    ("Prompt Engineering", "M3 4h18v13H9l-5 4v-4H3z M7 8l3 3-3 3 M13 13h4",
+     ("Set JSON constraints and guardrails.", "Budget context for local models."),
+     "llama-server / LM Studio tuning"),
+)
+
+
+def profile_text(x, y, label, size, color, *, bold=False, mono=False):
+    family = "Consolas, monospace" if mono else "Segoe UI, system-ui, sans-serif"
+    weight = ' font-weight="700"' if bold else ""
+    return (f'<text x="{x}" y="{y}" font-family="{family}" font-size="{size}"'
+            f'{weight} fill="{color}">{escape(label)}</text>')
+
+
+def build_stack_grid(assets_dir, compact):
+    width = 360 if compact else 880
+    start = 16 if compact else 178
+    rows = []
+    y = 1
+    for category, items in STACK_ROWS:
+        content = [profile_text(16, y + (25 if compact else 31), category, 16, "#E6EDF3", bold=True)]
+        x, top = start, y + (36 if compact else 12)
+        for label in items:
+            chip = math.ceil(estimate_text_px(label, 14, True)) + 20
+            if x + chip > width - 14:
+                x, top = start, top + 32
+            content.append(f'<rect x="{x}" y="{top}" width="{chip}" height="26" rx="6" fill="#141820" stroke="#30363D"/>')
+            content.append(profile_text(x + 10, top + 18, label, 14, BODY_COLOR, mono=True))
+            x += chip + 7
+        bottom = top + 38
+        rows.append(f'<path d="M1 {y}h{width - 2}" stroke="#262C36"/>')
+        rows.extend(content)
+        y = bottom
+    if not compact:
+        rows.append(f'<path d="M162 1v{y - 1}" stroke="#262C36"/>')
+    body = "\n  ".join(rows)
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{y + 1}" viewBox="0 0 {width} {y + 1}">
+  <title>Engineering stack by category</title>
+  <rect x="1" y="1" width="{width - 2}" height="{y - 1}" fill="#0D1117" stroke="#30363D"/>
+  {body}
+</svg>'''
+    filename = "stack-mobile.svg" if compact else "stack.svg"
+    save_svg(os.path.join(assets_dir, filename), svg, [(0, 0, width, y + 1)])
+
+
+def build_domain_cards(assets_dir, compact):
+    card_width = 360 if compact else 288
+    width, height = (360, 448) if compact else (880, 144)
+    cards, boxes = [], []
+    for i, (title, icon, lines, note) in enumerate(DOMAIN_CARDS):
+        x, y = (0, i * 152) if compact else (i * 296, 0)
+        cards.extend((
+            f'<rect x="{x + 1}" y="{y + 1}" width="{card_width - 2}" height="142" rx="12" fill="#0B0E14" stroke="#30363D"/>',
+            f'<path transform="translate({x + 16} {y + 15})" d="{icon}" fill="none" stroke="#8B949E" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>',
+            profile_text(x + 50, y + 34, title, 17, "#E6EDF3", bold=True),
+            profile_text(x + 16, y + 66, lines[0], 14, BODY_COLOR),
+            profile_text(x + 16, y + 87, lines[1], 14, BODY_COLOR),
+            f'<path d="M{x + 16} {y + 104}h{card_width - 32}" stroke="#262C36"/>',
+            profile_text(x + 16, y + 128, note, 13, "#8B949E"),
+        ))
+        boxes.append((x, y, x + card_width, y + 144))
+    body = "\n  ".join(cards)
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">
+  <title>Core architecture</title>
+  {body}
+</svg>'''
+    filename = "domains-mobile.svg" if compact else "domains.svg"
+    save_svg(os.path.join(assets_dir, filename), svg, boxes)
+
+
 def build_divider_svg(assets_dir):
     """Build sleek monochrome sakura section divider SVG."""
     div_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 38" width="900" height="38" fill="none">
@@ -1276,68 +1363,9 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
     )
     build_benchmarks_card_svg(assets_dir)
 
-    dom_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 132" width="880" height="132" fill="none">
-  <defs>
-    <linearGradient id="domBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="{BG_TOP}"/>
-      <stop offset="100%" stop-color="{BG_BOT}"/>
-    </linearGradient>
-    <clipPath id="dClip1"><rect x="2" y="4" width="280" height="124" rx="12"/></clipPath>
-    <clipPath id="dClip2"><rect x="300" y="4" width="280" height="124" rx="12"/></clipPath>
-    <clipPath id="dClip3"><rect x="598" y="4" width="280" height="124" rx="12"/></clipPath>
-  </defs>
-
-  <rect x="2" y="4" width="280" height="124" rx="12" fill="url(#domBg)" stroke="{BORDER_COLOR}" stroke-width="1.25"/>
-  <g clip-path="url(#dClip1)">
-    <rect x="2" y="20" width="2.5" height="92" rx="1.25" fill="{ACCENT_PURE}" fill-opacity="0.82"/>
-    <g transform="translate(22, 22)" stroke="{ACCENT_BRIGHT}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <polygon points="12 2 22 7 12 12 2 7 12 2"/>
-      <polyline points="2 12 12 17 22 12"/>
-      <polyline points="2 17 12 22 22 17"/>
-    </g>
-    <text x="56" y="39" fill="{TITLE_COLOR}" font-size="13.8" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">RAG Architectures</text>
-    <text x="22" y="68" fill="{BODY_COLOR}" font-size="11.0" font-family="Segoe UI, system-ui, sans-serif">Chunking, metadata routing, context</text>
-    <text x="22" y="86" fill="{BODY_COLOR}" font-size="11.0" font-family="Segoe UI, system-ui, sans-serif">assembly &amp; grounded citations across</text>
-    <text x="22" y="106" fill="{META_COLOR}" font-size="10.0" font-family="JetBrains Mono, Consolas, monospace">FastAPI + async PostgreSQL pipelines</text>
-    {svg_sakura_blossom(260, 26, 7.0, rot_deg=20, accent=ACCENT_BRIGHT, opacity=0.88)}
-    {svg_sakura_petal(242, 20, 3.6, rot_deg=-30, opacity=0.52)}
-  </g>
-
-  <rect x="300" y="4" width="280" height="124" rx="12" fill="url(#domBg)" stroke="{BORDER_COLOR}" stroke-width="1.25"/>
-  <g clip-path="url(#dClip2)">
-    <rect x="300" y="20" width="2.5" height="92" rx="1.25" fill="{ACCENT_BRIGHT}" fill-opacity="0.82"/>
-    <g transform="translate(320, 22)" stroke="{ACCENT_MID}" stroke-width="1.6">
-      <circle cx="5" cy="5" r="2.6" fill="{ACCENT_PURE}" stroke="none"/>
-      <circle cx="19" cy="5" r="2.6" fill="{ACCENT_MID}" stroke="none"/>
-      <circle cx="12" cy="19" r="2.8" fill="{ACCENT_BRIGHT}" stroke="none"/>
-      <line x1="7.5" y1="6.2" x2="16.5" y2="5.5"/>
-      <line x1="6.3" y1="7.5" x2="10.8" y2="16.3"/>
-      <line x1="17.7" y1="7.5" x2="13.2" y2="16.3"/>
-    </g>
-    <text x="354" y="39" fill="{TITLE_COLOR}" font-size="13.8" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">Vector Search</text>
-    <text x="320" y="68" fill="{BODY_COLOR}" font-size="11.0" font-family="Segoe UI, system-ui, sans-serif">Dense embeddings, similarity indexing,</text>
-    <text x="320" y="86" fill="{BODY_COLOR}" font-size="11.0" font-family="Segoe UI, system-ui, sans-serif">hybrid lexical + semantic filtering and</text>
-    <text x="320" y="106" fill="{META_COLOR}" font-size="10.0" font-family="JetBrains Mono, Consolas, monospace">low-latency multi-tenant retrieval</text>
-    {svg_sakura_blossom(558, 26, 7.0, rot_deg=-15, accent=ACCENT_BRIGHT, opacity=0.88)}
-    {svg_sakura_petal(540, 20, 3.6, rot_deg=25, opacity=0.52)}
-  </g>
-
-  <rect x="598" y="4" width="280" height="124" rx="12" fill="url(#domBg)" stroke="{BORDER_COLOR}" stroke-width="1.25"/>
-  <g clip-path="url(#dClip3)">
-    <rect x="598" y="20" width="2.5" height="92" rx="1.25" fill="{ACCENT_MID}" fill-opacity="0.82"/>
-    <g transform="translate(618, 22)">
-      <path d="M12 1 L14.8 9.2 L23 12 L14.8 14.8 L12 23 L9.2 14.8 L1 12 L9.2 9.2 Z" fill="{ACCENT_BRIGHT}"/>
-      <circle cx="20" cy="4" r="1.6" fill="{ACCENT_PURE}"/>
-    </g>
-    <text x="652" y="39" fill="{TITLE_COLOR}" font-size="13.8" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">Prompt Engineering</text>
-    <text x="618" y="68" fill="{BODY_COLOR}" font-size="11.0" font-family="Segoe UI, system-ui, sans-serif">Structured JSON constraints, system</text>
-    <text x="618" y="86" fill="{BODY_COLOR}" font-size="11.0" font-family="Segoe UI, system-ui, sans-serif">guardrails, context budgets &amp; local</text>
-    <text x="618" y="106" fill="{META_COLOR}" font-size="10.0" font-family="JetBrains Mono, Consolas, monospace">llama-server / LM Studio tuning</text>
-    {svg_sakura_blossom(856, 26, 7.0, rot_deg=32, accent=ACCENT_BRIGHT, opacity=0.88)}
-    {svg_sakura_petal(838, 20, 3.6, rot_deg=-40, opacity=0.52)}
-  </g>
-</svg>'''
-    save_svg(os.path.join(assets_dir, "domains.svg"), dom_svg, [(2, 4, 282, 128), (300, 4, 580, 128), (598, 4, 878, 128)])
+    for compact in (False, True):
+        build_stack_grid(assets_dir, compact)
+        build_domain_cards(assets_dir, compact)
 
     footer_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 120" width="900" height="120" fill="none">
   <defs>

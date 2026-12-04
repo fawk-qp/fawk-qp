@@ -72,24 +72,17 @@
 ## Tech Stack & Core Architecture
 
 <p align="center">
-  <img src="https://img.shields.io/badge/-Python-0B0E14?style=flat-square&labelColor=D0D7DE&logo=python&logoColor=0B0E14" alt="Python" />
-  <img src="https://img.shields.io/badge/-C%23-0B0E14?style=flat-square&labelColor=D0D7DE&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEIwRTE0IiBzdHJva2Utd2lkdGg9IjIuMSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTIgMkwyMC41IDdWMTdMMTIgMjJMMy41IDE3VjdMMTIgMloiLz48cGF0aCBkPSJNMTAuNSA5LjJBMy4yIDMuMiAwIDEgMCAxMC41IDE0LjgiLz48cGF0aCBkPSJNMTQuNSA5LjVWMTQuNU0xNy4yIDkuNVYxNC41TTEzLjMgMTFIMTguNE0xMy4zIDEzSDE4LjQiLz48L3N2Zz4%3D" alt="C#" />
-  <img src="https://img.shields.io/badge/-Rust-0B0E14?style=flat-square&labelColor=D0D7DE&logo=rust&logoColor=0B0E14" alt="Rust" />
-  <img src="https://img.shields.io/badge/-C%2B%2B-0B0E14?style=flat-square&labelColor=D0D7DE&logo=cplusplus&logoColor=0B0E14" alt="C++" />
-  <img src="https://img.shields.io/badge/-FastAPI-0B0E14?style=flat-square&labelColor=B4BCC8&logo=fastapi&logoColor=0B0E14" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/-PostgreSQL-0B0E14?style=flat-square&labelColor=B4BCC8&logo=postgresql&logoColor=0B0E14" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/-SQLAlchemy-0B0E14?style=flat-square&labelColor=B4BCC8&logo=sqlalchemy&logoColor=0B0E14" alt="SQLAlchemy" />
-  <img src="https://img.shields.io/badge/-Telethon-0B0E14?style=flat-square&labelColor=B4BCC8&logo=telegram&logoColor=0B0E14" alt="Telethon" />
-  <img src="https://img.shields.io/badge/-ONNX%20Runtime-0B0E14?style=flat-square&labelColor=D0D7DE&logo=onnx&logoColor=0B0E14" alt="ONNX Runtime" />
-  <img src="https://img.shields.io/badge/-XGBoost%20%2F%20SciPy-0B0E14?style=flat-square&labelColor=D0D7DE&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEIwRTE0IiBzdHJva2Utd2lkdGg9IjIuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj48cGF0aCBkPSJNMiAxMmgzLjVsMi02IDMgMTIgMy0xMCAyLjIgNi41IDIuMy0yLjVIMjIiLz48L3N2Zz4%3D" alt="XGBoost / SciPy" />
-  <img src="https://img.shields.io/badge/-.NET%2010%20WPF-0B0E14?style=flat-square&labelColor=B4BCC8&logo=dotnet&logoColor=0B0E14" alt=".NET 10 WPF" />
-  <img src="https://img.shields.io/badge/-React-0B0E14?style=flat-square&labelColor=8B949E&logo=react&logoColor=0B0E14" alt="React" />
-  <img src="https://img.shields.io/badge/-Vite-0B0E14?style=flat-square&labelColor=8B949E&logo=vite&logoColor=0B0E14" alt="Vite" />
-  <img src="https://img.shields.io/badge/-Streamlit-0B0E14?style=flat-square&labelColor=8B949E&logo=streamlit&logoColor=0B0E14" alt="Streamlit" />
+  <picture>
+    <source media="(max-width: 700px)" srcset="./assets/stack-mobile.svg" />
+    <img src="./assets/stack.svg" width="100%" alt="Languages: Python, C#, Rust, C++. Backend &amp; Data: FastAPI, PostgreSQL, SQLAlchemy, asyncpg, Alembic, SQLite, Telethon. AI / ML / Inference: PyTorch, ONNX Runtime, llama-server / LM Studio, MNE / SHAP, XGBoost / SciPy. Systems &amp; Desktop: .NET 10 WPF, Win32 API, Pillow, Bluetooth, Qt. Infra &amp; Tools: Docker, Git, GitHub Actions, Linux, VMware. Supporting: React, Vite, HTML5, Flask, Streamlit, Tinkoff Invest API." />
+  </picture>
 </p>
 
 <p align="center">
-  <img src="./assets/domains.svg" alt="Core AI Engineering Domains: RAG Architectures, Vector Search, Prompt Engineering" width="100%" />
+  <picture>
+    <source media="(max-width: 700px)" srcset="./assets/domains-mobile.svg" />
+    <img src="./assets/domains.svg" width="100%" alt="RAG Architectures: route chunks by metadata and assemble context with citations. FastAPI + async PostgreSQL pipelines. Vector Search: index dense embeddings and combine lexical filters with semantic scores for low-latency multi-tenant retrieval. Prompt Engineering: set JSON constraints and guardrails. Budget context for local models. llama-server / LM Studio tuning." />
+  </picture>
 </p>
 
 ## Currently Exploring

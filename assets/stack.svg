@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="334" viewBox="0 0 880 334">
+  <title>Engineering stack by category</title>
+  <rect x="1" y="1" width="878" height="332" fill="#0D1117" stroke="#30363D"/>
+  <path d="M1 1h878" stroke="#262C36"/>
+  <text x="16" y="32" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">Languages</text>
+  <rect x="178" y="13" width="74" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="188" y="31" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Python</text>
+  <rect x="259" y="13" width="38" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="269" y="31" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">C#</text>
+  <rect x="304" y="13" width="56" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="314" y="31" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Rust</text>
+  <rect x="367" y="13" width="47" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="377" y="31" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">C++</text>
+  <path d="M1 51h878" stroke="#262C36"/>
+  <text x="16" y="82" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">Backend &amp; Data</text>
+  <rect x="178" y="63" width="83" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="188" y="81" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">FastAPI</text>
+  <rect x="268" y="63" width="109" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="278" y="81" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">PostgreSQL</text>
+  <rect x="384" y="63" width="109" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="394" y="81" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">SQLAlchemy</text>
+  <rect x="500" y="63" width="83" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="510" y="81" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">asyncpg</text>
+  <rect x="590" y="63" width="83" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="600" y="81" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Alembic</text>
+  <rect x="680" y="63" width="74" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="690" y="81" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">SQLite</text>
+  <rect x="761" y="63" width="92" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="771" y="81" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Telethon</text>
+  <path d="M1 101h878" stroke="#262C36"/>
+  <text x="16" y="132" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">AI / ML / Inference</text>
+  <rect x="178" y="113" width="83" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="188" y="131" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">PyTorch</text>
+  <rect x="268" y="113" width="127" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="278" y="131" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">ONNX Runtime</text>
+  <rect x="402" y="113" width="234" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="412" y="131" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">llama-server / LM Studio</text>
+  <rect x="643" y="113" width="109" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="653" y="131" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">MNE / SHAP</text>
+  <rect x="178" y="145" width="154" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="188" y="163" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">XGBoost / SciPy</text>
+  <path d="M1 183h878" stroke="#262C36"/>
+  <text x="16" y="214" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">Systems &amp; Desktop</text>
+  <rect x="178" y="195" width="118" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="188" y="213" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">.NET 10 WPF</text>
+  <rect x="303" y="195" width="101" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="313" y="213" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Win32 API</text>
+  <rect x="411" y="195" width="74" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="421" y="213" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Pillow</text>
+  <rect x="492" y="195" width="101" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="502" y="213" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Bluetooth</text>
+  <rect x="600" y="195" width="38" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="610" y="213" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Qt</text>
+  <path d="M1 233h878" stroke="#262C36"/>
+  <text x="16" y="264" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">Infra &amp; Tools</text>
+  <rect x="178" y="245" width="74" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="188" y="263" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Docker</text>
+  <rect x="259" y="245" width="47" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="269" y="263" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Git</text>
+  <rect x="313" y="245" width="145" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="323" y="263" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">GitHub Actions</text>
+  <rect x="465" y="245" width="65" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="475" y="263" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Linux</text>
+  <rect x="537" y="245" width="74" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="547" y="263" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">VMware</text>
+  <path d="M1 283h878" stroke="#262C36"/>
+  <text x="16" y="314" font-family="Segoe UI, system-ui, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">Supporting</text>
+  <rect x="178" y="295" width="65" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="188" y="313" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">React</text>
+  <rect x="250" y="295" width="56" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="260" y="313" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Vite</text>
+  <rect x="313" y="295" width="65" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="323" y="313" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">HTML5</text>
+  <rect x="385" y="295" width="65" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="395" y="313" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Flask</text>
+  <rect x="457" y="295" width="101" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="467" y="313" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Streamlit</text>
+  <rect x="565" y="295" width="181" height="26" rx="6" fill="#141820" stroke="#30363D"/>
+  <text x="575" y="313" font-family="Consolas, monospace" font-size="14" fill="#B4BCC8">Tinkoff Invest API</text>
+  <path d="M162 1v332" stroke="#262C36"/>
+</svg>
