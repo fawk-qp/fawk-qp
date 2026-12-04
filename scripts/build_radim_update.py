@@ -453,7 +453,7 @@ def apply_hairline_card_frame(img_rgb: Image.Image, inset: int = 2, radius: int 
 
 
 def build_echidna_banner(assets_dir, echidna_art_path=None, echidna_accent="none"):
-    """Build Banner 2 (Mid-Page — assets/banner-echidna.png, 1600x400) via unified full-frame artwork (Path A)."""
+    """Render an opt-in static preview without touching the profile's animated banner."""
     W, H = 1600, 400
     ech_path = resolve_echidna_source(assets_dir, echidna_art_path)
     raw_ech = Image.open(ech_path).convert("RGB")
@@ -475,7 +475,7 @@ def build_echidna_banner(assets_dir, echidna_art_path=None, echidna_accent="none
     anchored = Image.fromarray(np.clip(obsidian * (1.0 - keep) + arr * keep, 0, 255).astype(np.uint8), mode="RGB")
 
     out_img = apply_hairline_card_frame(anchored, inset=2, radius=22, border_w=2)
-    out_path = os.path.join(assets_dir, "banner-echidna.png")
+    out_path = os.path.join(assets_dir, "echidna-preview.png")
     out_img.save(out_path, format="PNG", optimize=True)
     print(
         f"Saved {out_path} ({os.path.getsize(out_path)} bytes, {W}x{H}, "
@@ -1408,12 +1408,12 @@ def main():
     )
     parser.add_argument("--assets-dir", default=DEFAULT_ASSETS_DIR, help="Output assets directory.")
     parser.add_argument("--tree-art", default=None, help="Real blooming cherry tree photograph path.")
-    parser.add_argument("--echidna-art", default=None, help="Authentic Echidna source artwork path.")
+    parser.add_argument("--echidna-art", default=None, help="Echidna source artwork path for --echidna-only.")
     parser.add_argument(
         "--echidna-accent",
         choices=("none", "crimson"),
         default="none",
-        help="Optional accent mode for Echidna banner: pure monochrome (none, default) or muted #8F2432 crimson accent.",
+        help="Accent for --echidna-only: pure monochrome (none, default) or muted #8F2432 crimson.",
     )
     parser.add_argument("--naga-source", default=None, help="Optional Naga source artwork path.")
     parser.add_argument(
@@ -1424,8 +1424,8 @@ def main():
     )
     parser.add_argument("--gql-json", default=DEFAULT_GQL_JSON, help="Path to GraphQL telemetry JSON snapshot.")
     parser.add_argument("--refresh-gql", action="store_true", help="Refresh GraphQL telemetry via gh CLI before building.")
-    parser.add_argument("--banners-only", action="store_true", help="Rebuild only the three PNG banner images without touching SVGs.")
-    parser.add_argument("--echidna-only", action="store_true", help="Rebuild only assets/banner-echidna.png without touching other banners or SVGs.")
+    parser.add_argument("--banners-only", action="store_true", help="Rebuild the hero and Naga PNG banners without touching SVGs.")
+    parser.add_argument("--echidna-only", action="store_true", help="Render echidna-preview.png without touching the animated profile banner.")
     args = parser.parse_args()
 
     os.makedirs(args.assets_dir, exist_ok=True)
@@ -1441,11 +1441,7 @@ def main():
         refresh_gql_snapshot(args.gql_json)
 
     build_hero_tree_banner(args.assets_dir, tree_art_path=args.tree_art)
-    build_echidna_banner(
-        args.assets_dir,
-        echidna_art_path=args.echidna_art,
-        echidna_accent=args.echidna_accent,
-    )
+    # The profile's echidna_banner.webp is supplied separately and is never generated here.
     build_naga_footer_banner(args.assets_dir, naga_mode=args.naga_mode, naga_source=args.naga_source, tree_art_path=args.tree_art)
     if not args.banners_only:
         build_divider_svg(args.assets_dir)

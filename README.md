@@ -35,7 +35,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/banner-echidna.png" alt="Echidna — Re:Zero monochrome interlude" width="100%" />
+  <img src="./assets/echidna_banner.webp" alt="Echidna from Re:Zero in a monochrome field of flowers" width="100%" />
 </p>
 
 ## Selected Engineering Work
