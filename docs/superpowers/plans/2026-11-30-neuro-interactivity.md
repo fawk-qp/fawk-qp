@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Work only in `D:\Projects\Neuro_Project` on `main`.
+- Work only in `Neuro_Project` on `main`.
 - All dashboard, report, CLI, README, and commit text is English.
 - Synthetic data is four-channel spectral demo data, never classifier input.
 - The screenshot must be a valid non-empty PNG rendered from the live Streamlit app.

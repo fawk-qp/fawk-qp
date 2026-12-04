@@ -53,7 +53,7 @@ This would not provide working simulations or interactive CLIs and would not sat
 
 ## Repository Designs
 
-### 1. `Neuro_Project` (`D:\Projects\Neuro_Project`, `main`)
+### 1. `Neuro_Project` (`Neuro_Project`, `main`)
 
 **Synthetic sandbox**
 
@@ -80,7 +80,7 @@ This would not provide working simulations or interactive CLIs and would not sat
 - Save `docs/screenshots/dashboard.png`; verify PNG decoding, dimensions, non-trivial file size, and visual content before committing.
 - Rewrite the root README in accurate technical English, embed the screenshot, document sandbox/quick-check commands, and remove unsupported real-time/API/LLM claims from current-feature descriptions.
 
-### 2. `campusmind` (`D:\Projects\campusmind`, `master`)
+### 2. `campusmind` (`campusmind`, `master`)
 
 - Add `scripts/search_cli.py` as a standalone offline CLI. It must not import application settings, database sessions, Telegram providers, or LLM providers.
 - Reuse the in-memory vector store and deterministic mock embedder where useful. Because hash embeddings are not semantic, add a small deterministic lexical ranking component for meaningful offline demonstration, and label the mode accurately.
@@ -96,7 +96,7 @@ This would not provide working simulations or interactive CLIs and would not sat
 - Rewrite the root README in English with accurate routes, credential requirements, CLI examples, and dry-run limitations. Replace the default frontend README with concise project-specific English instructions if touched.
 - Keep `.env` and `campusmind_session.session` ignored and untracked. Ensure ignore rules cover `.env.*` while explicitly allowing `.env.example`.
 
-### 3. `financial_exchange` (`D:\Projects\wna_sip`, `main`)
+### 3. `financial_exchange` (`financial_exchange`, `main`)
 
 - Restore the expected `cpp_core/portfolio_optimizer.h` filename (currently misnamed `file_manager.h`) so existing includes and documentation agree.
 - Extend `bench_optimizer.py`; do not modify the Telegram bot.
@@ -110,7 +110,7 @@ This would not provide working simulations or interactive CLIs and would not sat
 - Add offline unit tests for normalization, validation, backend selection/fallback, and deterministic CLI smoke cases. Ensure CI exercises the real SciPy optimizer rather than silently accepting equal-weight fallback.
 - Rewrite the root README in English with accurate bot commands, backend capabilities, C++ build instructions, and interactive CLI examples. No screenshot is required for this CLI-only repository.
 
-### 4. `batt-tray` (`D:\Projects\win_ms`, `main`)
+### 4. `batt-tray` (`batt-tray`, `main`)
 
 - Add the same CLI surface, flag semantics, and JSON field names to all four variants (Windows/Linux, Rust/C++), preserving existing tray defaults:
   - `--json`: emit one privacy-safe JSON snapshot and exit.
@@ -126,7 +126,7 @@ This would not provide working simulations or interactive CLIs and would not sat
 - Clean up and clarify the English README, including platform-specific flags, Linux `libdbus`, correct output paths, battery sources, CLI examples, and verified benchmark wording.
 - Replace the missing-screenshot placeholder with a CLI usage/example section. Do not add fabricated tray images.
 
-### 5. `ChGhost` (`D:\Projects\ChGhost`, `main`)
+### 5. `ChGhost` (`ChGhost`, `main`)
 
 - Documentation only: add `docs/GUIDED_SCENARIOS.md` and link it from the README.
 - Provide guided scenarios for first analysis (`Alt+3`), advisor mode (`Alt+H`), hint pacing (`Alt+T`), recognizer behavior (`Alt+M`), graceful exit (`Alt+Q`), and anti-draw awareness.
@@ -136,7 +136,7 @@ This would not provide working simulations or interactive CLIs and would not sat
 - Do not change XAML, Russian UI strings, application logic, tests, models, or version metadata.
 - Do not add screenshots because the overlay intentionally excludes itself from capture.
 
-### 6. `fawk-qp` profile (`D:\Projects\fawk-qp`, `main`)
+### 6. `fawk-qp` profile (`fawk-qp`, `main`)
 
 - Commit this design document.
 - Shorten the two overflowing lines in `assets/project-benchmarks.svg`; preserve the existing 880×104 layout and verify text stays inside both cards under common font fallbacks.

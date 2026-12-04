@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Work only in `D:\Projects\win_ms` on `main` (remote `batt-tray`).
+- Work only in `batt-tray` on `main` (remote `batt-tray`).
 - Implement the same flags and JSON fields in `windows/rust`, `windows/cpp`, `linux/rust`, and `linux/cpp`.
 - Add no serialization or other third-party dependency.
 - JSON contains only `slot`, `name`, `percent`, `online`, and `charging`; never keys, addresses, container IDs, paths, or serials.

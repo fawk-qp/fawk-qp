@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Profile work occurs in `D:\Projects\fawk-qp` on `main`.
+- Profile work occurs in `fawk-qp` on `main`.
 - All new documentation, profile copy, SVG labels, and commit messages are English.
 - Preserve the existing 880×104 benchmark-card layout and overall profile visual identity.
 - Replace `Measured` with `Verified`; do not invent new benchmark measurements.
@@ -76,7 +76,7 @@ git commit -m "docs: refresh verified project interactivity"
 ### Task 3: Cross-Repository Release Audit and Push
 
 **Files:**
-- Verify all six project repositories and `D:\Projects\fawk-qp`
+- Verify all six project repositories and `fawk-qp`
 
 - [ ] **Step 1: Review final diffs and verification evidence**
 

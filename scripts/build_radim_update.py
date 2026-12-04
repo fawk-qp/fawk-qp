@@ -43,31 +43,28 @@ BLOSSOM_WHITE = "#F2F4F8"
 BLOSSOM_PURE = "#FFFFFF"
 BLOSSOM_SHADE = "#C5CDD9"
 
-FONT_BOLD = [
-    r"C:\Windows\Fonts\segoeuib.ttf",
-    r"C:\Windows\Fonts\calibrib.ttf",
-    r"C:\Windows\Fonts\arialbd.ttf",
-]
-FONT_REG = [
-    r"C:\Windows\Fonts\segoeui.ttf",
-    r"C:\Windows\Fonts\calibri.ttf",
-    r"C:\Windows\Fonts\arial.ttf",
-]
-FONT_MONO = [
-    r"C:\Windows\Fonts\consolab.ttf",
-    r"C:\Windows\Fonts\lucon.ttf",
-    r"C:\Windows\Fonts\courbd.ttf",
-]
+# Pillow resolves bare font names through the platform font directories.
+FONT_BOLD = ["segoeuib.ttf", "DejaVuSans-Bold.ttf"]
+FONT_REG = ["segoeui.ttf", "DejaVuSans.ttf"]
+FONT_MONO = ["consolab.ttf", "DejaVuSansMono-Bold.ttf"]
+
+# Project-reported snapshot, independent of live CI. README prose omits metrics.
+SHOWCASE = {
+    "ChGhost": {"version": "v2.4.2", "tests": "377 xUnit", "duration": "2 s"},
+    "batt-tray": {"version": "v1.4.0", "idle": "4.23 MB idle", "binary": "273 KB Rust binary", "tests": "Rust: 17 Win, 2 Linux; plus C++"},
+    "Neuro_Project": {"cv": "98.06% CV", "tests": "45 tests"},
+    "campusmind": {"tests": "58 pytest"},
+    "financial_exchange": {"tests": "30 pytest"},
+}
 
 
 def pick_font(candidates, size):
     """Load the first available TrueType font at the requested size."""
-    for path in candidates:
-        if os.path.exists(path):
-            try:
-                return ImageFont.truetype(path, size)
-            except Exception:
-                pass
+    for name in candidates:
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            continue
     return ImageFont.load_default()
 
 
@@ -764,7 +761,7 @@ def build_repo_card_svg(
     sakura_rot=15,
 ):
     """Build one 430x116 monochrome engineering project card with strict clipPath and text bounds check."""
-    badge_w = 104 if len(badge_text) > 12 else 96
+    badge_w = 110
     badge_x = 410 - badge_w
     badge_cx = badge_x + badge_w * 0.5
     svg_text = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 116" width="430" height="116" fill="none">
@@ -786,16 +783,16 @@ def build_repo_card_svg(
     <rect x="1" y="18" width="2.5" height="80" rx="1.25" fill="{accent_bar}" fill-opacity="0.82"/>
     <circle cx="405" cy="96" r="24" fill="url(#sakuraShade)"/>
 
-    <text x="20" y="29" fill="{TITLE_COLOR}" font-size="13.8" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">{title}</text>
+    <text x="20" y="29" fill="{TITLE_COLOR}" font-size="15" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">{title}</text>
     <rect x="{badge_x}" y="15" width="{badge_w}" height="20" rx="5" fill="{TRACK_BG}" stroke="{badge_color}" stroke-opacity="0.42" stroke-width="1"/>
-    <text x="{badge_cx:.1f}" y="28.5" text-anchor="middle" fill="{badge_color}" font-size="9.3" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">{badge_text}</text>
+    <text x="{badge_cx:.1f}" y="28.5" text-anchor="middle" fill="{badge_color}" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">{badge_text}</text>
 
-    <text x="20" y="54" fill="{BODY_COLOR}" font-size="11.0" font-family="Segoe UI, system-ui, sans-serif">{line1}</text>
-    <text x="20" y="73" fill="{META_COLOR}" font-size="9.7" font-family="JetBrains Mono, Consolas, monospace">{line2}</text>
+    <text x="20" y="54" fill="{BODY_COLOR}" font-size="12" font-family="Segoe UI, system-ui, sans-serif">{line1}</text>
+    <text x="20" y="73" fill="{META_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">{line2}</text>
 
     <circle cx="24" cy="96" r="3.8" fill="{lang_dot}" fill-opacity="0.90"/>
-    <text x="34" y="100" fill="{BODY_COLOR}" font-size="10.3" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">{lang_label}</text>
-    <text x="378" y="100" text-anchor="end" fill="{META_COLOR}" font-size="9.6" font-family="JetBrains Mono, Consolas, monospace">{right_meta}</text>
+    <text x="34" y="100" fill="{BODY_COLOR}" font-size="12" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">{lang_label}</text>
+    <text x="378" y="100" text-anchor="end" fill="{META_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">{right_meta}</text>
 
     {svg_sakura_blossom(405, 96, 8.0, rot_deg=sakura_rot, accent=ACCENT_BRIGHT, opacity=0.92)}
     {svg_sakura_petal(386, 105, 4.0, rot_deg=-30, opacity=0.55)}
@@ -806,7 +803,7 @@ def build_repo_card_svg(
 
 
 def build_benchmarks_card_svg(assets_dir):
-    """Build the 6th card (430x116) displaying verified runtime & test benchmarks in monochrome."""
+    """Build the 6th card (430x116) displaying reported project metrics in monochrome."""
     svg_text = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 116" width="430" height="116" fill="none">
   <defs>
     <linearGradient id="bmBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -826,19 +823,19 @@ def build_benchmarks_card_svg(assets_dir):
     <rect x="1" y="18" width="2.5" height="80" rx="1.25" fill="{ACCENT_PURE}" fill-opacity="0.82"/>
     <circle cx="405" cy="96" r="24" fill="url(#bmShade)"/>
 
-    <text x="20" y="29" fill="{TITLE_COLOR}" font-size="13.0" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">Verified Runtime &amp; Build Benchmarks</text>
+    <text x="20" y="29" fill="{TITLE_COLOR}" font-size="15" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">Reported Project Metrics</text>
     <rect x="334" y="15" width="76" height="20" rx="5" fill="{TRACK_BG}" stroke="{ACCENT_BRIGHT}" stroke-opacity="0.45" stroke-width="1"/>
     <circle cx="346" cy="25" r="2.3" fill="{ACCENT_PURE}"/>
-    <text x="377" y="28.5" text-anchor="middle" fill="{TITLE_COLOR}" font-size="9.3" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">Verified</text>
+    <text x="377" y="28.5" text-anchor="middle" fill="{TITLE_COLOR}" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">Notes</text>
 
-    <text x="20" y="53" fill="{ACCENT_PURE}" font-size="10.0" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">ChGhost v2.4.2</text>
-    <text x="136" y="53" fill="{BODY_COLOR}" font-size="10.0" font-family="JetBrains Mono, Consolas, monospace">377/377 xUnit pass (2s, .NET 10)</text>
+    <text x="20" y="53" fill="{ACCENT_PURE}" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">ChGhost</text>
+    <text x="136" y="53" fill="{BODY_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">{SHOWCASE['ChGhost']['tests']} · {SHOWCASE['ChGhost']['duration']}</text>
 
-    <text x="20" y="73" fill="{ACCENT_BRIGHT}" font-size="10.0" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">batt-tray v1.4.0</text>
-    <text x="136" y="73" fill="{BODY_COLOR}" font-size="10.0" font-family="JetBrains Mono, Consolas, monospace">4.23 MB idle WS · 17 Rust + C++</text>
+    <text x="20" y="73" fill="{ACCENT_BRIGHT}" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">batt-tray</text>
+    <text x="136" y="73" fill="{BODY_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">{SHOWCASE['batt-tray']['idle']} · {SHOWCASE['batt-tray']['binary']}</text>
 
-    <text x="20" y="93" fill="{ACCENT_MID}" font-size="10.0" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">AI &amp; Quant CI</text>
-    <text x="136" y="93" fill="{BODY_COLOR}" font-size="10.0" font-family="JetBrains Mono, Consolas, monospace">Neuro 45 · campusmind 58 · Fin 30</text>
+    <text x="20" y="93" fill="{ACCENT_MID}" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">Neuro_Project</text>
+    <text x="136" y="93" fill="{BODY_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">XGBoost · {SHOWCASE['Neuro_Project']['cv']}</text>
 
     {svg_sakura_blossom(405, 96, 8.0, rot_deg=-14, accent=ACCENT_BRIGHT, opacity=0.92)}
     {svg_sakura_petal(386, 105, 4.0, rot_deg=28, opacity=0.55)}
@@ -901,13 +898,12 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
     last_dt = datetime.strptime(active_days[-1]["date"], "%Y-%m-%d")
     date_span = f"{first_month}–{last_dt.strftime('%b %Y')}"
 
-    projects = [
-        ("ChGhost v2.4.2", "C# .NET 10 · 377/377 xUnit", repo_commits.get("ChGhost", 40), ACCENT_PURE),
-        ("batt-tray v1.4.0", "Rust/C++ · 4.23 MB WS · CI pass", repo_commits.get("batt-tray", 28), ACCENT_BRIGHT),
-        ("Neuro_Project", "XGBoost 98.06% CV · 45/45 tests", repo_commits.get("Neuro_Project", 19), BODY_COLOR),
-        ("campusmind", "FastAPI · PG · 58 tests · CI pass", repo_commits.get("campusmind", 18), ACCENT_MID),
-        ("financial_exchange", "C++ pybind11 · 30 tests · CI pass", repo_commits.get("financial_exchange", 9), "#6E7681"),
-    ]
+    projects = []
+    for name, color in zip(SHOWCASE, (ACCENT_PURE, ACCENT_BRIGHT, BODY_COLOR, ACCENT_MID, "#6E7681"), strict=True):
+        metrics = SHOWCASE[name]
+        title = f"{name} {metrics['version']}" if "version" in metrics else name
+        label = metrics.get("idle", metrics["tests"])
+        projects.append((title, label, repo_commits[name], color))
     max_c = max(p[2] for p in projects)
 
     bars_svg = []
@@ -919,11 +915,11 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
         ry = y_start + i * row_h
         bw = max(14, (cnt / max_c) * bar_max_w)
         bars_svg.append(
-            f'<text x="20" y="{ry}" fill="{TITLE_COLOR}" font-size="11.2" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">{name}</text>'
-            f'<text x="20" y="{ry + 11}" fill="{META_COLOR}" font-size="8.8" font-family="JetBrains Mono, Consolas, monospace">{stack}</text>'
+            f'<text x="20" y="{ry}" fill="{TITLE_COLOR}" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">{name}</text>'
+            f'<text x="20" y="{ry + 13}" fill="{META_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">{stack}</text>'
             f'<rect x="{bar_x}" y="{ry - 7}" width="{bar_max_w}" height="8.5" rx="4.25" fill="{TRACK_BG}"/>'
             f'<rect x="{bar_x}" y="{ry - 7}" width="{bw:.1f}" height="8.5" rx="4.25" fill="{col}" fill-opacity="0.90"/>'
-            f'<text x="420" y="{ry}" text-anchor="end" fill="{TITLE_COLOR}" font-size="10.8" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">{cnt}c</text>'
+            f'<text x="420" y="{ry}" text-anchor="end" fill="{TITLE_COLOR}" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">{cnt}c</text>'
         )
 
     repo_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 232" width="440" height="232" fill="none">
@@ -944,20 +940,20 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
   <rect x="1" y="1" width="438" height="230" rx="12" fill="url(#rtBg)" stroke="{BORDER_COLOR}" stroke-width="1.25"/>
   <g clip-path="url(#rtClip)">
     <rect x="18" y="1" width="404" height="2" rx="1" fill="url(#rtTrim)"/>
-    <text x="20" y="27" fill="{TITLE_COLOR}" font-size="13" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">REPOSITORY COMMIT TELEMETRY</text>
-    <text x="420" y="27" text-anchor="end" fill="{META_COLOR}" font-size="9.8" font-family="JetBrains Mono, Consolas, monospace">Repo Snapshot</text>
+    <text x="20" y="27" fill="{TITLE_COLOR}" font-size="15" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">REPOSITORY COMMITS</text>
+    <text x="420" y="27" text-anchor="end" fill="{META_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">Snapshot</text>
 
     <rect x="20" y="38" width="94" height="24" rx="6" fill="{CHIP_BG}" stroke="{BORDER_COLOR}"/>
-    <text x="67" y="54" text-anchor="middle" fill="{BODY_COLOR}" font-size="10.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="{ACCENT_PURE}">{total_contribs}</tspan> Contribs</text>
+    <text x="67" y="54" text-anchor="middle" fill="{BODY_COLOR}" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="{ACCENT_PURE}">{total_contribs}</tspan> contrib.</text>
 
     <rect x="122" y="38" width="94" height="24" rx="6" fill="{CHIP_BG}" stroke="{BORDER_COLOR}"/>
-    <text x="169" y="54" text-anchor="middle" fill="{BODY_COLOR}" font-size="10.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="{ACCENT_PURE}">{total_commits}</tspan> Commits</text>
+    <text x="169" y="54" text-anchor="middle" fill="{BODY_COLOR}" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="{ACCENT_PURE}">{total_commits}</tspan> Commits</text>
 
     <rect x="224" y="38" width="94" height="24" rx="6" fill="{CHIP_BG}" stroke="{BORDER_COLOR}"/>
-    <text x="271" y="54" text-anchor="middle" fill="{BODY_COLOR}" font-size="10.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="{ACCENT_BRIGHT}">{repo_count}</tspan> Repos</text>
+    <text x="271" y="54" text-anchor="middle" fill="{BODY_COLOR}" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="{ACCENT_BRIGHT}">{repo_count}</tspan> Repos</text>
 
     <rect x="326" y="38" width="94" height="24" rx="6" fill="{CHIP_BG}" stroke="{BORDER_COLOR}"/>
-    <text x="373" y="54" text-anchor="middle" fill="{BODY_COLOR}" font-size="10.2" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="{ACCENT_BRIGHT}">{peak_day["contributionCount"]}/d</tspan> Peak</text>
+    <text x="373" y="54" text-anchor="middle" fill="{BODY_COLOR}" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace"><tspan fill="{ACCENT_BRIGHT}">{peak_day["contributionCount"]}/d</tspan> Peak</text>
 
     {"".join(bars_svg)}
 
@@ -976,7 +972,7 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
         ("C++", lang_bytes.get("C++", 0), "#5A6370"),
     ]
     other_b = tot_b - sum(x[1] for x in major)
-    major.append(("JS / CSS / Config", other_b, "#323945"))
+    major.append(("Other", other_b, "#323945"))
 
     ribbon_w = 400.0
     rx_cur = 20.0
@@ -996,8 +992,8 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
         ly = 74 + row_idx * 21
         legend_items.append(
             f'<circle cx="{lx + 5}" cy="{ly - 4}" r="4.0" fill="{col}"/>'
-            f'<text x="{lx + 15}" y="{ly}" fill="{BODY_COLOR}" font-size="11" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">{lname}</text>'
-            f'<text x="{lx + 194}" y="{ly}" text-anchor="end" fill="{TITLE_COLOR}" font-size="11" font-family="JetBrains Mono, Consolas, monospace">{pct:.1f}%</text>'
+            f'<text x="{lx + 15}" y="{ly}" fill="{BODY_COLOR}" font-size="12" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">{lname}</text>'
+            f'<text x="{lx + 194}" y="{ly}" text-anchor="end" fill="{TITLE_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">{pct:.1f}%</text>'
         )
 
     lang_svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 232" width="440" height="232" fill="none">
@@ -1022,8 +1018,8 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
   <g clip-path="url(#lsClip)">
     <rect x="18" y="1" width="404" height="2" rx="1" fill="url(#lsTrim)"/>
 
-    <text x="20" y="27" fill="{TITLE_COLOR}" font-size="13" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">LANGUAGE MIX &amp; VERIFICATION</text>
-    <text x="420" y="27" text-anchor="end" fill="{META_COLOR}" font-size="9.8" font-family="JetBrains Mono, Consolas, monospace">{date_span}</text>
+    <text x="20" y="27" fill="{TITLE_COLOR}" font-size="15" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">LANGUAGES &amp; STREAKS</text>
+    <text x="420" y="27" text-anchor="end" fill="{META_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">{date_span}</text>
 
     <g clip-path="url(#ribClip)">
       {"".join(ribbon_rects)}
@@ -1037,18 +1033,18 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
 
     <rect x="20" y="154" width="126" height="62" rx="8" fill="{CHIP_BG}" stroke="{BORDER_COLOR}"/>
     <text x="83" y="177" text-anchor="middle" fill="{ACCENT_PURE}" font-size="17" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">{total_contribs}</text>
-    <text x="83" y="194" text-anchor="middle" fill="{TITLE_COLOR}" font-size="10" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Contributions</text>
-    <text x="83" y="207" text-anchor="middle" fill="{META_COLOR}" font-size="8.5" font-family="JetBrains Mono, Consolas, monospace">{len(active_days)} active days</text>
+    <text x="83" y="194" text-anchor="middle" fill="{TITLE_COLOR}" font-size="12" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Contributions</text>
+    <text x="83" y="207" text-anchor="middle" fill="{META_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">{len(active_days)} active days</text>
 
     <rect x="157" y="154" width="126" height="62" rx="8" fill="{CHIP_BG}" stroke="{BORDER_COLOR}"/>
     <text x="220" y="177" text-anchor="middle" fill="{ACCENT_BRIGHT}" font-size="17" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">{curr_streak}d / {longest_streak}d</text>
-    <text x="220" y="194" text-anchor="middle" fill="{TITLE_COLOR}" font-size="10" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Streak (Cur / Max)</text>
-    <text x="220" y="207" text-anchor="middle" fill="{META_COLOR}" font-size="8.5" font-family="JetBrains Mono, Consolas, monospace">{longest_range}</text>
+    <text x="220" y="194" text-anchor="middle" fill="{TITLE_COLOR}" font-size="12" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Latest / longest</text>
+    <text x="220" y="207" text-anchor="middle" fill="{META_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">{longest_range}</text>
 
     <rect x="294" y="154" width="126" height="62" rx="8" fill="{CHIP_BG}" stroke="{BORDER_COLOR}"/>
-    <text x="357" y="177" text-anchor="middle" fill="{ACCENT_PURE}" font-size="17" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">4/4 Green</text>
-    <text x="357" y="194" text-anchor="middle" fill="{TITLE_COLOR}" font-size="10" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Actions CI Workflows</text>
-    <text x="357" y="207" text-anchor="middle" fill="{META_COLOR}" font-size="8.5" font-family="JetBrains Mono, Consolas, monospace">377/377 ChGhost xUnit</text>
+    <text x="357" y="177" text-anchor="middle" fill="{ACCENT_PURE}" font-size="17" font-weight="700" font-family="Segoe UI, system-ui, sans-serif">{peak_day['contributionCount']}</text>
+    <text x="357" y="194" text-anchor="middle" fill="{TITLE_COLOR}" font-size="12" font-weight="600" font-family="Segoe UI, system-ui, sans-serif">Peak day</text>
+    <text x="357" y="207" text-anchor="middle" fill="{META_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">{peak_day['date']}</text>
   </g>
 </svg>'''
     save_svg(os.path.join(assets_dir, "lang-streak.svg"), lang_svg, [(1, 1, 439, 231)])
@@ -1202,12 +1198,12 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
     build_repo_card_svg(
         assets_dir,
         "card-batt-tray.svg",
-        title="batt-tray v1.4.0",
-        badge_text="CI: WIN + LINUX",
+        title=f"batt-tray {SHOWCASE['batt-tray']['version']}",
+        badge_text="Win / Linux",
         badge_color=TITLE_COLOR,
         accent_bar=ACCENT_PURE,
-        line1="Native Windows &amp; Linux tray battery monitor + CLI",
-        line2="4.23 MB idle WS · --json/--watch/--device · 17 Rust + C++",
+        line1="Tray battery monitor with streaming JSON output",
+        line2=f"{SHOWCASE['batt-tray']['idle']} · {SHOWCASE['batt-tray']['tests']}",
         lang_label="Rust / C++17",
         lang_dot=ACCENT_BRIGHT,
         right_meta="Attested · MIT",
@@ -1216,12 +1212,12 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
     build_repo_card_svg(
         assets_dir,
         "card-chghost.svg",
-        title="ChGhost v2.4.2",
-        badge_text="377/377 XUNIT",
+        title=f"ChGhost {SHOWCASE['ChGhost']['version']}",
+        badge_text="ONNX / UCI",
         badge_color=TITLE_COLOR,
         accent_bar=ACCENT_BRIGHT,
-        line1="WPF (.NET 10) ONNX chess overlay + Stockfish UCI",
-        line2="Guided scenarios · English hotkeys · RU overlay preserved",
+        line1="Chess vision with a click-through WPF overlay",
+        line2=f"Stockfish analysis · {SHOWCASE['ChGhost']['tests']}",
         lang_label="C# / Python",
         lang_dot=ACCENT_PURE,
         right_meta="Desktop Trainer",
@@ -1231,11 +1227,11 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
         assets_dir,
         "card-campusmind.svg",
         title="campusmind",
-        badge_text="CI: BACKEND + UI",
+        badge_text="Study search",
         badge_color=TITLE_COLOR,
         accent_bar=BODY_COLOR,
-        line1="Async Telegram RAG + FastAPI / PostgreSQL / React",
-        line2="Offline search_cli.py · 58 pytest · Vite prod build",
+        line1="Index Telegram chats in PostgreSQL",
+        line2=f"Offline search CLI · {SHOWCASE['campusmind']['tests']}",
         lang_label="Python / React",
         lang_dot=ACCENT_BRIGHT,
         right_meta="tg-study-rag · MIT",
@@ -1245,11 +1241,11 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
         assets_dir,
         "card-neuro.svg",
         title="Neuro_Project",
-        badge_text="CI: PASSING",
+        badge_text="EEG",
         badge_color=TITLE_COLOR,
         accent_bar=ACCENT_PURE,
-        line1="EEG mental-state pipeline + ?demo=1 Streamlit sandbox",
-        line2="XGBoost 98.06% CV · 45/45 tests · quick_check.py",
+        line1="Explore EEG rhythms in a Streamlit sandbox",
+        line2=f"XGBoost {SHOWCASE['Neuro_Project']['cv']} · {SHOWCASE['Neuro_Project']['tests']}",
         lang_label="Python / FastAPI",
         lang_dot=ACCENT_MID,
         right_meta="Research · MIT",
@@ -1259,11 +1255,11 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
         assets_dir,
         "card-financial.svg",
         title="financial_exchange",
-        badge_text="CI: PASSING",
+        badge_text="Optimizer",
         badge_color=TITLE_COLOR,
         accent_bar=ACCENT_BRIGHT,
-        line1="Hybrid C++17 (pybind11) MPT core + Python comparator",
-        line2="Efficient Frontier · SciPy SLSQP · 30 pytest + C++ CI",
+        line1="Compare native portfolio weights with SciPy SLSQP",
+        line2=f"Efficient frontier · {SHOWCASE['financial_exchange']['tests']}",
         lang_label="Python / C++17",
         lang_dot=ACCENT_MID,
         right_meta="Interactive CLI · MIT",

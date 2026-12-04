@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Work only in `D:\Projects\wna_sip` on `main` (remote `financial_exchange`).
+- Work only in `financial_exchange` on `main` (remote `financial_exchange`).
 - Root README, CLI, tests, and commits are English; do not rewrite the Telegram bot localization.
 - No network, market credentials, or Telegram token is needed.
 - C++ absence is an explicit skip, never a fabricated comparison.

@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Work only in `D:\Projects\ChGhost` on `main`.
+- Work only in `ChGhost` on `main`.
 - Modify only `README.md` and create `docs/GUIDED_SCENARIOS.md`.
 - Do not modify XAML, Russian UI strings, application logic, tests, models, settings, or version metadata.
 - Do not add screenshots or disable capture exclusion.

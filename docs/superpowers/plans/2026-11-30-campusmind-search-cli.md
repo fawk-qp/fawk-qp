@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Work only in `D:\Projects\campusmind` on `master`.
+- Work only in `campusmind` on `master`.
 - Root README, CLI labels/output, new sample data, tests, and commits are English.
 - No `.env`, PostgreSQL, Gemini/OpenAI key, Telegram session, or network is required.
 - Do not import `app.api.deps`, `app.core.config`, `app.db.session`, or `app.services.rag`.
