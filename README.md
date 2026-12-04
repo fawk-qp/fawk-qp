@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>Radim</strong> · AI Engineering · Backend Architecture · Systems &amp; Security<br/>
-  ITMO University (SE &amp; CS), Saint Petersburg · Building local LLM retrieval services, async backends, security labs, and zero-bloat native utilities.
+  ITMO University (SE &amp; CS), Saint Petersburg · Local LLM retrieval, async backends, security labs, and native utilities.
 </p>
 
 <p align="center">
@@ -55,11 +55,15 @@
 
 | Project | Stack | Engineering focus |
 | :--- | :--- | :--- |
-| [**batt-tray**](https://github.com/fawk-qp/batt-tray) | Rust · C++17 · Win32 · libdbus | Read HID and BLE battery levels from the tray or stream changes with `--watch`. [Reported tests](./assets/card-batt-tray.svg): Windows and Linux Rust suites, plus C++ tests. |
+| [**batt-tray**](https://github.com/fawk-qp/batt-tray) | Rust · C++17 · Win32 · libdbus | Read HID and BLE battery levels from the tray or stream changes with `--watch`. |
 | [**ChGhost**](https://github.com/fawk-qp/ChGhost) | C# · WPF · ONNX Runtime · Stockfish | Recognize pieces on screen and draw engine suggestions on a click-through overlay. |
 | [**campusmind**](https://github.com/fawk-qp/campusmind) | FastAPI · PostgreSQL · Telethon · React | Ingest Telegram study chats asynchronously or try `scripts/search_cli.py` with the offline demo corpus. |
 | [**Neuro_Project**](https://github.com/fawk-qp/Neuro_Project) | XGBoost · SciPy · FastAPI · Streamlit | Explore EEG rhythm spectra with Welch’s method and a deterministic synthetic EEG demo. |
-| [**financial_exchange**](https://github.com/fawk-qp/financial_exchange) | C++17 · pybind11 · Python · SciPy | Compare a native efficient-frontier optimizer against SciPy SLSQP with `bench_optimizer.py`. |
+| [**financial_exchange**](https://github.com/fawk-qp/financial_exchange) | C++17 · pybind11 · Python · SciPy | Explore the efficient frontier and compare `portfolio_core` with SciPy SLSQP. |
+
+- **batt-tray:** The v1.4.0 Windows x64 release binary is **280,064 bytes (273.5 KiB)**, verified by SHA-256. CI verified 17 Windows and 2 Linux Rust tests, plus 8 Windows and 3 Linux C++ checks. These are CI results, not local runs with MSVC `link.exe` or a Linux test runner.
+- **financial_exchange:** Offline `pytest`: **30 passed, 30 subtests passed in 1.65s**. The Windows Release build of `portfolio_core` ran all three CLI smoke modes (Sharpe, target return, target volatility); CTest reported no targets.
+- **Optimizer benchmark:** Run `python bench_optimizer.py --assets 5 --iters 3 --returns 100 --compare` with SciPy and the Windows Release `portfolio_core` module available. Both backends receive the same offline inputs: 5 assets and 100 return observations, with 3 benchmark iterations. The timings compare different algorithms under those conditions.
 
 <p align="center">
   <img src="./assets/divider.svg" alt="" width="100%" />

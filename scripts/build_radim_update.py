@@ -48,13 +48,21 @@ FONT_BOLD = ["segoeuib.ttf", "DejaVuSans-Bold.ttf"]
 FONT_REG = ["segoeui.ttf", "DejaVuSans.ttf"]
 FONT_MONO = ["consolab.ttf", "DejaVuSansMono-Bold.ttf"]
 
-# Project-reported snapshot, independent of live CI. README prose omits metrics.
+# Project verification snapshot, not a live CI feed.
 SHOWCASE = {
     "ChGhost": {"version": "v2.4.2", "tests": "377 xUnit", "duration": "2 s"},
-    "batt-tray": {"version": "v1.4.0", "idle": "4.23 MB idle", "binary": "273 KB Rust binary", "tests": "Rust: 17 Win, 2 Linux; plus C++"},
+    "batt-tray": {
+        "version": "v1.4.0",
+        "binary": "280,064 bytes (273.5 KiB)",
+        "tests": "CI: Rust 17 Win / 2 Linux; C++ 8 Win / 3 Linux",
+    },
     "Neuro_Project": {"cv": "98.06% CV", "tests": "45 tests"},
     "campusmind": {"tests": "58 pytest"},
-    "financial_exchange": {"tests": "30 pytest"},
+    "financial_exchange": {
+        "tests": "30 passed, 30 subtests",
+        "duration": "1.65s",
+        "smoke": "3 Windows Release smoke modes",
+    },
 }
 
 
@@ -832,7 +840,7 @@ def build_benchmarks_card_svg(assets_dir):
     <text x="136" y="53" fill="{BODY_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">{SHOWCASE['ChGhost']['tests']} · {SHOWCASE['ChGhost']['duration']}</text>
 
     <text x="20" y="73" fill="{ACCENT_BRIGHT}" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">batt-tray</text>
-    <text x="136" y="73" fill="{BODY_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">{SHOWCASE['batt-tray']['idle']} · {SHOWCASE['batt-tray']['binary']}</text>
+    <text x="136" y="73" fill="{BODY_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">Win x64 · {SHOWCASE['batt-tray']['binary']}</text>
 
     <text x="20" y="93" fill="{ACCENT_MID}" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">Neuro_Project</text>
     <text x="136" y="93" fill="{BODY_COLOR}" font-size="12" font-family="JetBrains Mono, Consolas, monospace">XGBoost · {SHOWCASE['Neuro_Project']['cv']}</text>
@@ -902,7 +910,7 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
     for name, color in zip(SHOWCASE, (ACCENT_PURE, ACCENT_BRIGHT, BODY_COLOR, ACCENT_MID, "#6E7681"), strict=True):
         metrics = SHOWCASE[name]
         title = f"{name} {metrics['version']}" if "version" in metrics else name
-        label = metrics.get("idle", metrics["tests"])
+        label = metrics.get("binary", metrics["tests"])
         projects.append((title, label, repo_commits[name], color))
     max_c = max(p[2] for p in projects)
 
@@ -1203,10 +1211,10 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
         badge_color=TITLE_COLOR,
         accent_bar=ACCENT_PURE,
         line1="Tray battery monitor with streaming JSON output",
-        line2=f"{SHOWCASE['batt-tray']['idle']} · {SHOWCASE['batt-tray']['tests']}",
+        line2=SHOWCASE["batt-tray"]["tests"],
         lang_label="Rust / C++17",
         lang_dot=ACCENT_BRIGHT,
-        right_meta="Attested · MIT",
+        right_meta="SHA-256 verified · MIT",
         sakura_rot=14,
     )
     build_repo_card_svg(
@@ -1251,6 +1259,7 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
         right_meta="Research · MIT",
         sakura_rot=-12,
     )
+    financial = SHOWCASE["financial_exchange"]
     build_repo_card_svg(
         assets_dir,
         "card-financial.svg",
@@ -1258,11 +1267,11 @@ def build_telemetry_and_showcase(assets_dir, gql_json_path):
         badge_text="Optimizer",
         badge_color=TITLE_COLOR,
         accent_bar=ACCENT_BRIGHT,
-        line1="Compare native portfolio weights with SciPy SLSQP",
-        line2=f"Efficient frontier · {SHOWCASE['financial_exchange']['tests']}",
+        line1="Efficient frontier · Offline pytest",
+        line2=f"{financial['tests']} passed in {financial['duration']}",
         lang_label="Python / C++17",
         lang_dot=ACCENT_MID,
-        right_meta="Interactive CLI · MIT",
+        right_meta=financial["smoke"],
         sakura_rot=18,
     )
     build_benchmarks_card_svg(assets_dir)

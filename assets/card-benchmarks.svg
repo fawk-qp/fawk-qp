@@ -26,7 +26,7 @@
     <text x="136" y="53" fill="#B4BCC8" font-size="12" font-family="JetBrains Mono, Consolas, monospace">377 xUnit · 2 s</text>
 
     <text x="20" y="73" fill="#D0D7DE" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">batt-tray</text>
-    <text x="136" y="73" fill="#B4BCC8" font-size="12" font-family="JetBrains Mono, Consolas, monospace">4.23 MB idle · 273 KB Rust binary</text>
+    <text x="136" y="73" fill="#B4BCC8" font-size="12" font-family="JetBrains Mono, Consolas, monospace">Win x64 · 280,064 bytes (273.5 KiB)</text>
 
     <text x="20" y="93" fill="#8B949E" font-size="12" font-weight="700" font-family="JetBrains Mono, Consolas, monospace">Neuro_Project</text>
     <text x="136" y="93" fill="#B4BCC8" font-size="12" font-family="JetBrains Mono, Consolas, monospace">XGBoost · 98.06% CV</text>
